@@ -14,7 +14,7 @@
 .post_page_header_title {
     text-align: center;
     font-family: "Libre Baskerville", serif;
-    font-size: 4rem;
+    font-size: clamp(2rem, 8vw, 4rem);
     letter-spacing: .1rem;
     margin-bottom: 10px;
     padding-bottom: 20px;
@@ -59,4 +59,36 @@
     font-weight: 100;
     font-size: 8.4rem;
     line-height: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .post_page_header_image {
+        margin-bottom: 30px;
+    }
+
+    .post_page_header_author {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px 25px;
+        margin-bottom: 30px;
+        font-size: .875rem;
+    }
+
+    .post_page_header_author li {
+        margin: 0;
+    }
+
+    .post_page_header_head_section_heading_text {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        text-align: left;
+        letter-spacing: .05rem;
+    }
+
+    .post_page_header_head_section_heading_text:first-letter {
+        padding: 1.2rem .5rem 0 0;
+        font-size: 6.2rem;
+        line-height: 1.2rem;
+    }
 }

@@ -15,3 +15,10 @@
 .gallery_section_child :global(.image-gallery-slide):not(:global(.image-gallery-center)) {
     height: 0;
 }
+
+@media (max-width: 768px) {
+    .post_section_child {
+        line-height: 1.8;
+        letter-spacing: .5px;
+    }
+}

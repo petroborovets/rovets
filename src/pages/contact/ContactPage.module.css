@@ -19,7 +19,7 @@
 .contact_page_header {
     text-align: center;
     font-family: "Libre Baskerville", serif;
-    font-size: 3rem;
+    font-size: clamp(2rem, 7vw, 3rem);
     letter-spacing: .1rem;
     margin-top: 40px;
     padding-bottom: 20px;
@@ -80,4 +80,31 @@
 .contact_page_link:focus-visible {
     outline: 2px solid rgba(0, 0, 0, 0.6);
     outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+    .contact_page {
+        margin: 20px auto 50px;
+        padding: 0 20px;
+    }
+
+    .contact_page_header {
+        margin-top: 30px;
+    }
+
+    .contact_page_intro {
+        margin: 25px auto;
+        font-size: 1.1rem;
+        line-height: 1.7;
+    }
+
+    .contact_page_link {
+        flex-wrap: wrap;
+        gap: 5px 20px;
+        padding: 18px 0;
+    }
+
+    .contact_page_link_value {
+        font-size: 1rem;
+    }
 }

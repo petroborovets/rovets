@@ -27,7 +27,7 @@ function ContactPage() {
             <img className={s.contact_page_photo}
                  src={photo1000}
                  srcSet={`${photo500} 500w, ${photo1000} 1000w, ${photo2000} 2000w`}
-                 sizes="(max-width: 1150px) calc(100vw - 100px), 1050px"
+                 sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 1150px) calc(100vw - 100px), 1050px"
                  width="2000" height="1000"
                  alt={photoAlt}/>
             <h1 className={s.contact_page_header}>{title}</h1>

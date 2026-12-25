@@ -1,6 +1,6 @@
 .section {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(auto, 330px) ) ;
+    grid-template-columns: repeat(auto-fit, min(100%, 330px));
     justify-content: space-around;
     column-gap: 40px;
     row-gap: 40px;
@@ -9,8 +9,9 @@
     align-content: center;
 }
 
-@media (max-width: 1024px) {
-    .section{
-        justify-content: space-around;
+@media (max-width: 768px) {
+    .section {
+        margin: 30px 20px;
+        row-gap: 30px;
     }
 }
