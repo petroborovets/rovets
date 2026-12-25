@@ -16,11 +16,11 @@ function Header() {
 
     return (
         <header className={s.header}>
-            <Link to="/rovets/" className={s.header_logo}>ROVETS</Link>
+            <Link to="/" className={s.header_logo}>ROVETS</Link>
             <nav className={s.header_nav}>
                 <ul>
                     <li className={s.header_nav_li}>
-                        <Link className={s.header_nav_li_link} to="/rovets/" title="">{homeLabel}</Link>
+                        <Link className={s.header_nav_li_link} to="/" title="">{homeLabel}</Link>
                     </li>
 
                     <li className={s.header_nav_li}>
@@ -29,7 +29,7 @@ function Header() {
                             <div className={s.header_nav_li_dropdown_content}>
                                 {categories.map(cat =>
                                     <Link key={cat.id} className={s.header_nav_li_dropdown_content_link}
-                                          to={"/rovets/category/" + cat.id} title="">{cat.name}</Link>
+                                          to={"/category/" + cat.id} title="">{cat.name}</Link>
                                 )}
                             </div>
                         </div>
@@ -38,7 +38,7 @@ function Header() {
                     </li>
 
                     <li className={s.header_nav_li}>
-                        <Link className={s.header_nav_li_link} to="/rovets/about" title="">{aboutLabel}</Link>
+                        <Link className={s.header_nav_li_link} to="/about" title="">{aboutLabel}</Link>
                     </li>
 
                     {/*<li className={s.header_nav_li}>*/}
@@ -52,7 +52,7 @@ function Header() {
             <a className={s.header_search}></a>
             */}
 
-            <Link className={s.header_contact} to="/rovets/contact" title="">{contactLabel}</Link>
+            <Link className={s.header_contact} to="/contact" title="">{contactLabel}</Link>
 
         </header>
     );

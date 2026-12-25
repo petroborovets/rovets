@@ -10,11 +10,11 @@ function FeaturedSectionEntry(props) {
     const defaultAuthor = 'Petro Borovets'
 
     return (
-        <Link to={"/rovets/post/" + id} className={s.section_entry_link}>
+        <Link to={"/post/" + id} className={s.section_entry_link}>
             <div className={s.section_entry}>
                 <img src={ORIGIN_URL + image} alt="photo"/>
 
-                <Link to={"/rovets/category/" + category} className={s.section_entry_cat}>{categoryName}</Link>
+                <Link to={"/category/" + category} className={s.section_entry_cat}>{categoryName}</Link>
                 <h2 className={s.section_entry_title}>{title}</h2>
                 <div className={s.section_entry_date_and_author}>
                     {
