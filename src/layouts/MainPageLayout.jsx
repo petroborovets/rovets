@@ -1,4 +1,4 @@
-import {Outlet} from "react-router-dom";
+import {Outlet} from "react-router";
 import s from "./MainPageLayour.module.css"
 
 import Header from "../components/header/Header.jsx";
