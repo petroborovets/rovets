@@ -1,0 +1,83 @@
+.contact_page {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1150px;
+    margin: 40px auto 80px;
+    padding: 0 50px;
+    color: rgba(0, 0, 0, 0.8);
+}
+
+.contact_page_photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+    object-fit: cover;
+    box-shadow: 0 0 20px 3px rgba(0, 0, 0, 0.3);
+}
+
+.contact_page_header {
+    text-align: center;
+    font-family: "Libre Baskerville", serif;
+    font-size: 3rem;
+    letter-spacing: .1rem;
+    margin-top: 40px;
+    padding-bottom: 20px;
+    border-bottom: rgba(0, 0, 0, 0.1) solid 1px;
+}
+
+.contact_page_intro {
+    max-width: 620px;
+    margin: 30px auto 40px;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 300;
+    line-height: 1.9;
+    text-wrap: balance;
+    letter-spacing: .05rem;
+}
+
+.contact_page_links {
+    max-width: 620px;
+    margin: 0 auto;
+    list-style: none;
+}
+
+.contact_page_links li + li {
+    border-top: rgba(0, 0, 0, 0.1) solid 1px;
+}
+
+.contact_page_link {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 30px;
+    padding: 22px 0;
+    color: inherit;
+    text-decoration: none;
+}
+
+.contact_page_link_label {
+    font-size: 1rem;
+    color: rgba(0, 0, 0, 0.6);
+}
+
+.contact_page_link_value {
+    font-family: "Libre Baskerville", serif;
+    font-size: 1.25rem;
+    text-decoration: underline;
+    text-decoration-color: rgba(0, 0, 0, 0.25);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+    transition: text-decoration-color .3s;
+}
+
+.contact_page_link:hover .contact_page_link_value {
+    color: #111111;
+    text-decoration-color: currentColor;
+}
+
+.contact_page_link:focus-visible {
+    outline: 2px solid rgba(0, 0, 0, 0.6);
+    outline-offset: 4px;
+}
