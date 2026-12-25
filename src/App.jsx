@@ -1,6 +1,6 @@
 import "./App.css"
 import HomePage from "./pages/home/HomePage.jsx"
-import {createHashRouter} from "react-router";
+import {createBrowserRouter} from "react-router";
 import {RouterProvider} from "react-router/dom";
 import AboutPage from "./pages/about/AboutPage.jsx";
 import ContactPage from "./pages/contact/ContactPage.jsx";
@@ -8,7 +8,13 @@ import PostPage from "./pages/post/PostPage.jsx";
 import MainPageLayout from "./layouts/MainPageLayout.jsx";
 import CategoryPage from "./pages/category/CategoryPage.jsx";
 
-const router = createHashRouter([
+// Links shared before the switch from hash routing look like /rovets/#/rovets/post/8
+if (window.location.hash.startsWith('#/')) {
+    const path = window.location.hash.slice(1).replace(/^\/rovets(?=[/?]|$)/, '').replace(/^\//, '');
+    window.history.replaceState(null, '', import.meta.env.BASE_URL + path);
+}
+
+const router = createBrowserRouter([
     {
         path: '/',
         element: <MainPageLayout/>,
@@ -18,29 +24,25 @@ const router = createHashRouter([
                 element: <HomePage/>,
             },
             {
-                path: '/rovets',
-                element: <HomePage/>,
-            },
-            {
-                path: '/rovets/about',
+                path: '/about',
                 element: <AboutPage/>,
             },
             {
-                path: '/rovets/contact',
+                path: '/contact',
                 element: <ContactPage/>,
             },
             {
-                path: '/rovets/post/:postId',
+                path: '/post/:postId',
                 element: <PostPage/>
             }
             ,
             {
-                path: '/rovets/category/:categoryId',
+                path: '/category/:categoryId',
                 element: <CategoryPage/>
             }
         ],
     },
-])
+], {basename: import.meta.env.BASE_URL})
 
 function App() {
     return <RouterProvider router={router}/>

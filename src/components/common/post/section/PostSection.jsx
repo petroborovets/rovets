@@ -8,7 +8,7 @@ function PostSection({section, postId}) {
     const [isHeadingHoovered, setHeadingHoovered] = useState(false);
 
     const sectionIdParam = "?section-id=" + section.id;
-    const postSectionURLPath = "/rovets/post/" + postId + sectionIdParam;
+    const postSectionURLPath = "/post/" + postId + sectionIdParam;
 
     function copyLinkToClipBoard() {
         const href = window.location.href;
