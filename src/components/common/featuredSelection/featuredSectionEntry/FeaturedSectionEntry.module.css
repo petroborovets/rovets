@@ -8,9 +8,11 @@
     z-index: 5;
 }
 
-.section_entry:hover {
-    transform: scale(1.05);
-    box-shadow: 1px 1px 15px 10px rgba(0, 0, 0, 0.3);
+@media (hover: hover) {
+    .section_entry:hover {
+        transform: scale(1.05);
+        box-shadow: 1px 1px 15px 10px rgba(0, 0, 0, 0.3);
+    }
 }
 
 .section_entry img {

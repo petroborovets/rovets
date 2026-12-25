@@ -67,7 +67,13 @@
     transition: transform .5s;
 }
 
-.header_nav_li:hover .header_nav_li_dropdown_content {
+@media (hover: hover) {
+    .header_nav_li:hover .header_nav_li_dropdown_content {
+        visibility: visible;
+    }
+}
+
+.header_nav_li .header_nav_li_dropdown_content_open {
     visibility: visible;
 }
 
@@ -89,6 +95,9 @@
 
 .header_nav_li_dropdown {
     position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%;
 }
 
 .header_nav_li_link {
@@ -96,6 +105,13 @@
 }
 
 .header_nav_li_link_category {
+    height: 100%;
+    border: none;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
     color: rgba(0, 0, 0, .6);
     transition: transform .3s;
 }
@@ -119,8 +135,9 @@
     position: absolute;
     text-align: center;
     background-color: #f2f2f2;
-    left: -70%;
-    top: 2rem;
+    left: 50%;
+    top: 100%;
+    transform: translateX(-50%);
     box-shadow: 1px 1px 10px 5px rgba(0, 0, 0, 0.1);
     z-index: 9;
     min-width: 200px;
@@ -151,6 +168,44 @@
     transform: scale(1.1);
     color: #111111;
     letter-spacing: 2px;
+}
+
+/* Logo and contact on the first row, navigation on the second */
+@media (max-width: 600px) {
+    .header {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 0 20px;
+        font-size: 12px;
+    }
+
+    .header_logo,
+    .header_contact {
+        line-height: 48px;
+    }
+
+    .header_nav {
+        order: 1;
+        height: 44px;
+        max-width: none;
+        padding: 0;
+        font-size: 12px;
+        border-top: 1px solid rgba(0, 0, 0, .1);
+    }
+
+    .header_nav ul {
+        max-width: none;
+        justify-content: space-between;
+    }
+
+    .header_nav_li_link {
+        line-height: 44px;
+    }
+
+    .header_nav_li_dropdown_content_link {
+        font-size: 14px;
+        padding: 12px 15px;
+    }
 }
 
 /* Commenting out search until it is implemented*/

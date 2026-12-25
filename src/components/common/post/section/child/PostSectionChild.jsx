@@ -5,6 +5,8 @@ import ParagraphPostSection from "./paragraph/ParagraphPostSection.jsx";
 import YoutubeVideoPostSection from "./video/YoutubeVideoPostSection.jsx";
 import GoogleMap from "./map/GoogleMap.jsx";
 
+import useMediaQuery from "../../../../../hooks/useMediaQuery.js";
+
 import ImageGallery from "react-image-gallery";
 import "react-image-gallery/styles/image-gallery.css";
 
@@ -12,7 +14,11 @@ const Image = ({sectionChild}) => <ImagePostSection imageSrc={sectionChild.value
 const Paragraph = ({sectionChild}) => <ParagraphPostSection text={sectionChild.value} />
 const List = ({sectionChild}) => <ListPostSection list={sectionChild.value} />
 const YouTubeVideo = ({sectionChild}) => <YoutubeVideoPostSection videoSrc={sectionChild.value} />
-const Gallery = ({sectionChild}) => <ImageGallery additionalClass={s.gallery_section_child} items={sectionChild.value} thumbnailPosition={"left"} />
+const Gallery = ({sectionChild}) => {
+    const isSmallScreen = useMediaQuery("(max-width: 768px)");
+    return <ImageGallery additionalClass={s.gallery_section_child} items={sectionChild.value}
+                         thumbnailPosition={isSmallScreen ? "bottom" : "left"} />
+}
 const Map = ({sectionChild}) => <GoogleMap mapSrc={sectionChild.value} />
 
 function PostSectionChild({sectionChild}) {
