@@ -1,6 +1,5 @@
 import s from './FeaturedSection.module.css';
 import FeaturedSectionEntry from "./featuredSectionEntry/FeaturedSectionEntry.jsx";
-import PropTypes from "prop-types";
 import {useLanguage} from "../../../context/LanguageContext.jsx";
 
 function FeaturedSection({categoryId}) {
@@ -39,9 +38,5 @@ function FeaturedSection({categoryId}) {
         </div>
     );
 }
-
-FeaturedSection.propTypes = {
-    categoryId: PropTypes.number
-};
 
 export default FeaturedSection;

@@ -1,5 +1,5 @@
 import s from './Header.module.css'
-import {Link} from "react-router-dom";
+import {Link} from "react-router";
 
 import caterotiesJson from "../../constants/categories.json";
 import {useLanguage} from "../../context/LanguageContext.jsx";

@@ -1,4 +1,4 @@
-import {useParams} from "react-router-dom";
+import {useParams} from "react-router";
 import FeaturedSection from "../../components/common/featuredSelection/FeaturedSection.jsx";
 import s from "./CategoryPage.module.css";
 

@@ -6,9 +6,8 @@ import YoutubeVideoPostSection from "./video/YoutubeVideoPostSection.jsx";
 import GoogleMap from "./map/GoogleMap.jsx";
 
 import ImageGallery from "react-image-gallery";
-import "react-image-gallery/styles/css/image-gallery.css";
+import "react-image-gallery/styles/image-gallery.css";
 
-/* eslint-disable react/prop-types */
 const Image = ({sectionChild}) => <ImagePostSection imageSrc={sectionChild.value} imageAlt={"Post Section Image"}/>
 const Paragraph = ({sectionChild}) => <ParagraphPostSection text={sectionChild.value} />
 const List = ({sectionChild}) => <ListPostSection list={sectionChild.value} />

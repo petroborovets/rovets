@@ -1,6 +1,7 @@
 import "./App.css"
 import HomePage from "./pages/home/HomePage.jsx"
-import {createHashRouter, RouterProvider} from "react-router-dom";
+import {createHashRouter} from "react-router";
+import {RouterProvider} from "react-router/dom";
 import AboutPage from "./pages/about/AboutPage.jsx";
 import ContactPage from "./pages/contact/ContactPage.jsx";
 import PostPage from "./pages/post/PostPage.jsx";

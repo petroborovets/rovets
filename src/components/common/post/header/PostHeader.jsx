@@ -2,9 +2,8 @@ import postStyles from "../../../../pages/post/PostPage.module.css";
 import s from "./PostHeader.module.css";
 
 import {ORIGIN_URL} from "../../../../constants/pathConstants.js";
-import {Link} from "react-router-dom";
+import {Link} from "react-router";
 
-/* eslint-disable react/prop-types */
 function PostHeader(props) {
     const post = props.post;
 
