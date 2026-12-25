@@ -22,8 +22,11 @@ pushed to it in November 2026, so don't recreate it. Work on a branch and don't 
 
 ## Architecture
 
-- Routing uses `createHashRouter` in `src/App.jsx`, so URLs look like `/rovets/#/rovets/post/8`. The `/rovets` prefix
-  appears in the Vite `base`, in every route and link, and in `ORIGIN_URL` (`src/constants/pathConstants.js`).
+- Routing uses `createBrowserRouter` in `src/App.jsx`, so URLs look like `/rovets/post/8`. The `/rovets` prefix comes
+  from the Vite `base` (also the router's `basename`), so routes and links omit it (`/post/8`). It is repeated only in
+  `ORIGIN_URL` (`src/constants/pathConstants.js`) and in the redirect for old `/rovets/#/rovets/...` links in `App.jsx`.
+- GitHub Pages has no SPA fallback, so a plugin in `vite.config.js` copies `index.html` to a file per route (e.g.
+  `post/8.html`). Posts and categories are picked up automatically; add any other new route there too.
 - Posts are JSON files loaded with `import.meta.glob`, so a new file is picked up without registering it.
 - `LanguageContext` holds the language (`en` or `ukr`), toggled by the flag in the footer. It isn't persisted. UI labels
   are inline ternaries in the components.
