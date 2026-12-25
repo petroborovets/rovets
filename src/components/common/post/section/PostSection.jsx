@@ -1,9 +1,8 @@
-import {Link} from "react-router-dom";
+import {Link} from "react-router";
 import s from './PostSection.module.css';
 import PostSectionChild from "./child/PostSectionChild.jsx";
 import {useState} from "react";
 
-/* eslint-disable react/prop-types */
 function PostSection({section, postId}) {
     const [isLinkClicked, setLinkClicked] = useState(false);
     const [isHeadingHoovered, setHeadingHoovered] = useState(false);

@@ -1,5 +1,4 @@
 import s from "./ListPostSection.module.css"
-import PropTypes from "prop-types";
 
 function ListPostSection({list}) {
     return (
@@ -11,10 +10,6 @@ function ListPostSection({list}) {
             }
         </ul>
     )
-}
-
-ListPostSection.propTypes = {
-    list: PropTypes.array
 }
 
 export default ListPostSection;

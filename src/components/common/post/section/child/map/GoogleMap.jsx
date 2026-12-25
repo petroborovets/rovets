@@ -1,5 +1,4 @@
 import s from './GoogleMap.module.css';
-import PropTypes from "prop-types";
 
 function GoogleMap({mapSrc}) {
     return (
@@ -9,10 +8,6 @@ function GoogleMap({mapSrc}) {
                 referrerPolicy="no-referrer-when-downgrade"></iframe>
         </div>
     )
-}
-
-GoogleMap.propTypes = {
-    mapSrc: PropTypes.string.isRequired
 }
 
 export default GoogleMap;

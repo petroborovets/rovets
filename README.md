@@ -11,11 +11,10 @@ Hosted on GitHub Pages: https://petroborovets.github.io/rovets/
 ### Pre-requirements:
 1. Install homebrew by running: `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`.
 2. Install nvm, check doc: https://github.com/nvm-sh/nvm?tab=readme-ov-file#install--update-script.
-3. Install node v20 by running: `nvm install 20`, check version by running `nvm --version`. I am running `v20.12.2`.
-4. Check npm version by running `npm --version`, I am running `10.5.0`.
+3. Install the Node version from `.nvmrc` by running `nvm install` in the project folder. After that, run `nvm use` in each new terminal.
 
 ### To start in dev mode run:
-`npm install`
+`npm install`<br />
 `npm run dev`
 
 Currently, two official plugins are available:

@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {useParams} from "react-router-dom";
+import {useParams} from "react-router";
 import s from "./PostPage.module.css";
 import PostHeader from "../../components/common/post/header/PostHeader.jsx";
 import PostSection from "../../components/common/post/section/PostSection.jsx";

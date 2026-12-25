@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dev",
+      "runtimeExecutable": "zsh",
+      "runtimeArgs": ["-lc", "nvm exec npm run dev -- --strictPort"],
+      "port": 5173
+    }
+  ]
+}

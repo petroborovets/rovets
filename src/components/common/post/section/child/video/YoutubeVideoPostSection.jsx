@@ -1,5 +1,4 @@
 import s from './YutubeVideoPostSection.module.css';
-import PropTypes from "prop-types";
 
 function YoutubeVideoPostSection({videoSrc}) {
     return (
@@ -12,10 +11,6 @@ function YoutubeVideoPostSection({videoSrc}) {
             />
         </div>
     )
-}
-
-YoutubeVideoPostSection.propTypes = {
-    videoSrc: PropTypes.string.isRequired
 }
 
 export default YoutubeVideoPostSection;

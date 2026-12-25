@@ -2,9 +2,8 @@ import s from './FeaturedSectionEntry.module.css';
 
 import categoriesJson from './../../../../constants/categories.json'
 import {ORIGIN_URL} from "../../../../constants/pathConstants.js";
-import {Link} from "react-router-dom";
+import {Link} from "react-router";
 
-/* eslint-disable react/prop-types */
 function FeaturedSectionEntry(props) {
     const {id, image, category, title, author, date} = props
     const categoryName = categoriesJson?.categories?.filter(c => c.id === category)[0]?.name || 'Unknown Category';
