@@ -5,6 +5,7 @@
 }
 
 .post_section_heading_text {
+    min-width: 0;
 }
 
 .post_section_link {
@@ -19,4 +20,17 @@
 
 .post_section_link_visible {
     opacity: 1;
+}
+
+/* No hover on touch screens, so the link is always visible there */
+@media (hover: none) {
+    .post_section_link {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .post_section_heading_text {
+        font-size: 1.6rem;
+    }
 }

@@ -62,3 +62,32 @@
 .language_toggle_container span {
     font-size: 2.3rem;
 }
+
+@media (max-width: 768px) {
+    .footer {
+        flex-direction: column;
+        gap: 30px;
+        padding: 40px 20px;
+        text-align: center;
+        letter-spacing: .05rem;
+    }
+
+    .footer_left,
+    .footer_right {
+        max-width: 100%;
+    }
+
+    .footer_left_about_title:after {
+        margin: 10px auto 0;
+    }
+
+    .language_toggle_container {
+        float: none;
+        justify-content: center;
+    }
+
+    .footer_right_copyright {
+        margin-top: 20px;
+        text-align: center;
+    }
+}

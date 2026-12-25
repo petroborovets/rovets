@@ -1,11 +1,18 @@
 .category_page_header {
     text-align: center;
     font-family: "Libre Baskerville", serif;
-    font-size: 3rem;
+    font-size: clamp(1.75rem, 7vw, 3rem);
     letter-spacing: .1rem;
     margin: 40px auto 20px;
     padding-bottom: 20px;
     color: rgba(0, 0, 0, 0.8);
     border-bottom: rgba(0, 0, 0, 0.1) solid 1px;
     max-width: max-content;
+}
+
+@media (max-width: 768px) {
+    .category_page_header {
+        margin: 30px auto 0;
+        padding: 0 20px 20px;
+    }
 }
