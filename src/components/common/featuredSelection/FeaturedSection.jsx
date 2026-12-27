@@ -1,16 +1,13 @@
 import s from './FeaturedSection.module.css';
 import FeaturedSectionEntry from "./featuredSectionEntry/FeaturedSectionEntry.jsx";
 import {useLanguage} from "../../../context/LanguageContext.jsx";
-import {getPosts} from "../../../utils/posts.js";
+import {getVisiblePosts} from "../../../utils/posts.js";
 
 function FeaturedSection({categoryId}) {
     const {language} = useLanguage();
 
-    // Filter and sort posts
-    const filteredPosts = getPosts(language)
-        .filter(post => (categoryId ? post.category === categoryId : true))
-        .filter(post => post.hidden !== true)
-        .sort((a, b) => (Date.parse(a.date) > Date.parse(b.date) ? -1 : 1));
+    const filteredPosts = getVisiblePosts(language)
+        .filter(post => (categoryId ? post.category === categoryId : true));
 
     return (
         <div className={s.section}>

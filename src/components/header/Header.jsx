@@ -35,6 +35,7 @@ function Header() {
 
     let homeLabel = language === "en" ? "Home" : "Дім"
     let categoriesLabel = language === "en" ? "Categories" : "Категорії"
+    let photosLabel = language === "en" ? "Photos" : "Фото"
     let aboutLabel = language === "en" ? "About" : "Про нас"
     let contactLabel = language === "en" ? "Contact" : "Контакти"
 
@@ -62,6 +63,10 @@ function Header() {
                         </div>
 
 
+                    </li>
+
+                    <li className={s.header_nav_li}>
+                        <Link className={s.header_nav_li_link} to="/photos" title="">{photosLabel}</Link>
                     </li>
 
                     <li className={s.header_nav_li}>
