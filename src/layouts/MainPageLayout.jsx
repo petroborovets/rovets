@@ -6,13 +6,15 @@ import Header from "../components/header/Header.jsx";
 import Footer from "../components/footer/Footer.jsx";
 import PreLoader from "../components/common/preLoader/PreLoader.jsx";
 
+// The photo viewer has its own history entry, but the page behind it is the same and may have scrolled to another photo
+const getScrollKey = (location) => location.state?.photoViewer ?? location.key;
 
 const MainPageLayout = () => {
     const {pathname} = useLocation();
 
     return (
         <div className={s.main_page_layout}>
-            <ScrollRestoration/>
+            <ScrollRestoration getKey={getScrollKey}/>
             <PreLoader />
             <Header/>
             {/* The key makes each page a new element, so the old one fades out where it was, whatever the scroll */}

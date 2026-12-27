@@ -1,0 +1,80 @@
+.viewer {
+    /* A soft shadow instead of the library's outlines, to stay visible on bright photos */
+    --pswp-icon-color-secondary: transparent;
+    --pswp-icon-stroke-color: transparent;
+    --shadow: 0 0 3px rgba(0, 0, 0, 0.7);
+}
+
+.viewer :global(.pswp__icn) {
+    filter: drop-shadow(var(--shadow));
+}
+
+.viewer :global(.pswp__counter) {
+    text-shadow: var(--shadow);
+}
+
+.details_button {
+    position: absolute;
+    right: calc(10px + env(safe-area-inset-right));
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    z-index: 11;
+    width: 44px;
+    height: 44px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 20px;
+    color: #FFFFFF;
+    text-shadow: var(--shadow);
+}
+
+/* Must beat the library's own opacity, which also fades the controls in and out */
+.viewer:global(.pswp--ui-visible) .details_button {
+    opacity: .5;
+}
+
+.viewer:global(.pswp--ui-visible) .details_button[aria-expanded="true"],
+.viewer:global(.pswp--ui-visible) .details_button:focus-visible {
+    opacity: 1;
+}
+
+@media (hover: hover) {
+    .viewer:global(.pswp--ui-visible) .details_button:hover {
+        opacity: 1;
+    }
+}
+
+.details {
+    position: absolute;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 10;
+    width: max-content;
+    max-width: calc(100% - 120px);
+    padding: 12px 18px;
+    border-radius: 14px;
+    background-color: rgba(30, 30, 30, 0.7);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    color: #FFFFFF;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.details p {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 14px;
+}
+
+.details p + p {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.details[hidden],
+.details:empty,
+.details_button[hidden] {
+    display: none;
+}

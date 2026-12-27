@@ -38,6 +38,10 @@ pushed to it in November 2026, so don't recreate it. Work on a branch and don't 
   post's cover between its card and its page, and the timing is in `App.css`. `getContext` in `App.jsx` is what makes
   Back animate. Don't use React Router's deprecated `viewTransition` prop.
 - Keep `Photo` images lazy: React holds a page change for up to 500ms while other images load.
+- Photos in posts open full screen in a PhotoSwipe viewer (`src/components/common/photo/viewer/`). Wrap a `Photo` in
+  `PhotoButton` to make it open; without it, a photo stays static. A gallery opens as its own set, all other photos of a
+  post as another. The viewer adds a history entry so that Back closes it, and `getScrollKey` in `MainPageLayout.jsx`
+  keeps the scroll position when it does.
 - `LanguageContext` holds the language (`en` or `ukr`), toggled by the flag in the footer. It isn't persisted. UI labels
   are inline ternaries in the components.
 - Styling is CSS Modules, one per component, imported as `s`.
