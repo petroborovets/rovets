@@ -10,8 +10,10 @@ const PHOTOS_DIR = join(ROOT, 'photos')
 const POSTS_DIR = join(ROOT, 'src/constants/posts')
 const CACHE_DIR = join(ROOT, 'node_modules/.cache/photos')
 
-const WIDTHS = [320, 800, 1600, 2560]
-const QUALITY = 80
+// For gallery thumbnails, cards, posts on regular screens, posts on 2x screens, and full screen on 4K
+const WIDTHS = [320, 800, 1600, 2560, 3840]
+// smartSubsample keeps fine colored edges sharp, which WebP otherwise blurs
+const WEBP = {quality: 90, smartSubsample: true}
 
 const MODULE_ID = 'virtual:photos'
 const RESOLVED_ID = '\0' + MODULE_ID
@@ -47,14 +49,17 @@ async function describePhoto(path) {
   return {width, height, widths, camera: readCameraDetails(exif) ?? undefined}
 }
 
-/** A resized WebP without any metadata, cached by content so that only new photos cost time. */
+/**
+ * A resized WebP, cached by content so that only new photos cost time. It keeps the color profile, because phone photos
+ * use colors outside sRGB, and drops all other metadata.
+ */
 async function resizePhoto(path, width) {
   const file = readFileSync(join(PHOTOS_DIR, path))
-  const key = createHash('sha256').update(file).update(`${width}:${QUALITY}`).digest('hex')
+  const key = createHash('sha256').update(file).update(JSON.stringify({width, WEBP, icc: true})).digest('hex')
   const cached = join(CACHE_DIR, `${key}.webp`)
   if (existsSync(cached)) return readFileSync(cached)
 
-  const resized = await sharp(file).autoOrient().resize({width}).webp({quality: QUALITY}).toBuffer()
+  const resized = await sharp(file).autoOrient().resize({width}).keepIccProfile().webp(WEBP).toBuffer()
   mkdirSync(CACHE_DIR, {recursive: true})
   // Rename so that an interrupted run can't leave half a file in the cache
   const temporary = `${cached}.${process.pid}.tmp`
