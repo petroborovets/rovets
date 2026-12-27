@@ -1,7 +1,7 @@
 .header {
     background-color: var(--header);
     width: 100%;
-    top: 0;
+    position: relative;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -43,19 +43,20 @@
     letter-spacing: .1rem;
     font-size: 12px;
     font-weight: 500;
-    height: 100%;
-    width: 100%;
+    /* In the middle of the screen, whatever the widths of the logo and the contact link beside it */
+    position: absolute;
+    inset: 0;
     margin: 0 auto;
-    max-width: 450px;
-    padding: 0 15px;
+    width: min(420px, 100% - 260px);
 }
 
+/* Equal columns, so that the middle link is in the middle too */
 .header_nav ul {
     height: 100%;
-    display: flex;
-    max-width: 900px;
-    width: 100%;
-    justify-content: space-around;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    justify-items: center;
 }
 
 .header_nav_li {
@@ -184,15 +185,15 @@
 
     .header_nav {
         order: 1;
+        position: static;
         height: 44px;
-        max-width: none;
-        padding: 0;
+        width: 100%;
         font-size: 12px;
         border-top: 1px solid var(--line);
     }
 
     .header_nav ul {
-        max-width: none;
+        display: flex;
         justify-content: space-between;
     }
 
