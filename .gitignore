@@ -15,6 +15,16 @@ dist-ssr
 # Posts deleted in the editor
 .deleted-posts
 
+# Recorded rides: they show times and the way home
+*.gpx
+*.fit
+*.tcx
+*.kml
+*.kmz
+*.gpx.gz
+*.fit.gz
+*.tcx.gz
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -1,48 +1,13 @@
-import {useRef, useState} from "react";
+import {useRef} from "react";
 import s from "./Editor.module.css";
+import FileDrop from "./FileDrop.jsx";
 import {addPendingPhoto, getPhotoName, getPhotoUrl, PHOTO_TYPES} from "./pendingPhotos.js";
 
-/** Takes photos that are dropped on it or chosen with a click. `onAdd` gets their paths. */
-function PhotoDrop({multiple = false, onAdd, children, label}) {
-    const [isOver, setOver] = useState(false);
-    const [error, setError] = useState("");
-
-    function addFiles(files) {
-        const accepted = files.filter(file => PHOTO_TYPES.includes(file.type));
-        const rejected = files.filter(file => !accepted.includes(file));
-        setError(rejected.length
-            ? `Only JPEG, PNG and WebP photos work. Not added: ${rejected.map(file => file.name).join(", ")}`
-            : "");
-        if (accepted.length) onAdd((multiple ? accepted : accepted.slice(0, 1)).map(addPendingPhoto));
-    }
-
-    function onDrop(event) {
-        setOver(false);
-        if (!event.dataTransfer.files.length) return;
-        event.preventDefault();
-        addFiles([...event.dataTransfer.files]);
-    }
-
-    return (
-        <div className={`${s.photo_drop} ${isOver ? s.photo_drop_over : ""}`} onDrop={onDrop}
-             onDragOver={event => {
-                 if (!event.dataTransfer.types.includes("Files")) return;
-                 event.preventDefault();
-                 setOver(true);
-             }}
-             onDragLeave={() => setOver(false)}>
-            {children}
-            <label className={s.photo_choose}>
-                {label}
-                <input type="file" accept={PHOTO_TYPES.join()} multiple={multiple} onChange={event => {
-                    addFiles([...event.target.files]);
-                    event.target.value = ""; // so that choosing the same file again works
-                }}/>
-            </label>
-            {error && <p className={s.error}>{error}</p>}
-        </div>
-    );
-}
+/** `onAdd` gets the paths of the new photos. */
+const PhotoDrop = ({onAdd, ...props}) => (
+    <FileDrop accept={PHOTO_TYPES.join()} isAccepted={file => PHOTO_TYPES.includes(file.type)}
+              expected="JPEG, PNG and WebP photos" onAdd={files => onAdd(files.map(addPendingPhoto))} {...props}/>
+);
 
 const Thumbnail = ({path}) => <img src={getPhotoUrl(path)} alt={getPhotoName(path)} title={getPhotoName(path)} draggable={false}/>;
 

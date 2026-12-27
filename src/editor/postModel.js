@@ -1,5 +1,7 @@
 // The editor works on one post with both languages in it, and splits it into the two files on save.
 
+import {cleanRoute, createSeeds, MIN_HIDDEN} from "./route.js";
+
 export const LANGUAGES = ["en", "ukr"];
 export const LANGUAGE_NAMES = {en: "English", ukr: "Ukrainian"};
 
@@ -9,7 +11,7 @@ export const BLOCK_TYPES = {
     image: "Photo",
     images: "Gallery",
     youtubeVideo: "Video",
-    map: "Map",
+    route: "Ride map",
 };
 
 const KNOWN_FIELDS = ["id", "date", "category", "image", "previewPosition", "title", "author", "hidden", "headSection", "sections"];
@@ -179,22 +181,45 @@ export function replacePhotos(post, replace) {
     };
 }
 
+/** Changes every new ride of a post with `replace`, which may be asynchronous. */
+export async function replaceNewRides(post, replace) {
+    const sections = [];
+    for (const section of post.sections) {
+        const blocks = [];
+        for (const block of section.blocks) {
+            const isNew = block.type === "route" && isNewRide(block.value);
+            blocks.push(isNew ? {...block, value: await replace(block.value)} : block);
+        }
+        sections.push({...section, blocks});
+    }
+    return {...post, sections};
+}
+
 /** Turns any link to a YouTube video into the address for embedding. Returns other text as it is. */
 export function toVideoUrl(text) {
     const id = text.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/))([\w-]{11})/)?.[1];
     return id ? `https://www.youtube.com/embed/${id}` : text.trim();
 }
 
-/** Takes the address out of the HTML that Google Maps offers under Share > Embed a map. */
-export function toMapUrl(text) {
-    const src = text.match(/<iframe[^>]*\ssrc="([^"]+)"/)?.[1];
-    return (src ?? text).replaceAll("&amp;", "&").trim();
+/**
+ * The value of a ride map until the first save, which turns it into the name of a route file. `start` and `finish` are the
+ * hidden distances in meters, `places` are the private places of earlier rides.
+ */
+export function createRide(points, places) {
+    return {points, places, seeds: createSeeds(), start: MIN_HIDDEN, finish: MIN_HIDDEN, isPrivate: true};
 }
 
-const URL_CHECKS = {
-    youtubeVideo: [/^https:\/\/www\.youtube(-nocookie)?\.com\/embed\/[\w-]+/, "a YouTube link"],
-    map: [/^https:\/\/www\.google\.com\/maps\/(d\/)?embed\?/, "the embed code from Google Maps"],
-};
+export const isNewRide = (value) => typeof value === "object";
+
+const publicLines = new WeakMap();
+
+/** The part of a new ride that gets published. */
+export function getPublicLines(ride) {
+    if (!publicLines.has(ride)) publicLines.set(ride, cleanRoute(ride));
+    return publicLines.get(ride);
+}
+
+const VIDEO_URL = /^https:\/\/www\.youtube(-nocookie)?\.com\/embed\/[\w-]+/;
 
 /** What prevents a post from being saved, and what is only worth a look. */
 export function findProblems(post) {
@@ -227,8 +252,11 @@ export function findProblems(post) {
                 });
             }
             if ((type === "image" || type === "images") && !value.length) errors.push(`${name}: add a photo or delete the block`);
-            const [pattern, expected] = URL_CHECKS[type] ?? [];
-            if (pattern && !pattern.test(value)) errors.push(`${name}: paste ${expected} or delete the block`);
+            if (type === "youtubeVideo" && !VIDEO_URL.test(value)) errors.push(`${name}: paste a YouTube link or delete the block`);
+            if (type === "route") {
+                if (!value) errors.push(`${name}: add a GPX file or delete the block`);
+                else if (isNewRide(value) && !getPublicLines(value).length) errors.push(`${name}: hide less of the ride`);
+            }
         });
     });
     return {errors, warnings};

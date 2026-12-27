@@ -44,6 +44,15 @@ pushed to it in November 2026, so don't recreate it. Work on a branch and don't 
   `PhotoButton` to make it open; without it, a photo stays static. A gallery opens as its own set, all other photos of a
   post as another. The viewer adds a history entry so that Back closes it, and `getScrollKey` in `MainPageLayout.jsx`
   keeps the scroll position when it does.
+- Ride maps (`src/components/common/post/section/child/route/`) use MapLibre with tiles from OpenFreeMap (free, no key).
+  Until the map loads, or if it can't, an SVG shows the line at the same spot. The same map moves into a `<dialog>` to
+  open full screen, with a history entry like the photo viewer. Dark mode recolors the light map style.
+- Routes in `src/constants/routes/` are public, so they hold nothing but rounded lines, in the direction of travel.
+  `src/editor/route.js` cuts at least 500 m around the start and finish in the browser, before anything is saved, so the
+  markers on a map show where the public line starts and ends. Never write a route file by hand or from a script, and
+  never put a recorded ride (GPX, FIT...) in the project. The build and a Git hook (`scripts/check-commit.js`) check
+  this. The hook needs `git config core.hooksPath .githooks` once per clone. It also knows the private places, which are
+  in `~/.config/rovets/`, outside the project.
 - The Photos page (`/photos`) shows the photos of visible posts, except the Store category, grouped by post, as one
   viewer set. It includes only images with camera details (`isPhotograph` in `photoSources.js`), which leaves out
   screenshots, maps and drawings, but also photos that lost their EXIF data, e.g. in a messenger.
@@ -74,7 +83,7 @@ Each post needs two files with the same name and `id`: `src/constants/posts/en/<
 - `date` must be parseable by `Date.parse` (e.g. `Mar 26, 2025`), because posts are sorted by it.
 - `sections[].children[]` items have a `type` and `value`, mapped to components in `PostSectionChild.jsx`: `paragraph`
   (HTML), `list` (array of HTML strings), `image` (path), `images` (gallery, array of paths), `youtubeVideo` (embed URL),
-  `map` (embed URL).
+  `route` (name of a file in `src/constants/routes/`, which only the editor can create).
 - Section ids must be unique within a post, and child ids within their section: they are React keys, and section ids are
   also link anchors.
 - Photos live in `photos/`, and paths are relative to it without a leading slash (`brela/route.jpeg`). A missing photo

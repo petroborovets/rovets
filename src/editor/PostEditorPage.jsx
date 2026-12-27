@@ -3,7 +3,7 @@ import {Link, useBlocker, useLoaderData, useNavigate, useParams} from "react-rou
 import s from "./Editor.module.css";
 import categoriesJson from "../constants/categories.json";
 import usePageTitle from "../hooks/usePageTitle.js";
-import {deletePost, savePost, uploadPhotos} from "./api.js";
+import {deletePost, savePost, saveRides, uploadPhotos} from "./api.js";
 import {getPendingFile} from "./pendingPhotos.js";
 import {PhotoField} from "./PhotoFields.jsx";
 import {
@@ -46,8 +46,8 @@ function PostEditor({initialPost, initialVersions}) {
         setSaving(true);
         setError("");
         try {
-            const uploaded = await uploadPhotos(post, photoFolder);
-            // If saving the post fails, the photos needn't be copied again
+            const uploaded = await saveRides(await uploadPhotos(post, photoFolder));
+            // If saving the post fails, they needn't be copied again
             setPost(uploaded);
             const saved = await savePost(uploaded, versions);
             setPost(saved.post);
@@ -63,7 +63,7 @@ function PostEditor({initialPost, initialVersions}) {
 
     async function remove() {
         const question = `Delete "${savedPost.title.en}" in both languages?\n\n`
-            + "The post, and photos that no other post uses, move to the .deleted-posts folder of the project.";
+            + "The post, and photos and maps that no other post uses, move to the .deleted-posts folder of the project.";
         if (!window.confirm(question)) return;
         setSaving(true);
         setError("");
@@ -95,7 +95,10 @@ function PostEditor({initialPost, initialVersions}) {
         return () => window.removeEventListener("beforeunload", onBeforeUnload);
     }, [isChanged]);
 
-    const blocker = useBlocker(({nextLocation}) => isChanged && !nextLocation.state?.isSaved);
+    const blocker = useBlocker(({currentLocation, nextLocation}) => (
+        // Opening a map full screen adds a history entry of the same page
+        isChanged && !nextLocation.state?.isSaved && nextLocation.pathname !== currentLocation.pathname
+    ));
     useEffect(() => {
         if (blocker.state !== "blocked") return;
         if (window.confirm("Leave without saving your changes?")) blocker.proceed();

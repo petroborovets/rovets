@@ -1,0 +1,135 @@
+.route_map {
+    position: relative;
+    margin: 40px auto 0;
+}
+
+.frame {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    max-height: 75vh;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background-color: var(--header);
+}
+
+/* 40px is PADDING in routeShape.js. The map puts the line at the same spot. */
+.line {
+    position: absolute;
+    top: 40px;
+    left: 40px;
+    width: calc(100% - 80px);
+    height: calc(100% - 80px);
+    overflow: visible;
+}
+
+.line path {
+    fill: none;
+    stroke: var(--route);
+    stroke-width: 4px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+
+/* Must beat the library's own position */
+.map.map {
+    position: absolute;
+    inset: 0;
+}
+
+/* Must beat the buttons of the editor, which shows maps too */
+.route_map .open {
+    position: absolute;
+    inset: 0;
+    border: none;
+    border-radius: var(--radius);
+    background: none;
+    cursor: zoom-in;
+}
+
+.open:focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 2px;
+}
+
+.attribution {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 2px 10px;
+    border-radius: 8px 0 var(--radius);
+    background-color: color-mix(in srgb, var(--background) 70%, transparent);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.attribution a {
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+.attribution a:hover {
+    text-decoration: underline;
+}
+
+.dialog {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    border: none;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: var(--background);
+}
+
+.dialog::backdrop {
+    background: none;
+}
+
+.dialog .attribution {
+    right: env(safe-area-inset-right);
+    bottom: env(safe-area-inset-bottom);
+    border-radius: 8px 0 0;
+}
+
+.full_screen {
+    position: absolute;
+    inset: 0;
+}
+
+.route_map .close {
+    position: absolute;
+    top: calc(12px + env(safe-area-inset-top));
+    right: calc(12px + env(safe-area-inset-right));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background-color: color-mix(in srgb, var(--surface) 75%, transparent);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    color: var(--text);
+    cursor: pointer;
+}
+
+.close svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+@media (max-width: 768px) {
+    .frame {
+        aspect-ratio: 1;
+    }
+}

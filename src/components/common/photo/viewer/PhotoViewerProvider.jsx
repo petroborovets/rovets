@@ -27,7 +27,7 @@ function PhotoViewerProvider({children}) {
     useEffect(() => {
         locationRef.current = location;
         const viewer = viewerRef.current;
-        if (viewer && !location.state?.photoViewer) whenOpen(viewer, () => viewer.close());
+        if (viewer && !location.state?.fullScreen) whenOpen(viewer, () => viewer.close());
     }, [location]);
 
     useEffect(() => {
@@ -50,14 +50,14 @@ function PhotoViewerProvider({children}) {
         viewer.on("close", () => {
             if (viewerRef.current !== viewer) return;
             viewerRef.current = null;
-            if (locationRef.current.state?.photoViewer) navigate(-1);
+            if (locationRef.current.state?.fullScreen) navigate(-1);
         });
         viewer.init();
 
         const {pathname, search, key, state} = locationRef.current;
-        if (!state?.photoViewer) {
+        if (!state?.fullScreen) {
             // MainPageLayout uses the key to keep the scroll position when the viewer closes
-            navigate({pathname, search}, {state: {photoViewer: key}, preventScrollReset: true});
+            navigate({pathname, search}, {state: {fullScreen: key}, preventScrollReset: true});
         }
     }, [language, navigate]);
 

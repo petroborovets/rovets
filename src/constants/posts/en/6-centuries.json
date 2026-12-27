@@ -26,22 +26,20 @@
           "value": "Initially, I planned to stick to my “zone 2” training (for the non-cyclists: a chill pace). But, of course, that plan went out the window, as it usually does. Lesson learned: I should really stop obsessing over the numbers on my cycling computer."
         },
         {
-          "id": 3,
-          "type": "image",
-          "value": "cycling/centuries/2024-10-24/map.png"
+          "id": 8,
+          "type": "route",
+          "value": "centuries"
         },
         {
           "id": 4,
           "type": "paragraph",
           "value": "When I arrived in Zhovkva, I rewarded myself with a coffee and a tiny piece of Napoleon cake at a cozy \"Коц Coffee\" on the main square. They served the cake with some kind of sauce that was absolutely divine. I sat outside, soaking up the sun, eavesdropping on the locals’ cheerful conversations, and enjoying the warmth. Even better, a friendly dog strolled over, and after a short “chat,” decided to sit and chill beside me. A true gentleman of the canine world."
         },
-
         {
           "id": 5,
           "type": "paragraph",
           "value": "On the way back, things got a bit tougher, but the magic never faded. One of the highlights was a quiet, enchanting forest near Ivano-Frankove. The rolling hills there were a dream to ride through. As for the workout itself, I noticed I’ve improved at keeping a steady power output on climbs. All those short ascents in the 300–400-watt range felt surprisingly smooth. Progress feels good, even if it’s a bit nerdy to measure rides in watts."
         },
-
         {
           "id": 6,
           "type": "paragraph",
@@ -74,14 +72,14 @@
           "value": "Ah, my first 100 kilometers. I still remember the night before - staring at the ceiling, second-guessing my life choices, and plotting a route that felt ambitious, even for the freshly motivated version of me. I’d trained consistently for months, but there’s always that little voice that wonders, “Can I really do this?” Especially when the Carpathian Mountains are involved. The hills! And, well, gravity wasn’t exactly my best friend."
         },
         {
-          "id": 2,
-          "type": "image",
-          "value": "cycling/centuries/first-100-route.jpeg"
+          "id": 7,
+          "type": "route",
+          "value": "centuries-2"
         },
         {
           "id": 3,
           "type": "paragraph",
-          "value": "The ride began with a chill in the air - one of those mornings where you question why anyone would voluntarily leave a warm bed for a cold saddle. But as the sun kissed the mountains, the beauty of the Carpathians stole the show, and all my pre-ride worries melted away. Cold? What cold? I mean, except for the moments when I could only think about the cold. I stayed in <a href=\"https://www.booking.com/Share-eqDVX1\" target=\"_blank\">HVOYA apart-hotel<a/> in Bukovel, plan was to ride from <b>Bukovel</b> west exit -> <b>Bilyn</b> -> <b>Yablunytsia</b> -> <b>Tatariv</b> -> and back to <b>Bukovel</b> but entering from the east. It sounded simple enough. In reality? Well, let’s just say every hill had a sense of humor I wasn’t quite ready for."
+          "value": "The ride began with a chill in the air - one of those mornings where you question why anyone would voluntarily leave a warm bed for a cold saddle. But as the sun kissed the mountains, the beauty of the Carpathians stole the show, and all my pre-ride worries melted away. Cold? What cold? I mean, except for the moments when I could only think about the cold. I stayed in <a href=\"https://www.booking.com/Share-eqDVX1\" target=\"_blank\">HVOYA apart-hotel</a> in Bukovel, plan was to ride from <b>Bukovel</b> west exit → <b>Bilyn</b> → <b>Yablunytsia</b> → <b>Tatariv</b> → and back to <b>Bukovel</b> but entering from the east. It sounded simple enough. In reality? Well, let’s just say every hill had a sense of humor I wasn’t quite ready for."
         },
         {
           "id": 4,
@@ -102,7 +100,7 @@
         {
           "id": 5,
           "type": "paragraph",
-          "value": "<b>Some stats from <a href=\"https://www.strava.com/activities/9716744953/overview\" target=\"_blank\">Strava<a/>:</b>"
+          "value": "<b>Some stats from <a href=\"https://www.strava.com/activities/9716744953/overview\" target=\"_blank\">Strava</a>:</b>"
         },
         {
           "id": 6,

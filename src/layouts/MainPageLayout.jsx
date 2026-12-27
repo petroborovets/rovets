@@ -6,8 +6,9 @@ import Header from "../components/header/Header.jsx";
 import Footer from "../components/footer/Footer.jsx";
 import PreLoader from "../components/common/preLoader/PreLoader.jsx";
 
-// The photo viewer has its own history entry, but the page behind it is the same and may have scrolled to another photo
-const getScrollKey = (location) => location.state?.photoViewer ?? location.key;
+// Photos and maps that are open full screen have their own history entry, but the page behind them is the same. It may have
+// scrolled to another photo.
+const getScrollKey = (location) => location.state?.fullScreen ?? location.key;
 
 const MainPageLayout = () => {
     const {pathname} = useLocation();
