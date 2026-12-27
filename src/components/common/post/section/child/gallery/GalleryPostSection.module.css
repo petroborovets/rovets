@@ -1,5 +1,15 @@
 .gallery_section_child {
-    margin-top: 30px;
+    margin-top: 40px;
+}
+
+.gallery_section_child :global(.image-gallery-slides) {
+    border-radius: var(--radius);
+}
+
+/* Clicking a photo opens it, so only keyboard users need the button */
+.gallery_section_child .open_button:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
 }
 
 /* Size the gallery to the current photo. By default react-image-gallery v2 uses the tallest one,

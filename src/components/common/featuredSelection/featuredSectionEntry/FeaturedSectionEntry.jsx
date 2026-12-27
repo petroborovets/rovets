@@ -12,7 +12,7 @@ function FeaturedSectionEntry(props) {
 
     return (
         <article className={s.section_entry}>
-            <PostCover postId={id} path={image} sizes={CARD_WIDTH} alt=""/>
+            <PostCover postId={id} place="card" path={image} sizes={CARD_WIDTH} alt=""/>
 
             <Link to={"/category/" + category} className={s.section_entry_cat}>{categoryName}</Link>
             <h2 className={s.section_entry_title}>

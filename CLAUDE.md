@@ -45,6 +45,11 @@ pushed to it in November 2026, so don't recreate it. Work on a branch and don't 
 - `LanguageContext` holds the language (`en` or `ukr`), toggled by the flag in the footer. It isn't persisted. UI labels
   are inline ternaries in the components.
 - Styling is CSS Modules, one per component, imported as `s`.
+- Colors, fonts, shadows, corner radius and the text width are CSS variables at the top of `App.css`. Use them instead of
+  fixed values: dark mode follows the system setting and only swaps the variables.
+- Fonts are self-hosted npm packages imported in `main.jsx`. Libre Baskerville has no Cyrillic letters, so Ukrainian
+  headings use Source Serif 4.
+- In posts, text is limited to `--text-width` while photos, galleries and maps use the full width.
 
 ## Writing posts
 

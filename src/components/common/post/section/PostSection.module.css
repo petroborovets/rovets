@@ -1,11 +1,15 @@
 .post_section_heading {
     display: flex;
     align-items: center;
-    margin-top: 40px;
+    max-width: var(--text-width);
+    margin: 64px auto 0;
 }
 
 .post_section_heading_text {
     min-width: 0;
+    font-size: 1.875rem;
+    line-height: 1.25;
+    letter-spacing: -.01em;
 }
 
 .post_section_link {
@@ -30,7 +34,11 @@
 }
 
 @media (max-width: 768px) {
+    .post_section_heading {
+        margin-top: 48px;
+    }
+
     .post_section_heading_text {
-        font-size: 1.6rem;
+        font-size: 1.5rem;
     }
 }

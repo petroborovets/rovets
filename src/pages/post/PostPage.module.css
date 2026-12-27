@@ -2,10 +2,10 @@
     box-sizing: border-box;
     width: 100%;
     max-width: 1150px;
-    margin: 40px auto;
+    margin: 40px auto 80px;
     padding: 0 50px;
     overflow-wrap: break-word;
-    color: rgba(0, 0, 0, 0.8);
+    color: var(--text);
 }
 
 .post_header {
@@ -14,13 +14,11 @@
 }
 
 .post_page_paragraph_text {
-    font-family: "Nunito Sans", sans-serif;
-    font-size: 1rem;
-    font-style: normal;
-    font-weight: 300;
-    line-height: 2;
-    letter-spacing: 1px;
-    margin-top: 40px;
+    width: 100%;
+    max-width: var(--text-width);
+    margin: 40px auto 0;
+    font-size: 1.0625rem;
+    line-height: 1.75;
 }
 
 @media (max-width: 768px) {
@@ -30,8 +28,6 @@
     }
 
     .post_page_paragraph_text {
-        line-height: 1.8;
-        letter-spacing: .5px;
         margin-top: 30px;
     }
 }

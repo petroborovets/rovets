@@ -12,7 +12,7 @@ function PostHeader(props) {
     return (
         <div className={s.post_header}>
             <PhotoButton path={post.image} className={s.post_page_header_image}>
-                <PostCover postId={post.id} path={post.image} sizes={POST_WIDTH} hasPlaceholder alt="postImage"/>
+                <PostCover postId={post.id} place="page" path={post.image} sizes={POST_WIDTH} hasPlaceholder alt="postImage"/>
             </PhotoButton>
             <h1 className={s.post_page_header_title}>{post.title}</h1>
             <ul className={s.post_page_header_author}>
