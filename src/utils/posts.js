@@ -11,3 +11,19 @@ export function getPosts(language) {
 export function getPost(language, id) {
     return getPosts(language).find(post => String(post.id) === String(id));
 }
+
+/** Posts that aren't hidden, newest first. */
+export function getVisiblePosts(language) {
+    return getPosts(language)
+        .filter(post => !post.hidden)
+        .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+}
+
+/** Paths of the cover and all other photos of a post, in the order of the post and without repeats. */
+export function getPostPhotos(post) {
+    const children = (post.sections ?? []).flatMap(section => section.children ?? []);
+    const paths = children
+        .filter(({type}) => type === "image" || type === "images")
+        .flatMap(({value}) => value);
+    return [...new Set([post.image, ...paths])].filter(Boolean);
+}

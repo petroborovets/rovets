@@ -7,6 +7,7 @@ import ContactPage from "./pages/contact/ContactPage.jsx";
 import PostPage from "./pages/post/PostPage.jsx";
 import MainPageLayout from "./layouts/MainPageLayout.jsx";
 import CategoryPage from "./pages/category/CategoryPage.jsx";
+import PhotosPage from "./pages/photos/PhotosPage.jsx";
 
 // Links shared before the switch from hash routing look like /rovets/#/rovets/post/8
 if (window.location.hash.startsWith('#/')) {
@@ -57,6 +58,10 @@ const router = createBrowserRouter([
             {
                 path: '/',
                 element: <HomePage/>,
+            },
+            {
+                path: '/photos',
+                element: <PhotosPage/>,
             },
             {
                 path: '/about',

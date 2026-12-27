@@ -16,6 +16,9 @@ export function getPhotoSources(path) {
     };
 }
 
+/** Whether an image came from a camera. Screenshots, maps and drawings have no camera details. */
+export const isPhotograph = (path) => Boolean(photos[path].camera);
+
 /** The largest published version of a photo and its camera details, for the full-screen viewer. */
 export function getFullPhoto(path) {
     const {width, height, widths, camera} = photos[path];

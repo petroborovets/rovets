@@ -45,6 +45,7 @@ function getPages() {
 
   return [
     {path: '', description: SITE_DESCRIPTION, ...sitePhoto},
+    {path: 'photos', name: 'Photos', description: 'Photos from rides and travels.', ...sitePhoto},
     {path: 'about', name: 'About', description: readJson('src/constants/about-page.json').subHeaderText, ...sitePhoto},
     {
       path: 'contact',

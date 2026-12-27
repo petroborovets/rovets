@@ -44,6 +44,9 @@ pushed to it in November 2026, so don't recreate it. Work on a branch and don't 
   `PhotoButton` to make it open; without it, a photo stays static. A gallery opens as its own set, all other photos of a
   post as another. The viewer adds a history entry so that Back closes it, and `getScrollKey` in `MainPageLayout.jsx`
   keeps the scroll position when it does.
+- The Photos page (`/photos`) shows the photos of visible posts, except the Store category, grouped by post, as one
+  viewer set. It includes only images with camera details (`isPhotograph` in `photoSources.js`), which leaves out
+  screenshots, maps and drawings, but also photos that lost their EXIF data, e.g. in a messenger.
 - `LanguageContext` holds the language (`en` or `ukr`), toggled by the flag in the footer and remembered in
   `localStorage`. UI labels are inline ternaries in the components.
 - The post editor (`src/editor`) exists only in the dev server: `App.jsx` adds its routes when `import.meta.env.DEV` is
