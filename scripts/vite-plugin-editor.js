@@ -6,6 +6,9 @@ import sharp from 'sharp'
 import {slugify} from '../src/editor/slugify.js'
 import {findGps} from './exif.js'
 import {findPostPhotos, isPhoto, PHOTOS_DIR, POSTS_DIR, SITE_PHOTO} from './photo-files.js'
+import {
+  addPrivatePlaces, findPostRoutes, findRouteProblem, getRouteFile, isRoute, readPrivatePlaces, ROUTES_DIR,
+} from './route-files.js'
 
 const ROOT = join(import.meta.dirname, '..')
 // Git ignores it
@@ -47,6 +50,28 @@ function findPost(posts, id, versions) {
   return post
 }
 
+/** What `find` finds in the languages of a post. */
+const findInPost = (post, find) => LANGUAGES.flatMap(language => post[language] ? find(post[language].post) : [])
+
+/** The route files of a post that no other post uses. */
+function findOwnRoutes(post, posts) {
+  const others = [...posts.values()].filter(({id}) => id !== post.id)
+  const stillUsed = new Set(others.flatMap(other => findInPost(other, findPostRoutes)))
+  return [...new Set(findInPost(post, findPostRoutes))].filter(name => !stillUsed.has(name) && isRoute(name))
+}
+
+/** Moves files to a folder of their own in .deleted-posts/, which repeats the structure of the project. */
+function moveToDeleted(files, name) {
+  const time = new Date().toISOString().slice(0, 19).replaceAll(':', '-')
+  const folder = join(DELETED_DIR, `${time}-${name}`)
+  for (const file of files) {
+    const target = join(folder, relative(ROOT, file))
+    mkdirSync(dirname(target), {recursive: true})
+    renameSync(file, target)
+  }
+  return relative(ROOT, folder)
+}
+
 function savePost({id, slug, versions, files}) {
   const posts = readPosts()
   const existing = id === null ? null : findPost(posts, id, versions)
@@ -54,6 +79,8 @@ function savePost({id, slug, versions, files}) {
   for (const language of LANGUAGES) {
     const missing = findPostPhotos(files[language]).find(path => !isPhoto(path))
     if (missing) throw new EditorError(400, `Photo not found: photos/${missing}`)
+    const missingRoute = findPostRoutes(files[language]).find(name => !isRoute(name))
+    if (missingRoute !== undefined) throw new EditorError(400, `Route not found: ${missingRoute}`)
   }
 
   const newId = existing ? id : Math.max(0, ...posts.keys()) + 1
@@ -64,35 +91,34 @@ function savePost({id, slug, versions, files}) {
     newVersions[language] = getVersion(text)
     if (newVersions[language] !== existing?.[language].version) writeFileSync(join(POSTS_DIR, language, file), text)
   }
+
+  if (existing) {
+    // A route that was replaced, maybe because it showed too much, must not stay in the project
+    const used = new Set(LANGUAGES.flatMap(language => findPostRoutes(files[language])))
+    const replaced = findOwnRoutes(existing, posts).filter(name => !used.has(name))
+    if (replaced.length) moveToDeleted(replaced.map(getRouteFile), 'replaced-routes')
+  }
   return {id: newId, versions: newVersions}
 }
 
 /**
- * Moves a post, and the photos that nothing else uses, to a folder of its own in .deleted-posts/. The folder repeats the
- * structure of the project, so copying its content back restores the post.
+ * Moves a post, and the photos and routes that nothing else uses, to .deleted-posts/. Copying the content of its folder
+ * back restores the post.
  */
 function deletePost({id, versions}) {
   const posts = readPosts()
   const post = findPost(posts, id, versions)
   posts.delete(id)
 
-  const findPhotos = entry => LANGUAGES.flatMap(language => entry[language] ? findPostPhotos(entry[language].post) : [])
-  const stillUsed = new Set([SITE_PHOTO, ...[...posts.values()].flatMap(findPhotos)])
-  const photos = [...new Set(findPhotos(post))].filter(path => !stillUsed.has(path) && isPhoto(path))
-
-  const time = new Date().toISOString().slice(0, 19).replaceAll(':', '-')
-  const folder = join(DELETED_DIR, `${time}-${post.en.file.replace(/\.json$/, '')}`)
+  const stillUsed = new Set([SITE_PHOTO, ...[...posts.values()].flatMap(other => findInPost(other, findPostPhotos))])
+  const photos = [...new Set(findInPost(post, findPostPhotos))].filter(path => !stillUsed.has(path) && isPhoto(path))
   const files = [
     // First, so that no post is ever without its photos
     ...LANGUAGES.map(language => join(POSTS_DIR, language, post[language].file)),
     ...photos.map(path => join(PHOTOS_DIR, path)),
+    ...findOwnRoutes(post, posts).map(getRouteFile),
   ]
-  for (const file of files) {
-    const target = join(folder, relative(ROOT, file))
-    mkdirSync(dirname(target), {recursive: true})
-    renameSync(file, target)
-  }
-  return {folder: relative(ROOT, folder)}
+  return {folder: moveToDeleted(files, post.en.file.replace(/\.json$/, ''))}
 }
 
 /** Whether a photo still has coordinates, in any format that sharp can read. */
@@ -126,6 +152,34 @@ async function savePhoto(file, folder, name) {
   }
 }
 
+/**
+ * Adds the public lines of a ride to src/constants/routes/, and returns the name of its file as written in posts. The
+ * editor has already removed everything private; this makes sure of it. `privatePlaces` are remembered outside the project.
+ */
+function saveRoute({name, lines, privatePlaces}) {
+  const text = JSON.stringify(lines)
+  const problem = findRouteProblem(text, [...readPrivatePlaces(), ...privatePlaces])
+  if (problem) throw new EditorError(422, `This ride ${problem}.`)
+
+  // Otherwise the next commit would fail, without a way to solve it here
+  const conflict = readdirSync(ROUTES_DIR).find(file => findRouteProblem(readFileSync(join(ROUTES_DIR, file), 'utf8'), privatePlaces))
+  if (conflict) {
+    throw new EditorError(409, `The map ${conflict} already passes this start or finish. Replace that map first, or allow this place on other maps.`)
+  }
+
+  const base = slugify(name) || 'route'
+  let newName = base
+  for (let number = 2; isRoute(newName); number++) newName = `${base}-${number}`
+  writeFileSync(getRouteFile(newName), text)
+  addPrivatePlaces(privatePlaces)
+  return newName
+}
+
+function readRoute(name) {
+  if (!isRoute(name)) throw new EditorError(404, `Route not found: ${name}`)
+  return JSON.parse(readFileSync(getRouteFile(name), 'utf8'))
+}
+
 async function readBody(request) {
   const chunks = []
   let size = 0
@@ -137,11 +191,15 @@ async function readBody(request) {
   return Buffer.concat(chunks)
 }
 
-/** Only this computer may use the editor, and only from its own pages: any open website can send requests to localhost. */
+/**
+ * Only this computer may use the editor, and only from its own pages: any open website can send requests to localhost, and
+ * even give localhost a name of its own.
+ */
 function checkAccess(request) {
   const isLocal = /^(::1|(::ffff:)?127\.\d+\.\d+\.\d+)$/.test(request.socket.remoteAddress ?? '')
   const isOwnPage = request.method === 'GET' || request.headers.origin === `http://${request.headers.host}`
-  if (!isLocal || !isOwnPage) throw new EditorError(403, 'The editor works only on this computer.')
+  const isOwnName = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(request.headers.host ?? '')
+  if (!isLocal || !isOwnPage || !isOwnName) throw new EditorError(403, 'The editor works only on this computer.')
 }
 
 async function handle(request) {
@@ -156,6 +214,13 @@ async function handle(request) {
       return deletePost(JSON.parse((await readBody(request)).toString('utf8')))
     case 'POST /photos':
       return {path: await savePhoto(await readBody(request), searchParams.get('folder') ?? '', searchParams.get('name') ?? '')}
+    case 'GET /routes':
+      return {lines: readRoute(searchParams.get('name') ?? '')}
+    case 'POST /routes':
+      return {name: saveRoute(JSON.parse((await readBody(request)).toString('utf8')))}
+    // Not a GET, which browsers send without saying from which page
+    case 'POST /private-places':
+      return {places: readPrivatePlaces()}
     default:
       throw new EditorError(404, 'Unknown request.')
   }

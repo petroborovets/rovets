@@ -16,6 +16,7 @@
     "@fontsource-variable/libre-baskerville": "^6.0.1",
     "@fontsource-variable/nunito-sans": "^6.0.1",
     "@fontsource-variable/source-serif-4": "^6.0.1",
+    "maplibre-gl": "^6.23.1",
     "photoswipe": "^5.4.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

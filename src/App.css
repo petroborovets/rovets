@@ -14,6 +14,7 @@
     --link: #0066cc;
     --line: rgba(0, 0, 0, .1);
     --code: #f0f0f2;
+    --route: #e5402a; /* rides on maps */
 
     --radius: 16px;
     --shadow-card: 0 4px 24px rgba(0, 0, 0, .08);
@@ -35,6 +36,7 @@
         --link: #4da3ff;
         --line: rgba(255, 255, 255, .15);
         --code: #2c2c30;
+        --route: #ff6a4d;
 
         --shadow-card: none;
         --shadow-card-hover: 0 12px 40px rgba(0, 0, 0, .6);

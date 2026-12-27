@@ -1,8 +1,9 @@
 import {useState} from "react";
 import s from "./Editor.module.css";
 import {GalleryField, PhotoField} from "./PhotoFields.jsx";
-import {BLOCK_TYPES, createBlock, createItem, LANGUAGE_NAMES, LANGUAGES, toMapUrl, toVideoUrl} from "./postModel.js";
+import {BLOCK_TYPES, createBlock, createItem, LANGUAGE_NAMES, LANGUAGES, toVideoUrl} from "./postModel.js";
 import RichText from "./RichText.jsx";
+import {RouteField} from "./RouteField.jsx";
 
 /** The same field in both languages, side by side. `value` is {en, ukr}. */
 export function TextPair({value, onChange, label, isRich = true, ...props}) {
@@ -82,9 +83,8 @@ function BlockField({block: {type, value}, onChange, onUseAsCover}) {
             return <GalleryField paths={value} onChange={onChange} onUseAsCover={onUseAsCover}/>;
         case "youtubeVideo":
             return <UrlField value={value} onChange={onChange} convert={toVideoUrl} placeholder="Link to a YouTube video"/>;
-        case "map":
-            return <UrlField value={value} onChange={onChange} convert={toMapUrl}
-                             placeholder="Google Maps: Share > Embed a map > Copy HTML, and paste it here"/>;
+        case "route":
+            return <RouteField value={value} onChange={onChange}/>;
         default:
             return <p>The editor doesn&apos;t know this block. It stays as it is.</p>;
     }

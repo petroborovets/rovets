@@ -207,18 +207,18 @@ div.input[data-placeholder]:before {
     gap: 12px;
 }
 
-.photo_drop {
+.file_drop {
     padding: 12px;
     border: 1px dashed var(--text-secondary);
     border-radius: 12px;
 }
 
-.photo_drop_over {
+.file_drop_over {
     border-color: var(--link);
     background-color: var(--surface);
 }
 
-.photo_choose {
+.file_choose {
     display: block;
     padding: 6px;
     border-radius: 8px;
@@ -227,16 +227,27 @@ div.input[data-placeholder]:before {
     cursor: pointer;
 }
 
-.photo_choose:focus-within {
+.file_choose:focus-within {
     outline: 2px solid var(--link);
 }
 
 /* Not display: none, to stay reachable with the keyboard */
-.photo_choose input {
+.file_choose input {
     position: absolute;
     width: 1px;
     height: 1px;
     opacity: 0;
+}
+
+.route {
+    max-width: 700px;
+    margin: 0 auto 16px;
+}
+
+.settings input[type="range"] {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
 }
 
 .gallery {
