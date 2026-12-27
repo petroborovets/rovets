@@ -16,11 +16,13 @@
 }
 
 .section_entry img {
+    /* Not inline: React drops the margins of inline elements while it animates them, so the text below would jump */
+    display: block;
     max-width: 100%;
     height: auto;
     min-height: 260px;
     object-fit: cover;
-    margin-bottom: 30px;
+    margin-bottom: 34px;
 }
 
 .section_entry_cat {
