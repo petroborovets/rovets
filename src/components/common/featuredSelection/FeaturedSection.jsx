@@ -1,23 +1,13 @@
 import s from './FeaturedSection.module.css';
 import FeaturedSectionEntry from "./featuredSectionEntry/FeaturedSectionEntry.jsx";
 import {useLanguage} from "../../../context/LanguageContext.jsx";
+import {getPosts} from "../../../utils/posts.js";
 
 function FeaturedSection({categoryId}) {
     const {language} = useLanguage();
-    let postFiles;
-    switch (language) {
-        case "ukr":
-            postFiles = import.meta.glob('./../../../constants/posts/ukr/*.json', {eager: true});
-            break
-        default:
-            postFiles = import.meta.glob('./../../../constants/posts/en/*.json', {eager: true});
-    }
-
-    // Convert imported files to an array of post objects
-    const posts = Object.values(postFiles).map(file => file.default || file);
 
     // Filter and sort posts
-    const filteredPosts = posts
+    const filteredPosts = getPosts(language)
         .filter(post => (categoryId ? post.category === categoryId : true))
         .filter(post => post.hidden !== true)
         .sort((a, b) => (Date.parse(a.date) > Date.parse(b.date) ? -1 : 1));

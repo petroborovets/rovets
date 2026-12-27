@@ -1,7 +1,7 @@
 import s from './FeaturedSectionEntry.module.css';
 
 import categoriesJson from './../../../../constants/categories.json'
-import Photo from "../../photo/Photo.jsx";
+import PostCover from "../../photo/PostCover.jsx";
 import {CARD_WIDTH} from "../../photo/photoSizes.js";
 import {Link} from "react-router";
 
@@ -11,22 +11,23 @@ function FeaturedSectionEntry(props) {
     const defaultAuthor = 'Petro Borovets'
 
     return (
-        <Link to={"/post/" + id} className={s.section_entry_link}>
-            <div className={s.section_entry}>
-                <Photo path={image} sizes={CARD_WIDTH} alt="photo"/>
+        <article className={s.section_entry}>
+            <PostCover postId={id} path={image} sizes={CARD_WIDTH} alt=""/>
 
-                <Link to={"/category/" + category} className={s.section_entry_cat}>{categoryName}</Link>
-                <h2 className={s.section_entry_title}>{title}</h2>
-                <div className={s.section_entry_date_and_author}>
-                    {
-                        author !== defaultAuthor
-                            ? <span className={s.section_entry_author}>by {author}</span>
-                            : ""
-                    }
-                    <span className={s.section_entry_date}>{date}</span>
-                </div>
+            <Link to={"/category/" + category} className={s.section_entry_cat}>{categoryName}</Link>
+            <h2 className={s.section_entry_title}>
+                {/* Covers the whole card, see the styles */}
+                <Link to={"/post/" + id} className={s.section_entry_link}>{title}</Link>
+            </h2>
+            <div className={s.section_entry_date_and_author}>
+                {
+                    author !== defaultAuthor
+                        ? <span className={s.section_entry_author}>by {author}</span>
+                        : ""
+                }
+                <span className={s.section_entry_date}>{date}</span>
             </div>
-        </Link>
+        </article>
     )
 }
 

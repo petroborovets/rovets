@@ -14,3 +14,46 @@ code {
     font-family: courier, monospace;
     padding: 0 3px;
 }
+
+/* Pages cross-fade (see MainPageLayout.jsx). When a post opens, its cover also grows from the card to the top of the
+   page, and shrinks back when it closes (see PostCover.jsx). */
+::view-transition {
+    /* Don't swallow clicks while the animation runs */
+    pointer-events: none;
+}
+
+::view-transition-group(.post-cover) {
+    /* Above the cards of the page that is fading in */
+    z-index: 1;
+    animation-duration: 350ms;
+    /* Starts fast and settles softly, like opening an app on iOS */
+    animation-timing-function: cubic-bezier(.32, .72, 0, 1);
+    /* The photos' own shadows are clipped off below */
+    box-shadow: 0 0 20px 3px rgba(0, 0, 0, .15);
+}
+
+::view-transition-old(.page),
+::view-transition-new(.page) {
+    animation-duration: 200ms;
+}
+
+/* The card and the page crop the photo differently: fill the moving frame instead of stretching */
+::view-transition-old(.post-cover),
+::view-transition-new(.post-cover) {
+    height: 100%;
+    object-fit: cover;
+    animation-duration: 200ms;
+}
+
+/* Clipping has to happen here: it has no effect on the photos themselves */
+::view-transition-image-pair(.post-cover) {
+    overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}

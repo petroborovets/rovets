@@ -41,6 +41,7 @@ function PostSection({section, postId}) {
                 {
                     section.heading !== "" ?
                         <Link to={postSectionURLPath}
+                              preventScrollReset
                               className={`${s.post_section_link} ${isHeadingHoovered ? s.post_section_link_visible : ''}`}
                               onClick={onLinkClick}>
                             {isLinkClicked ? '📋' : '🔗'}

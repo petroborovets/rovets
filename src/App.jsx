@@ -1,6 +1,6 @@
 import "./App.css"
 import HomePage from "./pages/home/HomePage.jsx"
-import {createBrowserRouter} from "react-router";
+import {createBrowserRouter, RouterContextProvider} from "react-router";
 import {RouterProvider} from "react-router/dom";
 import AboutPage from "./pages/about/AboutPage.jsx";
 import ContactPage from "./pages/contact/ContactPage.jsx";
@@ -12,6 +12,19 @@ import CategoryPage from "./pages/category/CategoryPage.jsx";
 if (window.location.hash.startsWith('#/')) {
     const path = window.location.hash.slice(1).replace(/^\/rovets(?=[/?]|$)/, '').replace(/^\//, '');
     window.history.replaceState(null, '', import.meta.env.BASE_URL + path);
+}
+
+/**
+ * React skips view transitions for updates made during a popstate event, so Back and Forward wouldn't animate. The router
+ * waits for its context before every navigation, which lets us finish the event first. Swiping back on a phone is left
+ * alone: the browser already animates it.
+ */
+async function getContext() {
+    const event = window.event;
+    if (event?.type === 'popstate' && !event.hasUAVisualTransition) {
+        await new Promise(resolve => setTimeout(resolve));
+    }
+    return new RouterContextProvider();
 }
 
 const router = createBrowserRouter([
@@ -42,7 +55,7 @@ const router = createBrowserRouter([
             }
         ],
     },
-], {basename: import.meta.env.BASE_URL})
+], {basename: import.meta.env.BASE_URL, getContext})
 
 function App() {
     return <RouterProvider router={router}/>
