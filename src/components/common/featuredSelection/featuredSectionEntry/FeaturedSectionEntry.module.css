@@ -31,12 +31,23 @@
     font-weight: 500;
     font-size: 14px;
     color: #999999;
-    margin-bottom: 20px
+    margin-bottom: 20px;
+    /* Above the post link that covers the card */
+    position: relative;
+    z-index: 2;
 }
 
 .section_entry_link {
     text-decoration: none;
     color: #000000;
+}
+
+/* Makes the whole card open the post */
+.section_entry_link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
 }
 
 .section_entry_title {
