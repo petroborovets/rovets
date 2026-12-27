@@ -29,7 +29,7 @@ pushed to it in November 2026, so don't recreate it. Work on a branch and don't 
 - GitHub Pages has no SPA fallback, so a plugin in `vite.config.js` copies `index.html` to a file per route (e.g.
   `post/8.html`). Posts and categories are picked up automatically; add any other new route there too.
 - Originals in `photos/` are never published. `scripts/vite-plugin-photos.js` turns the ones that posts use into
-  metadata-free WebP files (320 to 2560 px wide) at `/rovets/photos/<path>/<width>.webp`, and exposes sizes and camera
+  metadata-free WebP files (320 to 3840 px wide) at `/rovets/photos/<path>/<width>.webp`, and exposes sizes and camera
   details as `virtual:photos`. Show them with `Photo.jsx` or `getPhotoSources`, never by building a URL. Results are
   cached in `node_modules/.cache/photos`.
 - Posts are JSON files loaded with `import.meta.glob`, so a new file is picked up without registering it.
