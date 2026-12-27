@@ -17,6 +17,7 @@
 
 .section_entry img {
     max-width: 100%;
+    height: auto;
     min-height: 260px;
     object-fit: cover;
     margin-bottom: 30px;

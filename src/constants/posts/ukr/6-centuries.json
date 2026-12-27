@@ -2,7 +2,7 @@
   "id": 6,
   "date": "Oct 21, 2024",
   "category": 2,
-  "image": "/cycling/centuries/yasinia-4.jpeg",
+  "image": "cycling/centuries/yasinia-4.jpeg",
   "title": "Довгі поїздки",
   "author": "Petro Borovets",
   "headSection": {
@@ -27,7 +27,7 @@
         {
           "id": 3,
           "type": "image",
-          "value": "/cycling/centuries/2024-10-24/map.png"
+          "value": "cycling/centuries/2024-10-24/map.png"
         },
         {
           "id": 4,
@@ -50,42 +50,15 @@
           "id": 7,
           "type": "images",
           "value": [
-            {
-              "original": "https://petroborovets.github.io/rovets/cycling/centuries/2024-10-24/IMG_7085.jpeg",
-              "thumbnail": "https://petroborovets.github.io/rovets/cycling/centuries/2024-10-24/IMG_7085.jpeg"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/cycling/centuries/2024-10-24/IMG_7088.jpeg",
-              "thumbnail": "https://petroborovets.github.io/rovets/cycling/centuries/2024-10-24/IMG_7088.jpeg"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/cycling/centuries/2024-10-24/IMG_7093.jpeg",
-              "thumbnail": "https://petroborovets.github.io/rovets/cycling/centuries/2024-10-24/IMG_7093.jpeg"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/cycling/centuries/2024-10-24/IMG_7100.jpeg",
-              "thumbnail": "https://petroborovets.github.io/rovets/cycling/centuries/2024-10-24/IMG_7100.jpeg"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/cycling/centuries/2024-10-24/IMG_7113.jpeg",
-              "thumbnail": "https://petroborovets.github.io/rovets/cycling/centuries/2024-10-24/IMG_7113.jpeg"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/cycling/centuries/2024-10-24/IMG_7126.jpeg",
-              "thumbnail": "https://petroborovets.github.io/rovets/cycling/centuries/2024-10-24/IMG_7126.jpeg"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/cycling/centuries/2024-10-24/IMG_7127.jpeg",
-              "thumbnail": "https://petroborovets.github.io/rovets/cycling/centuries/2024-10-24/IMG_7127.jpeg"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/cycling/centuries/2024-10-24/IMG_7128.jpeg",
-              "thumbnail": "https://petroborovets.github.io/rovets/cycling/centuries/2024-10-24/IMG_7128.jpeg"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/cycling/centuries/2024-10-24/IMG_7129.jpeg",
-              "thumbnail": "https://petroborovets.github.io/rovets/cycling/centuries/2024-10-24/IMG_7129.jpeg"
-            }
+            "cycling/centuries/2024-10-24/IMG_7085.jpeg",
+            "cycling/centuries/2024-10-24/IMG_7088.jpeg",
+            "cycling/centuries/2024-10-24/IMG_7093.jpeg",
+            "cycling/centuries/2024-10-24/IMG_7100.jpeg",
+            "cycling/centuries/2024-10-24/IMG_7113.jpeg",
+            "cycling/centuries/2024-10-24/IMG_7126.jpeg",
+            "cycling/centuries/2024-10-24/IMG_7127.jpeg",
+            "cycling/centuries/2024-10-24/IMG_7128.jpeg",
+            "cycling/centuries/2024-10-24/IMG_7129.jpeg"
           ]
         }
       ]
@@ -102,7 +75,7 @@
         {
           "id": 2,
           "type": "image",
-          "value": "/cycling/centuries/first-100-route.jpeg"
+          "value": "cycling/centuries/first-100-route.jpeg"
         },
         {
           "id": 3,
@@ -113,46 +86,16 @@
           "id": 4,
           "type": "images",
           "value": [
-            {
-              "original": "https://petroborovets.github.io/rovets/cycling/centuries/yablunytsya.jpeg",
-              "thumbnail": "https://petroborovets.github.io/rovets/cycling/centuries/yablunytsya.jpeg"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/cycling/centuries/yasinia.jpeg",
-              "thumbnail": "https://petroborovets.github.io/rovets/cycling/centuries/yasinia.jpeg"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/cycling/centuries/yasinia-2.jpeg",
-              "thumbnail": "https://petroborovets.github.io/rovets/cycling/centuries/yasinia-2.jpeg"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/cycling/centuries/yasinia-3.jpeg",
-              "thumbnail": "https://petroborovets.github.io/rovets/cycling/centuries/yasinia-3.jpeg"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/cycling/centuries/yasinia-4.jpeg",
-              "thumbnail": "https://petroborovets.github.io/rovets/cycling/centuries/yasinia-4.jpeg"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/cycling/centuries/yasinia-lunch.jpeg",
-              "thumbnail": "https://petroborovets.github.io/rovets/cycling/centuries/yasinia-lunch.jpeg"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/cycling/centuries/yasinia-river.jpeg",
-              "thumbnail": "https://petroborovets.github.io/rovets/cycling/centuries/yasinia-river.jpeg"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/cycling/centuries/polianytsya.jpeg",
-              "thumbnail": "https://petroborovets.github.io/rovets/cycling/centuries/polianytsya.jpeg"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/cycling/centuries/polianytsya-2.jpeg",
-              "thumbnail": "https://petroborovets.github.io/rovets/cycling/centuries/polianytsya-2.jpeg"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/cycling/centuries/yablunytsya-2.jpeg",
-              "thumbnail": "https://petroborovets.github.io/rovets/cycling/centuries/yablunytsya-2.jpeg"
-            }
+            "cycling/centuries/yablunytsya.jpeg",
+            "cycling/centuries/yasinia.jpeg",
+            "cycling/centuries/yasinia-2.jpeg",
+            "cycling/centuries/yasinia-3.jpeg",
+            "cycling/centuries/yasinia-4.jpeg",
+            "cycling/centuries/yasinia-lunch.jpeg",
+            "cycling/centuries/yasinia-river.jpeg",
+            "cycling/centuries/polianytsya.jpeg",
+            "cycling/centuries/polianytsya-2.jpeg",
+            "cycling/centuries/yablunytsya-2.jpeg"
           ]
         },
         {

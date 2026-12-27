@@ -16,6 +16,11 @@
     height: 0;
 }
 
+/* The width and height attributes only reserve space; without this the height attribute stretches the slide */
+.gallery_section_child :global(.image-gallery-image) {
+    height: auto;
+}
+
 @media (max-width: 768px) {
     .post_section_child {
         line-height: 1.8;
