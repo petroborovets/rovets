@@ -1,0 +1,18 @@
+.gallery_section_child {
+    margin-top: 30px;
+}
+
+/* Size the gallery to the current photo. By default react-image-gallery v2 uses the tallest one,
+   which leaves a gap (with invisible white controls) under landscape photos. */
+.gallery_section_child :global(.image-gallery-slide):not(:global(.image-gallery-center)) {
+    height: 0;
+}
+
+/* The width and height attributes only reserve space; without this the height attribute stretches the slide */
+.gallery_section_child :global(.image-gallery-image) {
+    height: auto;
+}
+
+.gallery_section_child :global(.image-gallery-slide) {
+    cursor: zoom-in;
+}

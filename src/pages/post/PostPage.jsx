@@ -1,6 +1,7 @@
 import {useParams} from "react-router";
 import s from "./PostPage.module.css";
 import PostHeader from "../../components/common/post/header/PostHeader.jsx";
+import PhotoViewerProvider from "../../components/common/photo/viewer/PhotoViewerProvider.jsx";
 import PostSection from "../../components/common/post/section/PostSection.jsx";
 import useQueryParams from "../../hooks/useQueryParams.js";
 import useScrollToElementById from "../../hooks/useScrollToElementById.js";
@@ -19,12 +20,14 @@ function PostPage() {
 
     if (!post) return <div>Post not found.</div>;
     return (
-        <div className={s.post_page}>
-            <PostHeader post={post}/>
-            {post?.sections?.map(section => (
-                <PostSection key={section.id} section={section} postId={postId}/>
-            ))}
-        </div>
+        <PhotoViewerProvider>
+            <div className={s.post_page}>
+                <PostHeader post={post}/>
+                {post?.sections?.map(section => (
+                    <PostSection key={section.id} section={section} postId={postId}/>
+                ))}
+            </div>
+        </PhotoViewerProvider>
     );
 }
 

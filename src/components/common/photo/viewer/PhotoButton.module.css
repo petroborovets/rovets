@@ -1,0 +1,10 @@
+.photo_button {
+    display: inline-block;
+    border: none;
+    background: none;
+    cursor: zoom-in;
+}
+
+.photo_button img {
+    display: block;
+}

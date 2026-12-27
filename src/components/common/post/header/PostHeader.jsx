@@ -2,6 +2,7 @@ import postStyles from "../../../../pages/post/PostPage.module.css";
 import s from "./PostHeader.module.css";
 
 import PostCover from "../../photo/PostCover.jsx";
+import PhotoButton from "../../photo/viewer/PhotoButton.jsx";
 import {POST_WIDTH} from "../../photo/photoSizes.js";
 import {Link} from "react-router";
 
@@ -10,8 +11,9 @@ function PostHeader(props) {
 
     return (
         <div className={s.post_header}>
-            <PostCover postId={post.id} className={s.post_page_header_image} path={post.image} sizes={POST_WIDTH}
-                       hasPlaceholder alt="postImage"/>
+            <PhotoButton path={post.image} className={s.post_page_header_image}>
+                <PostCover postId={post.id} path={post.image} sizes={POST_WIDTH} hasPlaceholder alt="postImage"/>
+            </PhotoButton>
             <h1 className={s.post_page_header_title}>{post.title}</h1>
             <ul className={s.post_page_header_author}>
                 <li>{post.date}</li>
