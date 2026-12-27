@@ -1,7 +1,7 @@
 .header {
     background-color: var(--header);
     width: 100%;
-    top: 0;
+    position: relative;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -43,19 +43,20 @@
     letter-spacing: .1rem;
     font-size: 12px;
     font-weight: 500;
-    height: 100%;
-    width: 100%;
+    /* In the middle of the screen, whatever the widths of the logo and the contact link beside it */
+    position: absolute;
+    inset: 0;
     margin: 0 auto;
-    max-width: 450px;
-    padding: 0 15px;
+    width: min(420px, 100% - 260px);
 }
 
+/* Equal columns, so that the middle link is in the middle too */
 .header_nav ul {
     height: 100%;
-    display: flex;
-    max-width: 900px;
-    width: 100%;
-    justify-content: space-around;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    justify-items: center;
 }
 
 .header_nav_li {
@@ -65,28 +66,24 @@
     transition: color .2s;
 }
 
-@media (hover: hover) {
-    .header_nav_li:hover .header_nav_li_dropdown_content {
-        visibility: visible;
-    }
-}
-
 .header_nav_li .header_nav_li_dropdown_content_open {
     visibility: visible;
+    opacity: 1;
+    translate: 0;
+    pointer-events: auto;
+}
+
+.header_nav_li .header_nav_li_link_category[aria-expanded="true"] {
+    color: var(--text);
+}
+
+.header_nav_li .header_nav_li_link_category[aria-expanded="true"]:after {
+    transform: rotate(229deg);
+    margin-bottom: 1px;
 }
 
 .header_nav_li:hover .header_nav_li_link{
     color: var(--text);
-}
-
-.header_nav_li:hover .header_nav_li_link_category{
-    color: var(--text);
-}
-
-.header_nav_li:hover .header_nav_li_link_category:after{
-    border-color: var(--text);
-    transform: rotate(229deg);
-    margin-bottom: 1px;
 }
 
 .header_nav_li_dropdown {
@@ -123,11 +120,18 @@
     margin-left: 3px;
     margin-bottom: 3px;
     transform: rotate(45deg);
-    transition: all 0.3s ease-in-out;
+    transition: transform .3s var(--ease), margin-bottom .3s var(--ease);
 }
 
 .header_nav_li_dropdown_content {
+    /* Closed: slides down and fades in when it opens. It turns hidden only after fading out. */
     visibility: hidden;
+    opacity: 0;
+    translate: 0 -8px;
+    pointer-events: none;
+    transition: opacity .2s ease, translate .3s var(--ease), visibility .2s;
+    /* Keeps it above the page while pages change, see App.css */
+    view-transition-name: categories-menu;
     position: absolute;
     text-align: center;
     background-color: var(--header);
@@ -181,15 +185,15 @@
 
     .header_nav {
         order: 1;
+        position: static;
         height: 44px;
-        max-width: none;
-        padding: 0;
+        width: 100%;
         font-size: 12px;
         border-top: 1px solid var(--line);
     }
 
     .header_nav ul {
-        max-width: none;
+        display: flex;
         justify-content: space-between;
     }
 
@@ -197,9 +201,23 @@
         line-height: 44px;
     }
 
+    /* Categories come first here, so a centered menu would run off the screen. Its text starts where the label does. */
+    .header_nav_li_dropdown_content {
+        left: -15px;
+        transform: none;
+        text-align: left;
+    }
+
     .header_nav_li_dropdown_content_link {
         font-size: 14px;
         padding: 12px 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .header_nav_li_dropdown_content,
+    .header_nav_li_link_category:after {
+        transition: none;
     }
 }
 

@@ -122,6 +122,21 @@ code {
     }
 }
 
+/* The categories menu closes while the page it opened fades in. Pages are drawn above everything that has no name of its
+   own, so without one their text would cover the menu. Only the live menu is shown, with its own closing animation. */
+::view-transition-group(categories-menu) {
+    z-index: 2;
+    animation: none;
+}
+
+::view-transition-old(categories-menu) {
+    display: none;
+}
+
+::view-transition-new(categories-menu) {
+    animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
     ::view-transition-group(*),
     ::view-transition-image-pair(*),
