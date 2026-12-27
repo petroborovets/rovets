@@ -3,6 +3,7 @@ import {useEffect, useRef, useState} from "react";
 import {Link} from "react-router";
 
 import categoriesJson from "../../constants/categories.json";
+import LogoMark from "./LogoMark.jsx";
 import {useLanguage} from "../../context/LanguageContext.jsx";
 import {getVisiblePosts} from "../../utils/posts.js";
 
@@ -65,7 +66,7 @@ function Header() {
 
     return (
         <header className={s.header}>
-            <Link to="/" className={s.header_logo}>ROVETS</Link>
+            <Link to="/" className={s.header_logo}><LogoMark className={s.header_logo_mark}/>ROVETS</Link>
             <nav className={s.header_nav}>
                 <ul>
                     <li className={s.header_nav_li}>
