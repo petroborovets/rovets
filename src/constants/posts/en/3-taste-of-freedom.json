@@ -2,7 +2,7 @@
   "id": 3,
   "date": "Jul 15, 2024",
   "category": 2,
-  "image": "/cycling/two-wheels/hodovytsya.jpeg",
+  "image": "cycling/two-wheels/hodovytsya.jpeg",
   "title": "A Taste of Freedom",
   "author": "Petro Borovets",
   "headSection": {
@@ -17,7 +17,7 @@
         {
           "id": 1,
           "type": "image",
-          "value": "/cycling/two-wheels/1.jpeg"
+          "value": "cycling/two-wheels/1.jpeg"
         },
         {
           "id": 2,
@@ -27,7 +27,7 @@
         {
           "id": 3,
           "type": "image",
-          "value": "/cycling/two-wheels/5.jpeg"
+          "value": "cycling/two-wheels/5.jpeg"
         },
         {
           "id": 4,
@@ -37,7 +37,7 @@
         {
           "id": 5,
           "type": "image",
-          "value": "/cycling/two-wheels/2.jpeg"
+          "value": "cycling/two-wheels/2.jpeg"
         },
         {
           "id": 6,
@@ -47,7 +47,7 @@
         {
           "id": 7,
           "type": "image",
-          "value": "/cycling/two-wheels/6.jpeg"
+          "value": "cycling/two-wheels/6.jpeg"
         },
         {
           "id": 8,
@@ -57,7 +57,7 @@
         {
           "id": 9,
           "type": "image",
-          "value": "/cycling/two-wheels/4.jpeg"
+          "value": "cycling/two-wheels/4.jpeg"
         },
         {
           "id": 10,

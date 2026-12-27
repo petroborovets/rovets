@@ -9,6 +9,7 @@
     "build": "vite build",
     "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
+    "photos:strip-gps": "node scripts/strip-gps.js",
     "update:check": "npm outdated"
   },
   "dependencies": {
@@ -27,6 +28,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.1",
+    "sharp": "^0.35.6",
     "vite": "^8.4.6"
   },
   "engines": {

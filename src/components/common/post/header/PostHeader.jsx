@@ -1,7 +1,8 @@
 import postStyles from "../../../../pages/post/PostPage.module.css";
 import s from "./PostHeader.module.css";
 
-import {ORIGIN_URL} from "../../../../constants/pathConstants.js";
+import Photo from "../../photo/Photo.jsx";
+import {POST_WIDTH} from "../../photo/photoSizes.js";
 import {Link} from "react-router";
 
 function PostHeader(props) {
@@ -9,7 +10,7 @@ function PostHeader(props) {
 
     return (
         <div className={s.post_header}>
-            <img className={s.post_page_header_image} src={ORIGIN_URL + post.image} alt="postImage"/>
+            <Photo className={s.post_page_header_image} path={post.image} sizes={POST_WIDTH} loading="eager" alt="postImage"/>
             <h1 className={s.post_page_header_title}>{post.title}</h1>
             <ul className={s.post_page_header_author}>
                 <li>{post.date}</li>

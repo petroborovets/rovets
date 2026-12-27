@@ -2,6 +2,7 @@ import {copyFileSync, mkdirSync, readdirSync, readFileSync} from 'node:fs'
 import {dirname, join} from 'node:path'
 import {defineConfig} from 'vite'
 import react from '@vitejs/plugin-react'
+import photos from './scripts/vite-plugin-photos.js'
 
 // GitHub Pages has no SPA fallback: it only serves files that exist. It does serve `post/8.html` for `/post/8`, so
 // give every route its own copy of index.html. 404.html lets the app handle any other URL.
@@ -28,6 +29,6 @@ function githubPagesRoutes() {
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), githubPagesRoutes()],
+  plugins: [react(), photos(), githubPagesRoutes()],
   base: "/rovets/"
 })
