@@ -27,16 +27,17 @@
 .header_logo {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: .12em;
     letter-spacing: .1em;
     font-weight: 700;
-    font-size: 20px;
+    font-size: 22px;
     color: var(--text);
     text-decoration: none;
 }
 
+/* As tall as the letters, plus the ends of the line below them */
 .header_logo_mark {
-    height: 27px;
+    height: .92em;
 }
 
 .header_nav {

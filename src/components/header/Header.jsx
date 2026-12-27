@@ -66,7 +66,8 @@ function Header() {
 
     return (
         <header className={s.header}>
-            <Link to="/" className={s.header_logo}><LogoMark className={s.header_logo_mark}/>ROVETS</Link>
+            {/* The drawing is the first letter */}
+            <Link to="/" className={s.header_logo} aria-label="ROVETS"><LogoMark className={s.header_logo_mark}/>OVETS</Link>
             <nav className={s.header_nav}>
                 <ul>
                     <li className={s.header_nav_li}>
