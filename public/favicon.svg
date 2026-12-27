@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5 9 88 88">
+  <style>
+    .line { fill: none; stroke: #1d1d1f }
+    .finish { fill: #e5402a }
+    @media (prefers-color-scheme: dark) {
+      .line { stroke: #f5f5f7 }
+      .finish { fill: #ff6a4d }
+    }
+  </style>
+  <path class="line" d="M24 68V34Q24 16 42 16H54A20.5 20.5 0 0 1 54 57H45L70 80" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="line" cx="24" cy="80" r="9.5" stroke-width="7"/>
+  <circle class="finish" cx="74" cy="83" r="13"/>
+</svg>
