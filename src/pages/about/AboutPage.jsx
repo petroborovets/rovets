@@ -1,9 +1,14 @@
 import GoogleMap from "../../components/common/post/section/child/map/GoogleMap.jsx";
 import s from "./AboutPage.module.css"
+import {useLanguage} from "../../context/LanguageContext.jsx";
+import usePageTitle from "../../hooks/usePageTitle.js";
 
 import aboutPageJson from "../../constants/about-page.json";
 
 function AboutPage() {
+    const {language} = useLanguage();
+    usePageTitle(language === "en" ? "About" : "Про нас");
+
     const mapSrc = aboutPageJson.mapSrc;
     const subHeaderText = aboutPageJson.subHeaderText;
     return (

@@ -26,8 +26,10 @@ pushed to it in November 2026, so don't recreate it. Work on a branch and don't 
 - Routing uses `createBrowserRouter` in `src/App.jsx`, so URLs look like `/rovets/post/8`. The `/rovets` prefix comes
   from the Vite `base` (also the router's `basename`), so routes and links omit it (`/post/8`). It is repeated only in
   the redirect for old `/rovets/#/rovets/...` links in `App.jsx`.
-- GitHub Pages has no SPA fallback, so a plugin in `vite.config.js` copies `index.html` to a file per route (e.g.
-  `post/8.html`). Posts and categories are picked up automatically; add any other new route there too.
+- GitHub Pages has no SPA fallback, so `scripts/vite-plugin-pages.js` writes an HTML file per route (e.g.
+  `post/8.html`), with its own title and link preview tags, and a 1200x630 photo in `previews/`. Chat apps read these
+  without running the site, so previews are always in English. Posts and categories are picked up automatically; add any
+  other new route there too, and call `usePageTitle` in its page.
 - Originals in `photos/` are never published. `scripts/vite-plugin-photos.js` turns the ones that posts use into
   metadata-free WebP files (320 to 3840 px wide) at `/rovets/photos/<path>/<width>.webp`, and exposes sizes and camera
   details as `virtual:photos`. Show them with `Photo.jsx` or `getPhotoSources`, never by building a URL. Results are
@@ -42,8 +44,8 @@ pushed to it in November 2026, so don't recreate it. Work on a branch and don't 
   `PhotoButton` to make it open; without it, a photo stays static. A gallery opens as its own set, all other photos of a
   post as another. The viewer adds a history entry so that Back closes it, and `getScrollKey` in `MainPageLayout.jsx`
   keeps the scroll position when it does.
-- `LanguageContext` holds the language (`en` or `ukr`), toggled by the flag in the footer. It isn't persisted. UI labels
-  are inline ternaries in the components.
+- `LanguageContext` holds the language (`en` or `ukr`), toggled by the flag in the footer and remembered in
+  `localStorage`. UI labels are inline ternaries in the components.
 - Styling is CSS Modules, one per component, imported as `s`.
 - Colors, fonts, shadows, corner radius and the text width are CSS variables at the top of `App.css`. Use them instead of
   fixed values: dark mode follows the system setting and only swaps the variables.
@@ -57,6 +59,8 @@ Each post needs two files with the same name and `id`: `src/constants/posts/en/<
 `src/constants/posts/ukr/<id>-<slug>.json`. `src/constants/snippets.txt` has a starter template.
 
 - `category` is an id from `src/constants/categories.json`; `hidden: true` keeps a post out of the lists.
+- `previewPosition` (optional, English file only) is the part of the cover to keep in link previews, e.g. `bottom`. The
+  default is the center.
 - `date` must be parseable by `Date.parse` (e.g. `Mar 26, 2025`), because posts are sorted by it.
 - `sections[].children[]` items have a `type` and `value`, mapped to components in `PostSectionChild.jsx`: `paragraph`
   (HTML), `list` (array of HTML strings), `image` (path), `images` (gallery, array of paths), `youtubeVideo` (embed URL),

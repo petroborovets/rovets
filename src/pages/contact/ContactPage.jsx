@@ -1,6 +1,7 @@
 import s from "./ContactPage.module.css";
 
 import {useLanguage} from "../../context/LanguageContext.jsx";
+import usePageTitle from "../../hooks/usePageTitle.js";
 import photo500 from "../../assets/thumbs/contact/contact-500.jpg";
 import photo1000 from "../../assets/thumbs/contact/contact-1000.jpg";
 import photo2000 from "../../assets/thumbs/contact/contact-2000.jpg";
@@ -14,6 +15,8 @@ function ContactPage() {
     const isEnglish = language === "en";
 
     const title = isEnglish ? "Contact" : "Контакти"
+    usePageTitle(title);
+
     const intro = isEnglish
         ? "Have a question about a post, or just want to say hello? Drop me a line."
         : "Маєте запитання щодо допису чи просто хочете привітатися? Напишіть мені."

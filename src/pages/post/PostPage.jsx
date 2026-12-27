@@ -3,6 +3,7 @@ import s from "./PostPage.module.css";
 import PostHeader from "../../components/common/post/header/PostHeader.jsx";
 import PhotoViewerProvider from "../../components/common/photo/viewer/PhotoViewerProvider.jsx";
 import PostSection from "../../components/common/post/section/PostSection.jsx";
+import usePageTitle from "../../hooks/usePageTitle.js";
 import useQueryParams from "../../hooks/useQueryParams.js";
 import useScrollToElementById from "../../hooks/useScrollToElementById.js";
 import {useLanguage} from "../../context/LanguageContext.jsx";
@@ -16,6 +17,7 @@ function PostPage() {
     const {language} = useLanguage();
     const post = getPost(language, postId);
 
+    usePageTitle(post?.title ?? "Post not found");
     useScrollToElementById(post, sectionId)
 
     if (!post) return <div>Post not found.</div>;
