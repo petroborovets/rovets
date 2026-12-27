@@ -2,27 +2,36 @@ import s from './Header.module.css'
 import {useEffect, useRef, useState} from "react";
 import {Link} from "react-router";
 
-import caterotiesJson from "../../constants/categories.json";
+import categoriesJson from "../../constants/categories.json";
 import {useLanguage} from "../../context/LanguageContext.jsx";
+import {getVisiblePosts} from "../../utils/posts.js";
 
 function Header() {
 
     const { language } = useLanguage();
-    const {categories} = caterotiesJson;
+    // Categories without visible posts are left out
+    const usedCategories = new Set(getVisiblePosts(language).map(post => post.category));
+    const categories = categoriesJson.categories.filter(cat => usedCategories.has(cat.id));
 
-    // Hover opens the categories on desktop; this state opens them by tap or keyboard
-    const [isCategoriesOpen, setCategoriesOpen] = useState(false);
+    // "hover" when the mouse opened the categories, "press" when a tap or the keyboard did, null when they are closed.
+    // Not CSS :hover, because picking a category has to close them while the mouse is still there.
+    const [categoriesOpenedBy, setCategoriesOpenedBy] = useState(null);
+    const isCategoriesOpen = categoriesOpenedBy !== null;
     const categoriesRef = useRef(null);
+    const categoriesButtonRef = useRef(null);
 
     useEffect(() => {
         if (!isCategoriesOpen) return;
 
         function onPointerDown(event) {
-            if (!categoriesRef.current?.contains(event.target)) setCategoriesOpen(false);
+            if (!categoriesRef.current?.contains(event.target)) setCategoriesOpenedBy(null);
         }
 
         function onKeyDown(event) {
-            if (event.key === "Escape") setCategoriesOpen(false);
+            if (event.key !== "Escape") return;
+            // The focused link is about to disappear
+            if (categoriesRef.current?.contains(document.activeElement)) categoriesButtonRef.current?.focus();
+            setCategoriesOpenedBy(null);
         }
 
         document.addEventListener("pointerdown", onPointerDown);
@@ -33,7 +42,22 @@ function Header() {
         };
     }, [isCategoriesOpen]);
 
-    let homeLabel = language === "en" ? "Home" : "Дім"
+    // Tab moved the focus past the categories
+    function onCategoriesBlur(event) {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setCategoriesOpenedBy(null);
+    }
+
+    function onCategoriesHover(event) {
+        // A finger "enters" too, right before its click
+        if (event.pointerType === "touch") return;
+        setCategoriesOpenedBy(event.type === "pointerenter" ? "hover" : null);
+    }
+
+    // Clicking the label with the mouse leaves them open, as hovering has just opened them
+    function onCategoriesPress() {
+        setCategoriesOpenedBy(openedBy => openedBy === null ? "press" : openedBy === "hover" ? "hover" : null);
+    }
+
     let categoriesLabel = language === "en" ? "Categories" : "Категорії"
     let photosLabel = language === "en" ? "Photos" : "Фото"
     let aboutLabel = language === "en" ? "About" : "Про нас"
@@ -45,19 +69,16 @@ function Header() {
             <nav className={s.header_nav}>
                 <ul>
                     <li className={s.header_nav_li}>
-                        <Link className={s.header_nav_li_link} to="/" title="">{homeLabel}</Link>
-                    </li>
-
-                    <li className={s.header_nav_li}>
-                        <div className={s.header_nav_li_dropdown} ref={categoriesRef}>
-                            <button type="button" className={s.header_nav_li_link_category}
+                        <div className={s.header_nav_li_dropdown} ref={categoriesRef} onBlur={onCategoriesBlur}
+                             onPointerEnter={onCategoriesHover} onPointerLeave={onCategoriesHover}>
+                            <button type="button" className={s.header_nav_li_link_category} ref={categoriesButtonRef}
                                     aria-expanded={isCategoriesOpen}
-                                    onClick={() => setCategoriesOpen(open => !open)}>{categoriesLabel}</button>
+                                    onClick={onCategoriesPress}>{categoriesLabel}</button>
                             <div className={`${s.header_nav_li_dropdown_content} ${isCategoriesOpen ? s.header_nav_li_dropdown_content_open : ''}`}>
                                 {categories.map(cat =>
                                     <Link key={cat.id} className={s.header_nav_li_dropdown_content_link}
                                           to={"/category/" + cat.id} title=""
-                                          onClick={() => setCategoriesOpen(false)}>{cat.name}</Link>
+                                          onClick={() => setCategoriesOpenedBy(null)}>{cat.name}</Link>
                                 )}
                             </div>
                         </div>
