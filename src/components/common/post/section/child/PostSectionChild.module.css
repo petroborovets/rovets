@@ -1,14 +1,4 @@
 .post_section_child {
-    font-family: "Nunito Sans", sans-serif;
-    font-weight: 300;
-    line-height: 2;
-    letter-spacing: .1rem;
-    font-size: 1rem;
-}
-
-@media (max-width: 768px) {
-    .post_section_child {
-        line-height: 1.8;
-        letter-spacing: .5px;
-    }
+    font-size: 1.0625rem;
+    line-height: 1.75;
 }

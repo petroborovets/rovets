@@ -48,8 +48,10 @@ function GalleryPostSection({paths}) {
         })), galleryRef.current.getCurrentIndex());
     }
 
+    // Invisible until focused with the keyboard, see the styles
     const renderFullscreenButton = () => (
-        <button type="button" className="image-gallery-icon image-gallery-fullscreen-button" onClick={openCurrentPhoto}
+        <button type="button" className={`image-gallery-icon image-gallery-fullscreen-button ${s.open_button}`}
+                onClick={openCurrentPhoto}
                 aria-label={language === "en" ? "Open photo full screen" : "Відкрити фото на весь екран"}>
             <svg className="image-gallery-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"
                  strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

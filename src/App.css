@@ -1,15 +1,65 @@
+/* The look of the site. Use these instead of fixed colors, so that dark mode works. */
+:root {
+    color-scheme: light dark;
+
+    --font-sans: "Nunito Sans Variable", sans-serif;
+    /* Libre Baskerville has no Cyrillic letters, so Ukrainian uses the second font */
+    --font-serif: "Libre Baskerville Variable", "Source Serif 4 Variable", serif;
+
+    --background: #ffffff;
+    --surface: #ffffff; /* cards */
+    --header: #f5f5f7;
+    --text: #1d1d1f;
+    --text-secondary: #6e6e73;
+    --link: #0066cc;
+    --line: rgba(0, 0, 0, .1);
+    --code: #f0f0f2;
+
+    --radius: 16px;
+    --shadow-card: 0 4px 24px rgba(0, 0, 0, .08);
+    --shadow-card-hover: 0 12px 40px rgba(0, 0, 0, .16);
+    --shadow-photo: 0 12px 40px -8px rgba(0, 0, 0, .22);
+
+    /* Text is narrower than photos, for comfortable lines */
+    --text-width: 760px;
+    --ease: cubic-bezier(.32, .72, 0, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background: #111113;
+        --surface: #1d1d20;
+        --header: #1d1d20;
+        --text: #f5f5f7;
+        --text-secondary: #a1a1a6;
+        --link: #4da3ff;
+        --line: rgba(255, 255, 255, .15);
+        --code: #2c2c30;
+
+        --shadow-card: none;
+        --shadow-card-hover: 0 12px 40px rgba(0, 0, 0, .6);
+        --shadow-photo: none;
+    }
+}
+
 * {
     margin: 0;
     padding: 0;
-    font-family: "Nunito Sans", sans-serif;
+    font-family: var(--font-sans);
 }
 
 body {
-    background-color: rgb(255, 255, 255);
+    background-color: var(--background);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: var(--link);
 }
 
 code {
-    background-color: #eee;
+    background-color: var(--code);
     border-radius: 3px;
     font-family: courier, monospace;
     padding: 0 3px;
@@ -27,9 +77,10 @@ code {
     z-index: 1;
     animation-duration: 350ms;
     /* Starts fast and settles softly, like opening an app on iOS */
-    animation-timing-function: cubic-bezier(.32, .72, 0, 1);
+    animation-timing-function: var(--ease);
     /* The photos' own shadows are clipped off below */
-    box-shadow: 0 0 20px 3px rgba(0, 0, 0, .15);
+    box-shadow: var(--shadow-photo);
+    border-radius: var(--radius);
 }
 
 ::view-transition-old(.page),
@@ -48,10 +99,32 @@ code {
 /* Clipping has to happen here: it has no effect on the photos themselves */
 ::view-transition-image-pair(.post-cover) {
     overflow: clip;
+    border-radius: var(--radius);
+    animation-duration: 350ms;
+    animation-timing-function: var(--ease);
+    animation-fill-mode: both;
+}
+
+/* Only the top corners are round on a card, so the bottom ones change on the way */
+::view-transition-image-pair(.to-page) {
+    animation-name: round-bottom-corners;
+}
+
+::view-transition-image-pair(.to-card) {
+    animation-name: round-bottom-corners;
+    animation-direction: reverse;
+}
+
+@keyframes round-bottom-corners {
+    from {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     ::view-transition-group(*),
+    ::view-transition-image-pair(*),
     ::view-transition-old(*),
     ::view-transition-new(*) {
         animation: none !important;

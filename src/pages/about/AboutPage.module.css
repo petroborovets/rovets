@@ -7,19 +7,19 @@
 
 .about_page_header {
     text-align: center;
-    font-family: "Libre Baskerville", serif;
+    font-family: var(--font-serif);
     font-size: clamp(2rem, 7vw, 3rem);
-    letter-spacing: .1rem;
+    letter-spacing: -.01em;
     margin: 40px auto 30px;
     padding-bottom: 20px;
-    color: rgba(0, 0, 0, 0.8);
-    border-bottom: rgba(0, 0, 0, 0.1) solid 1px;
+    color: var(--text);
+    border-bottom: var(--line) solid 1px;
 }
 
 .about_page_header_subtext {
     text-align: center;
-    font-family: "Libre Baskerville", serif;
-    letter-spacing: .1rem;
+    font-family: var(--font-serif);
+    line-height: 1.7;
     margin-bottom: 20px;
 }
 

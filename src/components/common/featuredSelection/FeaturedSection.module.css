@@ -3,15 +3,15 @@
     grid-template-columns: repeat(auto-fit, min(100%, 330px));
     justify-content: space-around;
     column-gap: 40px;
-    row-gap: 40px;
-    margin: 40px 40px;
+    row-gap: 56px;
+    margin: 56px 40px 80px;
     text-align: center;
     align-content: center;
 }
 
 @media (max-width: 768px) {
     .section {
-        margin: 30px 20px;
-        row-gap: 30px;
+        margin: 30px 20px 50px;
+        row-gap: 36px;
     }
 }

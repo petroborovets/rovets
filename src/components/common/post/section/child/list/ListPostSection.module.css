@@ -1,8 +1,9 @@
 .post_section_list {
-    margin-top: 10px;
+    max-width: var(--text-width);
+    margin: 16px auto 0;
 }
 
 .post_section_list_child {
-    margin-top: 5px;
+    margin-top: 6px;
     margin-left: 20px;
 }

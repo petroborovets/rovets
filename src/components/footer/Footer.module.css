@@ -9,7 +9,7 @@
     color: rgba(255, 255, 255, 0.56);
     padding: 70px;
     font-size: 14px;
-    letter-spacing: .1rem;
+    letter-spacing: .02em;
     line-height: 30px;
     margin-top: auto;
 }
@@ -23,9 +23,10 @@
 }
 
 .footer_left_about_title {
-    font-size: 18px;
+    font-size: 15px;
     text-transform: uppercase;
     font-weight: 600;
+    letter-spacing: .08em;
     margin-bottom: 20px;
     padding-bottom: 10px;
 }
@@ -69,7 +70,6 @@
         gap: 30px;
         padding: 40px 20px;
         text-align: center;
-        letter-spacing: .05rem;
     }
 
     .footer_left,
