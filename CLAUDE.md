@@ -11,6 +11,7 @@ first (or prefix commands with `nvm exec`).
 - `npm run dev`: dev server at http://localhost:5173/rovets/
 - `npm run build`: production build into `dist/`
 - `npm run lint`: ESLint, fails on any warning
+- `npm run photos:strip-gps`: erases GPS coordinates from the photos; run it after adding any
 
 There are no automated tests. Verify a change with lint, build, and a look at the affected pages in the browser.
 
@@ -24,9 +25,13 @@ pushed to it in November 2026, so don't recreate it. Work on a branch and don't 
 
 - Routing uses `createBrowserRouter` in `src/App.jsx`, so URLs look like `/rovets/post/8`. The `/rovets` prefix comes
   from the Vite `base` (also the router's `basename`), so routes and links omit it (`/post/8`). It is repeated only in
-  `ORIGIN_URL` (`src/constants/pathConstants.js`) and in the redirect for old `/rovets/#/rovets/...` links in `App.jsx`.
+  the redirect for old `/rovets/#/rovets/...` links in `App.jsx`.
 - GitHub Pages has no SPA fallback, so a plugin in `vite.config.js` copies `index.html` to a file per route (e.g.
   `post/8.html`). Posts and categories are picked up automatically; add any other new route there too.
+- Originals in `photos/` are never published. `scripts/vite-plugin-photos.js` turns the ones that posts use into
+  metadata-free WebP files (320 to 2560 px wide) at `/rovets/photos/<path>/<width>.webp`, and exposes sizes and camera
+  details as `virtual:photos`. Show them with `Photo.jsx` or `getPhotoSources`, never by building a URL. Results are
+  cached in `node_modules/.cache/photos`.
 - Posts are JSON files loaded with `import.meta.glob`, so a new file is picked up without registering it.
 - `LanguageContext` holds the language (`en` or `ukr`), toggled by the flag in the footer. It isn't persisted. UI labels
   are inline ternaries in the components.
@@ -40,14 +45,16 @@ Each post needs two files with the same name and `id`: `src/constants/posts/en/<
 - `category` is an id from `src/constants/categories.json`; `hidden: true` keeps a post out of the lists.
 - `date` must be parseable by `Date.parse` (e.g. `Mar 26, 2025`), because posts are sorted by it.
 - `sections[].children[]` items have a `type` and `value`, mapped to components in `PostSectionChild.jsx`: `paragraph`
-  (HTML), `list` (array of HTML strings), `image` (path), `images` (gallery of `{original, thumbnail}`), `youtubeVideo`
-  (embed URL), `map` (embed URL).
+  (HTML), `list` (array of HTML strings), `image` (path), `images` (gallery, array of paths), `youtubeVideo` (embed URL),
+  `map` (embed URL).
 - Section ids must be unique within a post, and child ids within their section: they are React keys, and section ids are
   also link anchors.
-- Images live in `public/`. `image` paths are relative to it, but `images` galleries use full
-  `https://petroborovets.github.io/rovets/...` URLs, so they only load once the photo is deployed.
+- Photos live in `photos/`, and paths are relative to it without a leading slash (`brela/route.jpeg`). A missing photo
+  fails the build.
+- Run `npm run photos:strip-gps` before committing a photo: the repo is public, and the build fails if a used photo
+  contains GPS coordinates.
 - Text is rendered as raw HTML, so close links with `</a>`.
-- Resize photos before adding them; `public/` is already about 220 MB.
+- No need to resize photos for the site, but every original adds its full size to the repo.
 
 ## Dependencies
 

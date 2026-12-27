@@ -1,7 +1,8 @@
 import s from './FeaturedSectionEntry.module.css';
 
 import categoriesJson from './../../../../constants/categories.json'
-import {ORIGIN_URL} from "../../../../constants/pathConstants.js";
+import Photo from "../../photo/Photo.jsx";
+import {CARD_WIDTH} from "../../photo/photoSizes.js";
 import {Link} from "react-router";
 
 function FeaturedSectionEntry(props) {
@@ -12,7 +13,7 @@ function FeaturedSectionEntry(props) {
     return (
         <Link to={"/post/" + id} className={s.section_entry_link}>
             <div className={s.section_entry}>
-                <img src={ORIGIN_URL + image} alt="photo"/>
+                <Photo path={image} sizes={CARD_WIDTH} alt="photo"/>
 
                 <Link to={"/category/" + category} className={s.section_entry_cat}>{categoryName}</Link>
                 <h2 className={s.section_entry_title}>{title}</h2>

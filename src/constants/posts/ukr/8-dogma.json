@@ -2,7 +2,7 @@
   "id": 8,
   "date": "Mar 26, 2025",
   "category": 5,
-  "image": "/store/dogma/0.png",
+  "image": "store/dogma/0.png",
   "title": "Pinarello Dogma F: ПРОДАНО",
   "author": "Petro Borovets",
   "headSection": {
@@ -36,50 +36,17 @@
           "id": 2,
           "type": "images",
           "value": [
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/1.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/1.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/2.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/2.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/3.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/3.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/4.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/4.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/5.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/5.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/6.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/6.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/7.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/7.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/8.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/8.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/9.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/9.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/10.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/10.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/11.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/11.png"
-            }
+            "store/dogma/1.png",
+            "store/dogma/2.png",
+            "store/dogma/3.png",
+            "store/dogma/4.png",
+            "store/dogma/5.png",
+            "store/dogma/6.png",
+            "store/dogma/7.png",
+            "store/dogma/8.png",
+            "store/dogma/9.png",
+            "store/dogma/10.png",
+            "store/dogma/11.png"
           ]
         }
       ]
@@ -92,114 +59,33 @@
           "id": 1,
           "type": "images",
           "value": [
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/12.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/12.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/13.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/13.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/14.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/14.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/15.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/15.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/16.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/16.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/17.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/17.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/18.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/18.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/19.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/19.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/20.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/20.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/21.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/21.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/22.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/22.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/23.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/23.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/24.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/24.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/25.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/25.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/26.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/26.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/27.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/27.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/28.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/28.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/29.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/29.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/30.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/30.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/31.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/31.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/32.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/32.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/33.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/33.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/34.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/34.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/35.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/35.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/36.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/36.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/37.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/37.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/dogma/38.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/dogma/38.png"
-            }
+            "store/dogma/12.png",
+            "store/dogma/13.png",
+            "store/dogma/14.png",
+            "store/dogma/15.png",
+            "store/dogma/16.png",
+            "store/dogma/17.png",
+            "store/dogma/18.png",
+            "store/dogma/19.png",
+            "store/dogma/20.png",
+            "store/dogma/21.png",
+            "store/dogma/22.png",
+            "store/dogma/23.png",
+            "store/dogma/24.png",
+            "store/dogma/25.png",
+            "store/dogma/26.png",
+            "store/dogma/27.png",
+            "store/dogma/28.png",
+            "store/dogma/29.png",
+            "store/dogma/30.png",
+            "store/dogma/31.png",
+            "store/dogma/32.png",
+            "store/dogma/33.png",
+            "store/dogma/34.png",
+            "store/dogma/35.png",
+            "store/dogma/36.png",
+            "store/dogma/37.png",
+            "store/dogma/38.png"
           ]
         }
       ]
