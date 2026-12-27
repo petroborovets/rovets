@@ -2,14 +2,13 @@ import {mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs'
 import {dirname, join} from 'node:path'
 import sharp from 'sharp'
 import {formatPageTitle} from '../src/utils/pageTitle.js'
+import {SITE_PHOTO} from './photo-files.js'
 
 const ROOT = join(import.meta.dirname, '..')
 const POSTS_DIR = join(ROOT, 'src/constants/posts/en')
 
 const ORIGIN = 'https://petroborovets.github.io'
 const SITE_DESCRIPTION = 'A personal blog about cycling, travel and development.'
-// For pages without a photo of their own
-const SITE_PHOTO = {photo: 'photos/cycling/two-wheels/hodovytsya.jpeg', position: 'bottom'}
 
 // The size that chat apps and social networks ask for
 const PREVIEW = {width: 1200, height: 630}
@@ -30,6 +29,8 @@ function summarize(html) {
 /** Previews are wider than photos. `position` is the part to keep: the center, unless the post says otherwise. */
 const getPostPhoto = post => ({photo: `photos/${post.image}`, position: post.previewPosition})
 
+const sitePhoto = {photo: `photos/${SITE_PHOTO}`, position: 'bottom'}
+
 /**
  * Every page of the site. `path` is empty for the home page. Keep them in sync with src/App.jsx.
  *
@@ -43,8 +44,8 @@ function getPages() {
   const {categories} = readJson('src/constants/categories.json')
 
   return [
-    {path: '', description: SITE_DESCRIPTION, ...SITE_PHOTO},
-    {path: 'about', name: 'About', description: readJson('src/constants/about-page.json').subHeaderText, ...SITE_PHOTO},
+    {path: '', description: SITE_DESCRIPTION, ...sitePhoto},
+    {path: 'about', name: 'About', description: readJson('src/constants/about-page.json').subHeaderText, ...sitePhoto},
     {
       path: 'contact',
       name: 'Contact',
@@ -57,7 +58,7 @@ function getPages() {
         path: `category/${id}`,
         name,
         description: SITE_DESCRIPTION,
-        ...(newestPost ? getPostPhoto(newestPost) : SITE_PHOTO),
+        ...(newestPost ? getPostPhoto(newestPost) : sitePhoto),
       }
     }),
     ...posts.map(post => ({

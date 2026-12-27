@@ -76,12 +76,27 @@ export function readCameraDetails(exif) {
   }
 }
 
+// Photo editors repeat the coordinates in XMP, as attributes or as elements
+const XMP_GPS = /^exif:GPS(\w+)(="[^"]*"|>[^<]*<\/exif:GPS\1>)/
+
+function findXmpGps(file, erase) {
+  let found = 0
+  for (let at = file.indexOf('exif:GPS'); at !== -1; at = file.indexOf('exif:GPS', at + 1)) {
+    const [match] = file.toString('latin1', at, at + 500).match(XMP_GPS) ?? []
+    if (!match) continue
+    found++
+    // An element also has a "<" before its name
+    if (erase) file.fill(' ', match.endsWith('>') ? at - 1 : at, at + match.length)
+  }
+  return found
+}
+
 /**
  * Finds GPS data anywhere in an image file, and erases it in place when `erase` is set. Scans the whole file because
  * phones can embed extra images that carry their own EXIF.
  */
 export function findGps(file, {erase = false} = {}) {
-  let found = 0
+  let found = findXmpGps(file, erase)
   const marker = Buffer.from('Exif\0\0')
   for (let at = file.indexOf(marker); at !== -1; at = file.indexOf(marker, at + 1)) {
     const start = at + marker.length

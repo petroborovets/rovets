@@ -4,11 +4,9 @@ import {join, sep} from 'node:path'
 import process from 'node:process'
 import sharp from 'sharp'
 import {findGps, readCameraDetails} from './exif.js'
+import {findPostPhotos, isPhoto, PHOTOS_DIR, POSTS_DIR} from './photo-files.js'
 
-const ROOT = join(import.meta.dirname, '..')
-const PHOTOS_DIR = join(ROOT, 'photos')
-const POSTS_DIR = join(ROOT, 'src/constants/posts')
-const CACHE_DIR = join(ROOT, 'node_modules/.cache/photos')
+const CACHE_DIR = join(import.meta.dirname, '../node_modules/.cache/photos')
 
 // For gallery thumbnails, cards, posts on regular screens, posts on 2x screens, and full screen on 4K
 const WIDTHS = [320, 800, 1600, 2560, 3840]
@@ -24,15 +22,8 @@ function findUsedPhotos() {
   for (const name of readdirSync(POSTS_DIR, {recursive: true})) {
     if (!name.endsWith('.json')) continue
     const post = JSON.parse(readFileSync(join(POSTS_DIR, name), 'utf8'))
-    const children = (post.sections ?? []).flatMap(section => section.children ?? [])
-    const paths = [
-      post.image,
-      ...children.filter(child => child.type === 'image').map(child => child.value),
-      ...children.filter(child => child.type === 'images').flatMap(child => child.value),
-    ].filter(Boolean)
-
-    for (const path of paths) {
-      if (!existsSync(join(PHOTOS_DIR, path))) throw new Error(`${name} uses a missing photo: photos/${path}`)
+    for (const path of findPostPhotos(post)) {
+      if (!isPhoto(path)) throw new Error(`${name} uses a missing photo: photos/${path}`)
       used.add(path)
     }
   }
@@ -112,7 +103,7 @@ export default function photos() {
 
       server.middlewares.use(`${base}photos`, async (request, response, next) => {
         const [, path, width] = decodeURIComponent(request.url.split('?')[0]).match(/^\/(.+)\/(\d+)\.webp$/) ?? []
-        if (!path || !findUsedPhotos().includes(path)) return next()
+        if (!path || !isPhoto(path)) return next()
         try {
           const photo = await resizePhoto(path, Number(width))
           response.setHeader('Content-Type', 'image/webp')

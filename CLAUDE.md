@@ -8,7 +8,7 @@ TypeScript), with no backend. The GitHub repo is `petroborovets/rovets`; the loc
 Vite and React Router need Node 22.22+; `.nvmrc` pins 26. The nvm default on this machine may be older, so run `nvm use`
 first (or prefix commands with `nvm exec`).
 
-- `npm run dev`: dev server at http://localhost:5173/rovets/
+- `npm run dev`: dev server at http://localhost:5173/rovets/, with a post editor at `/rovets/editor`
 - `npm run build`: production build into `dist/`
 - `npm run lint`: ESLint, fails on any warning
 - `npm run photos:strip-gps`: erases GPS coordinates from the photos; run it after adding any
@@ -46,6 +46,10 @@ pushed to it in November 2026, so don't recreate it. Work on a branch and don't 
   keeps the scroll position when it does.
 - `LanguageContext` holds the language (`en` or `ukr`), toggled by the flag in the footer and remembered in
   `localStorage`. UI labels are inline ternaries in the components.
+- The post editor (`src/editor`) exists only in the dev server: `App.jsx` adds its routes when `import.meta.env.DEV` is
+  set, so builds leave it out. It reads and writes the files through `scripts/vite-plugin-editor.js`, which accepts only
+  requests from this computer and from its own page; keep those checks. It never commits anything. Deleted posts move to
+  `.deleted-posts/`, which Git ignores. A new block type or post field must also be added to `src/editor/postModel.js`.
 - Styling is CSS Modules, one per component, imported as `s`.
 - Colors, fonts, shadows, corner radius and the text width are CSS variables at the top of `App.css`. Use them instead of
   fixed values: dark mode follows the system setting and only swaps the variables.
@@ -54,6 +58,9 @@ pushed to it in November 2026, so don't recreate it. Work on a branch and don't 
 - In posts, text is limited to `--text-width` while photos, galleries and maps use the full width.
 
 ## Writing posts
+
+The editor does all of this for you, including copying photos to `photos/` without their GPS data. These are the rules for
+editing the files by hand. The editor opens a post only if both files have the same settings, blocks and photos.
 
 Each post needs two files with the same name and `id`: `src/constants/posts/en/<id>-<slug>.json` and
 `src/constants/posts/ukr/<id>-<slug>.json`. `src/constants/snippets.txt` has a starter template.
