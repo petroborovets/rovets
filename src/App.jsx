@@ -27,6 +27,28 @@ async function getContext() {
     return new RouterContextProvider();
 }
 
+// Editing posts in the browser. Only in the dev server, which can write files; builds leave out all of src/editor.
+const editorRoutes = !import.meta.env.DEV ? [] : [{
+    path: '/editor',
+    lazy: {Component: async () => (await import("./editor/EditorLayout.jsx")).default},
+    children: [
+        {
+            index: true,
+            lazy: {
+                Component: async () => (await import("./editor/PostListPage.jsx")).default,
+                loader: async () => (await import("./editor/api.js")).loadPosts,
+            },
+        },
+        {
+            path: ':postId',
+            lazy: {
+                Component: async () => (await import("./editor/PostEditorPage.jsx")).default,
+                loader: async () => (await import("./editor/api.js")).loadPosts,
+            },
+        },
+    ],
+}];
+
 const router = createBrowserRouter([
     {
         path: '/',
@@ -55,6 +77,7 @@ const router = createBrowserRouter([
             }
         ],
     },
+    ...editorRoutes,
 ], {basename: import.meta.env.BASE_URL, getContext})
 
 function App() {

@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Posts deleted in the editor
+.deleted-posts
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

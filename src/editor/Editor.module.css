@@ -1,0 +1,360 @@
+.bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 30px;
+    background-color: var(--header);
+    border-bottom: 1px solid var(--line);
+}
+
+.status {
+    margin-left: auto;
+    color: var(--text-secondary);
+}
+
+.editor {
+    box-sizing: border-box;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 30px 30px 80px;
+    line-height: 1.5;
+}
+
+.bar button,
+.editor button,
+.save {
+    padding: 5px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background-color: var(--surface);
+    color: var(--text);
+    font-size: .875rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.editor button:hover {
+    border-color: var(--text-secondary);
+}
+
+.bar button:disabled,
+.editor button:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+.bar .save {
+    border-color: transparent;
+    background-color: var(--link);
+    color: var(--background);
+    font-weight: 600;
+}
+
+.section {
+    margin-bottom: 30px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.section h2 {
+    font-size: 1.125rem;
+}
+
+.section h3 {
+    margin: 20px 0 8px;
+    color: var(--text-secondary);
+    font-size: .875rem;
+}
+
+.input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background-color: var(--surface);
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* Otherwise browsers fill the text with non-breaking spaces */
+div.input {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+div.input[data-placeholder]:before {
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    color: var(--text-secondary);
+    pointer-events: none;
+}
+
+.input::placeholder {
+    color: var(--text-secondary);
+}
+
+.pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 10px;
+}
+
+.rich_text {
+    position: relative;
+}
+
+.toolbar {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.toolbar input {
+    flex: 1;
+    min-width: 0;
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+.settings {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.settings label,
+.folder {
+    color: var(--text-secondary);
+    font-size: .875rem;
+}
+
+.folder {
+    display: block;
+    margin-top: 12px;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.block {
+    padding: 0 16px 16px;
+    border-radius: 12px;
+    background-color: var(--header);
+}
+
+.block_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.block_header h3 {
+    margin: 0;
+}
+
+.controls {
+    display: flex;
+    gap: 4px;
+}
+
+.editor .add_block {
+    display: block;
+    width: 100%;
+    margin: 4px 0;
+    padding: 2px;
+    border-color: transparent;
+    background: none;
+    color: var(--text-secondary);
+}
+
+.editor .add_block:hover,
+.editor .add_block:focus-visible {
+    background-color: var(--header);
+}
+
+.block_types {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 0;
+}
+
+.list {
+    list-style: none;
+}
+
+.list li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+}
+
+.photo_drop {
+    padding: 12px;
+    border: 1px dashed var(--text-secondary);
+    border-radius: 12px;
+}
+
+.photo_drop_over {
+    border-color: var(--link);
+    background-color: var(--surface);
+}
+
+.photo_choose {
+    display: block;
+    padding: 6px;
+    border-radius: 8px;
+    color: var(--link);
+    text-align: center;
+    cursor: pointer;
+}
+
+.photo_choose:focus-within {
+    outline: 2px solid var(--link);
+}
+
+/* Not display: none, to stay reachable with the keyboard */
+.photo_choose input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 12px;
+    list-style: none;
+}
+
+.photo img {
+    display: block;
+    max-width: 100%;
+    max-height: 220px;
+    border-radius: 8px;
+}
+
+.gallery .photo {
+    cursor: grab;
+}
+
+.gallery .photo img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+}
+
+.photo figcaption {
+    margin: 6px 0;
+    color: var(--text-secondary);
+    font-size: .875rem;
+    overflow-wrap: anywhere;
+}
+
+.photo_buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+}
+
+.editor .photo_buttons button {
+    padding: 3px 8px;
+}
+
+.problems {
+    margin-top: 30px;
+}
+
+.problems h2 {
+    margin: 16px 0 6px;
+    font-size: 1rem;
+}
+
+.problems ul {
+    margin-left: 20px;
+}
+
+.error {
+    color: light-dark(#c4271a, #ff8a80);
+}
+
+.editor .delete {
+    display: block;
+    margin-top: 60px;
+    color: light-dark(#c4271a, #ff8a80);
+}
+
+.save_error {
+    padding: 12px 30px;
+}
+
+.posts {
+    list-style: none;
+}
+
+.posts a {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px;
+    border-radius: 12px;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.posts a:hover {
+    background-color: var(--header);
+}
+
+.posts img {
+    width: 120px;
+    height: 80px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.posts a > span > * {
+    display: block;
+}
+
+.posts small {
+    color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+    .bar {
+        padding: 12px 16px;
+    }
+
+    .editor {
+        padding: 16px 16px 60px;
+    }
+
+    .section {
+        padding: 16px;
+    }
+
+    .pair {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+}
