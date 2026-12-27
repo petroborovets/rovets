@@ -5,7 +5,10 @@ import ParagraphPostSection from "./paragraph/ParagraphPostSection.jsx";
 import YoutubeVideoPostSection from "./video/YoutubeVideoPostSection.jsx";
 import GoogleMap from "./map/GoogleMap.jsx";
 
+import {useState} from "react";
 import useMediaQuery from "../../../../../hooks/useMediaQuery.js";
+import {getPhotoSources} from "../../../photo/photoSources.js";
+import {POST_WIDTH} from "../../../photo/photoSizes.js";
 
 import ImageGallery from "react-image-gallery";
 import "react-image-gallery/styles/image-gallery.css";
@@ -16,7 +19,23 @@ const List = ({sectionChild}) => <ListPostSection list={sectionChild.value} />
 const YouTubeVideo = ({sectionChild}) => <YoutubeVideoPostSection videoSrc={sectionChild.value} />
 const Gallery = ({sectionChild}) => {
     const isSmallScreen = useMediaQuery("(max-width: 768px)");
-    return <ImageGallery additionalClass={s.gallery_section_child} items={sectionChild.value}
+    const [isFullscreen, setFullscreen] = useState(false);
+
+    const items = sectionChild.value.map(path => {
+        const {src, srcSet, thumbnail, width, height} = getPhotoSources(path);
+        return {
+            original: src,
+            srcSet,
+            sizes: isFullscreen ? "100vw" : POST_WIDTH,
+            originalWidth: width,
+            originalHeight: height,
+            loading: "lazy",
+            thumbnail,
+            thumbnailLoading: "lazy",
+        };
+    });
+
+    return <ImageGallery additionalClass={s.gallery_section_child} items={items} onScreenChange={setFullscreen}
                          thumbnailPosition={isSmallScreen ? "bottom" : "left"} />
 }
 const Map = ({sectionChild}) => <GoogleMap mapSrc={sectionChild.value} />

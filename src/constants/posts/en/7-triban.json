@@ -2,7 +2,7 @@
   "id": 7,
   "date": "Feb 25, 2025",
   "category": 5,
-  "image": "/store/triban/0.jpeg",
+  "image": "store/triban/0.jpeg",
   "title": "Triban on steroids: SOLD",
   "author": "Petro Borovets",
   "headSection": {
@@ -37,74 +37,23 @@
           "id": 2,
           "type": "images",
           "value": [
-            {
-              "original": "https://petroborovets.github.io/rovets/store/triban/1.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/triban/1.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/triban/2.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/triban/2.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/triban/3.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/triban/3.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/triban/4.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/triban/4.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/triban/5.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/triban/5.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/triban/6.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/triban/6.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/triban/7.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/triban/7.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/triban/8.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/triban/8.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/triban/9.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/triban/9.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/triban/10.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/triban/10.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/triban/11.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/triban/11.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/triban/12.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/triban/12.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/triban/13.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/triban/13.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/triban/14.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/triban/14.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/triban/15.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/triban/15.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/triban/16.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/triban/16.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/triban/21.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/triban/21.png"
-            }
+            "store/triban/1.png",
+            "store/triban/2.png",
+            "store/triban/3.png",
+            "store/triban/4.png",
+            "store/triban/5.png",
+            "store/triban/6.png",
+            "store/triban/7.png",
+            "store/triban/8.png",
+            "store/triban/9.png",
+            "store/triban/10.png",
+            "store/triban/11.png",
+            "store/triban/12.png",
+            "store/triban/13.png",
+            "store/triban/14.png",
+            "store/triban/15.png",
+            "store/triban/16.png",
+            "store/triban/21.png"
           ]
         }
       ]
@@ -129,14 +78,8 @@
           "id": 2,
           "type": "images",
           "value": [
-            {
-              "original": "https://petroborovets.github.io/rovets/store/triban/17.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/triban/17.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/triban/18.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/triban/18.png"
-            }
+            "store/triban/17.png",
+            "store/triban/18.png"
           ]
         }
       ]
@@ -160,14 +103,8 @@
           "id": 2,
           "type": "images",
           "value": [
-            {
-              "original": "https://petroborovets.github.io/rovets/store/triban/20.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/triban/20.png"
-            },
-            {
-              "original": "https://petroborovets.github.io/rovets/store/triban/19.png",
-              "thumbnail": "https://petroborovets.github.io/rovets/store/triban/19.png"
-            }
+            "store/triban/20.png",
+            "store/triban/19.png"
           ]
         }
       ]
