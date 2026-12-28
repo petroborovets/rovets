@@ -43,6 +43,13 @@ function formatShutter(seconds) {
   return seconds >= 0.3 ? `${Number(seconds.toFixed(1))}s` : `1/${Math.round(1 / seconds)}s`
 }
 
+/** "2024:05:09 09:19:54" as "2024-05-09T09:19:54". Cameras write zeros or blanks when they don't know the time. */
+function formatTakenAt(text) {
+  const [, year, month, day, time] = text?.match(/^([1-9]\d{3}):(\d\d):(\d\d) (\d\d:\d\d:\d\d)/) ?? []
+  const takenAt = `${year}-${month}-${day}T${time}`
+  return Number.isNaN(Date.parse(takenAt)) ? undefined : takenAt
+}
+
 /** Camera details from a raw EXIF block (as returned by sharp), or null if there are none. */
 export function readCameraDetails(exif) {
   if (!exif) return null
@@ -72,7 +79,7 @@ export function readCameraDetails(exif) {
     aperture: aperture && `f/${Number(aperture.toFixed(1))}`,
     shutter: shutter && formatShutter(shutter),
     iso: get(0x8827),
-    takenAt: get(0x9003)?.replace(/^(\d+):(\d+):(\d+) /, '$1-$2-$3T'),
+    takenAt: formatTakenAt(get(0x9003)), // the camera's local time, without a time zone
   }
 }
 

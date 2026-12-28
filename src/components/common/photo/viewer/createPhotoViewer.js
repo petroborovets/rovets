@@ -7,12 +7,21 @@ import {getFullPhoto} from "../photoSources.js";
 const DURATION = 350;
 const EASING = "cubic-bezier(.32, .72, 0, 1)";
 
-function createCameraDetails({camera, lens, focalLength35, focalLength, aperture, shutter, iso}) {
+/** The date and the time of a photo as its camera recorded them, wherever the visitor is. */
+function formatTakenAt(takenAt, isEnglish) {
+    // It has no time zone, so it's read and written as if it was UTC, which keeps it from shifting
+    const date = new Date(`${takenAt}Z`);
+    const format = options => date.toLocaleString(isEnglish ? "en-US" : "uk-UA", {timeZone: "UTC", ...options});
+    return [format({dateStyle: "long"}), format({timeStyle: "short"})];
+}
+
+function createCameraDetails({camera, lens, focalLength35, focalLength, aperture, shutter, iso, takenAt}, isEnglish) {
     // Phones repeat their own name there, e.g. "iPhone 12 back dual wide camera 4.2mm f/1.6"
     const isBuiltInLens = lens?.startsWith(camera);
     const lines = [
         [camera, !isBuiltInLens && lens],
         [shutter, aperture, iso && `ISO ${iso}`, focalLength35 ?? focalLength],
+        takenAt ? formatTakenAt(takenAt, isEnglish) : [],
     ];
     return lines.map(line => {
         const element = document.createElement("p");
@@ -25,7 +34,7 @@ function createCameraDetails({camera, lens, focalLength35, focalLength, aperture
     });
 }
 
-/** Adds the "i" button, which shows the camera details of the current photo. */
+/** Adds the "i" button, which shows the camera details and the capture time of the current photo. */
 function addCameraDetails(viewer, isEnglish) {
     viewer.on("uiRegister", () => {
         let button;
@@ -60,7 +69,7 @@ function addCameraDetails(viewer, isEnglish) {
                     if (!camera && document.activeElement === button) viewer.element.focus();
                     button.hidden = !camera;
                     // An empty panel is hidden too, see the styles
-                    panel.replaceChildren(...(camera ? createCameraDetails(camera) : []));
+                    panel.replaceChildren(...(camera ? createCameraDetails(camera, isEnglish) : []));
                 });
             },
             onClick: () => {
