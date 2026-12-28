@@ -2,6 +2,7 @@ import s from './FeaturedSectionEntry.module.css';
 
 import PostCover from "../../photo/PostCover.jsx";
 import {CARD_WIDTH} from "../../photo/photoSizes.js";
+import {getPhotoSources} from "../../photo/photoSources.js";
 import {Link} from "react-router";
 import {useLanguage} from "../../../../context/LanguageContext.jsx";
 import {getCategoryName} from "../../../../utils/categories.js";
@@ -13,8 +14,10 @@ function FeaturedSectionEntry(props) {
     const defaultAuthor = 'Petro Borovets'
 
     return (
-        <article className={s.section_entry}>
-            <PostCover postId={id} place="card" path={image} sizes={CARD_WIDTH} alt=""/>
+        <article className={s.section_entry} data-rise={`post-${id}`}>
+            <div className={s.section_entry_cover} style={{backgroundColor: getPhotoSources(image).color}}>
+                <PostCover postId={id} place="card" path={image} sizes={CARD_WIDTH} alt="" fadesIn/>
+            </div>
 
             <Link to={"/category/" + category} className={s.section_entry_cat}>{categoryName}</Link>
             <h2 className={s.section_entry_title}>

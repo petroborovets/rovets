@@ -41,11 +41,28 @@
 }
 
 .footer_right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
     max-width: 40%;
 }
 
+.footer_language {
+    border: none;
+    background: none;
+    color: rgba(255, 255, 255, 0.8);
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+    transition: color .2s;
+}
+
+.footer_language:hover {
+    color: #ffffff;
+}
+
 .footer_right_copyright {
-    margin-top: 60px;
+    margin-top: 30px;
     text-align: right;
     color: rgba(255, 255, 255, 0.8);
 }
@@ -67,6 +84,10 @@
         max-width: 100%;
     }
 
+    .footer_right {
+        align-items: center;
+    }
+
     .footer_left_about_title:after {
         margin: 10px auto 0;
     }
@@ -74,5 +95,12 @@
     .footer_right_copyright {
         margin-top: 20px;
         text-align: center;
+    }
+}
+
+/* Where the header has a menu, see PhoneMenu.jsx */
+@media (max-width: 740px) {
+    .footer_language {
+        display: none;
     }
 }

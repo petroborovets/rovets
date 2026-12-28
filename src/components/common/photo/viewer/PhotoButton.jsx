@@ -3,7 +3,7 @@ import {useLanguage} from "../../../../context/LanguageContext.jsx";
 import {usePhotoViewer} from "./usePhotoViewer.js";
 
 /** Opens the photo inside it full screen, together with the other PhotoButtons on the page. */
-function PhotoButton({path, className, children}) {
+function PhotoButton({path, className, style, rise, children}) {
     const {language} = useLanguage();
     const openPhotoViewer = usePhotoViewer();
 
@@ -17,7 +17,8 @@ function PhotoButton({path, className, children}) {
     }
 
     return (
-        <button type="button" className={`${s.photo_button} ${className}`} data-photo={path} onClick={onClick}
+        <button type="button" className={`${s.photo_button} ${className}`} style={style} onClick={onClick}
+                data-photo={path} data-rise={rise}
                 aria-label={language === "en" ? "Open photo full screen" : "Відкрити фото на весь екран"}>
             {children}
         </button>

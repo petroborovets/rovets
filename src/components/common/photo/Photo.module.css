@@ -1,0 +1,13 @@
+.fading {
+    transition: opacity .3s ease-out;
+}
+
+.loading {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fading {
+        transition: none;
+    }
+}

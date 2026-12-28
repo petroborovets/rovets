@@ -5,13 +5,14 @@ const getSrcSet = (path) => photos[path].widths.map(size => `${getUrl(path, size
 
 /** Sources for a photo from the photos/ folder, given its path as written in a post. */
 export function getPhotoSources(path) {
-    const {width, height, widths} = photos[path];
+    const {width, height, widths, color} = photos[path];
 
     return {
         width,
         height,
+        color,
         thumbnail: getUrl(path, widths[0]),
-        src: getUrl(path, widths[Math.min(1, widths.length - 1)]),
+        src: getUrl(path, widths.find(size => size >= 800) ?? widths.at(-1)),
         srcSet: getSrcSet(path),
     };
 }

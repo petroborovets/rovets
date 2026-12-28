@@ -8,10 +8,11 @@ import {findPostPhotos, isPhoto, PHOTOS_DIR, POSTS_DIR} from './photo-files.js'
 
 const CACHE_DIR = join(import.meta.dirname, '../node_modules/.cache/photos')
 
-// For gallery thumbnails, cards, posts on regular screens, posts on 2x screens, and full screen on 4K
-const WIDTHS = [320, 800, 1600, 2560, 3840]
-// smartSubsample keeps fine colored edges sharp, which WebP otherwise blurs
-const WEBP = {quality: 90, smartSubsample: true}
+// For gallery thumbnails, tiles and cards on phones and regular screens (480), on 2x screens (800), cards on phones
+// (1000), posts on regular screens, posts on 2x screens, and full screen on 4K
+const WIDTHS = [320, 480, 800, 1000, 1600, 2560, 3840]
+// Tiles and cards load many photos at once, so theirs are compressed more
+const TILE_WIDTHS = [480, 800, 1000]
 
 const MODULE_ID = 'virtual:photos'
 const RESOLVED_ID = '\0' + MODULE_ID
@@ -46,6 +47,11 @@ async function describePhoto(path) {
  */
 async function resizePhoto(path, width) {
   const file = readFileSync(join(PHOTOS_DIR, path))
+  const {autoOrient} = await sharp(file).metadata()
+  // The largest version is also the one for full screen
+  const isTile = TILE_WIDTHS.includes(width) && width < autoOrient.width
+  // smartSubsample keeps fine colored edges sharp, which WebP otherwise blurs
+  const WEBP = {quality: isTile ? 80 : 90, smartSubsample: true}
   const key = createHash('sha256').update(file).update(JSON.stringify({width, WEBP, icc: true})).digest('hex')
   const cached = join(CACHE_DIR, `${key}.webp`)
   if (existsSync(cached)) return readFileSync(cached)
@@ -59,9 +65,18 @@ async function resizePhoto(path, width) {
   return resized
 }
 
+/** The average color of a photo, shown until it loads. A transparent photo has none, as it would show through. */
+async function getColor(path, width) {
+  const photo = sharp(await resizePhoto(path, width))
+  const {isOpaque} = await photo.stats()
+  if (!isOpaque) return undefined
+  const color = await photo.resize(1, 1, {fit: 'fill'}).toColourspace('srgb').removeAlpha().raw().toBuffer()
+  return `#${color.toString('hex')}`
+}
+
 /**
- * Publishes the photos that posts use as small WebP files, at <base>photos/<path>/<width>.webp, and exposes their sizes
- * and camera details as `virtual:photos`. The originals in photos/ are never published.
+ * Publishes the photos that posts use as small WebP files, at <base>photos/<path>/<width>.webp, and exposes their
+ * sizes, colors and camera details as `virtual:photos`. The originals in photos/ are never published.
  */
 export default function photos() {
   let base
@@ -79,7 +94,10 @@ export default function photos() {
 
     async load(id) {
       if (id !== RESOLVED_ID) return
-      const entries = await Promise.all(findUsedPhotos().map(async path => [path, await describePhoto(path)]))
+      const entries = await Promise.all(findUsedPhotos().map(async path => {
+        const photo = await describePhoto(path)
+        return [path, {...photo, color: await getColor(path, photo.widths[0])}]
+      }))
       return `export default ${JSON.stringify(Object.fromEntries(entries))}`
     },
 

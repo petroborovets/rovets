@@ -40,6 +40,10 @@ pushed to it in November 2026, so don't recreate it. Work on a branch and don't 
   post's cover between its card and its page, and the timing is in `App.css`. `getContext` in `App.jsx` is what makes
   Back animate. Don't use React Router's deprecated `viewTransition` prop.
 - Keep `Photo` images lazy: React holds a page change for up to 500ms while other images load.
+- On the lists of posts and the Photos page, a tile has its photo's average color (`color` from `virtual:photos`) until
+  the photo fades in (`fadesIn` in `Photo.jsx`), and blocks below the first screen rise as they scroll into view
+  (`useRisingBlocks.js`, `data-rise`). Both happen once per visit: a cover that is transparent when Back starts would
+  break its animation. All posts are in the page at once; loading their texts separately pays off from about 40 posts.
 - Photos in posts open full screen in a PhotoSwipe viewer (`src/components/common/photo/viewer/`). Wrap a `Photo` in
   `PhotoButton` to make it open; without it, a photo stays static. A gallery opens as its own set, all other photos of a
   post as another. The viewer adds a history entry so that Back closes it, and `getScrollKey` in `MainPageLayout.jsx`
@@ -59,7 +63,7 @@ pushed to it in November 2026, so don't recreate it. Work on a branch and don't 
 - Up to 740px wide, the header is one row that stays at the top, with a full-screen menu (`PhoneMenu.jsx`). An open menu
   has its own history entry, like the photo viewer, so Back closes it. Anything else that sticks to the top needs
   `top: var(--sticky-header)`, the height of that row (0 on wider screens).
-- `LanguageContext` holds the language (`en` or `ukr`), switched in the header (on phones, in the menu) and remembered in
+- `LanguageContext` holds the language (`en` or `ukr`), switched in the footer (on phones, in the menu) and remembered in
   `localStorage`. UI labels are inline ternaries in the components.
 - The post editor (`src/editor`) exists only in the dev server: `App.jsx` adds its routes when `import.meta.env.DEV` is
   set, so builds leave it out. It reads and writes the files through `scripts/vite-plugin-editor.js`, which accepts only
