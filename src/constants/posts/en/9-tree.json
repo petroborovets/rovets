@@ -1,0 +1,170 @@
+{
+  "id": 9,
+  "date": "Aug 28, 2026",
+  "category": 2,
+  "image": "cycling/tree/img-8400.jpeg",
+  "title": "Tree",
+  "author": "Petro Borovets",
+  "headSection": {
+    "headingText": "There is a tree in Lypnyky that I can't simply ride past. It stands alone in a field by a bend in the road, and it looks different every time: one day it hides under heavy clouds, another day it holds the sunset in its branches. ",
+    "headingSubText": "The road here is calm and pleasant: few cars, a lot of sky, fields on both sides. I ride it often, so over two seasons I've collected a whole album of one oak. I take the photos right from the bike, on the move. The training doesn't suffer, and the album keeps growing."
+  },
+  "sections": [
+    {
+      "id": 1,
+      "heading": "April – Still Without Leaves",
+      "children": [
+        {
+          "id": 1,
+          "type": "paragraph",
+          "value": "Early April, evening. There are no leaves yet, so you can see every branch, as if someone had drawn the tree in ink against the sunset. The sun goes down right behind the bend, the asphalt glows, and the pedals seem to turn by themselves. For a few seconds you ride straight into that light."
+        },
+        {
+          "id": 2,
+          "type": "image",
+          "value": "cycling/tree/img-9065.jpeg"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "heading": "June – Poppies and Green",
+      "children": [
+        {
+          "id": 1,
+          "type": "paragraph",
+          "value": "Two months later, the bare branches have turned into a thick green crown. One June, poppies were blooming in the grass near the oak. The next June, the field around it was so even and green, as if someone had just rolled it out."
+        },
+        {
+          "id": 2,
+          "type": "images",
+          "value": [
+            "cycling/tree/img-0907.jpeg",
+            "cycling/tree/img-5241.jpeg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "heading": "July – A White Sea of Buckwheat",
+      "children": [
+        {
+          "id": 1,
+          "type": "paragraph",
+          "value": "The July sky is never the same here: heavy and gray in the morning, with clouds like brush strokes in the evening. And in the summer of 2026, buckwheat bloomed around the oak, and it ended up in the middle of a white sea. A view like that, and my average speed didn't even suffer."
+        },
+        {
+          "id": 2,
+          "type": "images",
+          "value": [
+            "cycling/tree/img-5764.jpeg",
+            "cycling/tree/img-1057.jpeg",
+            "cycling/tree/img-1059.jpeg",
+            "cycling/tree/img-1235.jpeg",
+            "cycling/tree/img-1236.jpeg",
+            "cycling/tree/img-1248.jpeg"
+          ]
+        },
+        {
+          "id": 3,
+          "type": "paragraph",
+          "value": "And this is the road itself. Smooth, quiet, with a golden field on one side and a green one on the other. A perfect place to switch off your head and just pedal."
+        },
+        {
+          "id": 4,
+          "type": "image",
+          "value": "cycling/tree/img-5760.jpeg"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "heading": "August – Pink Evenings",
+      "children": [
+        {
+          "id": 1,
+          "type": "paragraph",
+          "value": "In August the buckwheat ripened, the field turned rusty red, and the evenings turned pink. One of those sunsets put on such a show that no single photo could hold it. Against a sky like that, the oak is just a dark silhouette, and it doesn't need to be anything more."
+        },
+        {
+          "id": 2,
+          "type": "images",
+          "value": [
+            "cycling/tree/img-6427.jpeg",
+            "cycling/tree/img-6429.jpeg",
+            "cycling/tree/img-2071.jpeg",
+            "cycling/tree/img-7246.jpeg",
+            "cycling/tree/img-7296.jpeg"
+          ]
+        },
+        {
+          "id": 3,
+          "type": "paragraph",
+          "value": "Sometimes I don't ride alone. In good company the road feels shorter, even if one of us is holding the pace and the other is holding a phone."
+        },
+        {
+          "id": 4,
+          "type": "image",
+          "value": "cycling/tree/e737c8ba-d553-4815-8be8-8612086147a9-1-105-c.jpeg"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "heading": "September – The First Gold",
+      "children": [
+        {
+          "id": 1,
+          "type": "paragraph",
+          "value": "September pretends that summer isn't over. The sky is blue and the crown is still green, but the first gold is already showing at the tips of the branches. And the sun sets earlier and earlier, so evening kilometers need better planning."
+        },
+        {
+          "id": 2,
+          "type": "images",
+          "value": [
+            "cycling/tree/img-2229.jpeg",
+            "cycling/tree/img-7854.jpeg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "heading": "October – The Leading Role",
+      "children": [
+        {
+          "id": 1,
+          "type": "paragraph",
+          "value": "The same oak, almost the same day, one year apart. In October 2025 it stood half bare in the middle of plowed soil."
+        },
+        {
+          "id": 2,
+          "type": "image",
+          "value": "cycling/tree/img-2592.jpeg"
+        },
+        {
+          "id": 3,
+          "type": "paragraph",
+          "value": "And a year later it met me in full copper, with the sun in its branches and long shadows across the field. It was worth riding past all year for this."
+        },
+        {
+          "id": 4,
+          "type": "image",
+          "value": "cycling/tree/img-8400.jpeg"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "heading": "To Be Continued",
+      "children": [
+        {
+          "id": 1,
+          "type": "paragraph",
+          "value": "There is no winter in this collection yet. So I have a reason to dress warmer and come back. The tree is in no hurry. Unlike me."
+        }
+      ]
+    }
+  ]
+}
