@@ -59,7 +59,9 @@ pushed to it in November 2026, so don't recreate it. Work on a branch and don't 
   in `~/.config/rovets/`, outside the project.
 - The Photos page (`/photos`) shows the photos of visible posts, except the Store category, grouped by post, as one
   viewer set. It includes only images with camera details (`isPhotograph` in `photoSources.js`), which leaves out
-  screenshots, maps and drawings, but also photos that lost their EXIF data, e.g. in a messenger.
+  screenshots, maps and drawings, but also photos that lost their EXIF data, e.g. in a messenger. The button in an
+  album's heading hides its photos (`PhotoAlbum.jsx`), which also leaves them out of the viewer; `useHiddenAlbums.js`
+  remembers it in `localStorage`.
 - Up to 740px wide, the header is one row that stays at the top, with a full-screen menu (`PhoneMenu.jsx`). An open menu
   has its own history entry, like the photo viewer, so Back closes it. Anything else that sticks to the top needs
   `top: var(--sticky-header)`, the height of that row (0 on wider screens).

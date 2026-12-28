@@ -1,0 +1,201 @@
+/* Stays at the top, below the header on phones, while the photos of its post scroll by */
+.heading {
+    position: sticky;
+    top: var(--sticky-header);
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 12px var(--side-padding);
+    background-color: color-mix(in srgb, var(--background) 80%, transparent);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* A long title is cut off, so that the date always fits */
+.title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+
+.link {
+    color: var(--text);
+    text-decoration: none;
+    transition: color .2s;
+}
+
+/* Makes the whole row open the post */
+.link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+/* Around the row: the title would cut off an outline of its own */
+.link:focus-visible {
+    outline: none;
+}
+
+.link:focus-visible::after {
+    outline: 2px solid var(--link);
+    outline-offset: -2px;
+}
+
+/* Like the date on a post's card */
+.date {
+    flex-shrink: 0;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .1rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+/* Hides and shows the photos. As tall as the row and wider than it looks, so that it's easy to hit. */
+.toggle {
+    --hit-padding: 16px;
+
+    position: relative; /* above the link */
+    flex-shrink: 0;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: -12px calc(-1 * var(--hit-padding)) -12px auto;
+    padding: 0 var(--hit-padding);
+    border: none;
+    background: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color .2s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.toggle:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: -4px;
+    border-radius: 12px;
+}
+
+@media (hover: hover) {
+    .link:hover {
+        color: var(--link);
+    }
+
+    .toggle:hover {
+        color: var(--text);
+    }
+}
+
+/* How many photos are hidden */
+.count {
+    font-size: .8125rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    transition: opacity .2s;
+}
+
+.toggle[aria-expanded="true"] .count {
+    opacity: 0;
+}
+
+/* Points down when there is something to open, like the categories in the header */
+.chevron {
+    width: 12px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: rotate .35s var(--ease);
+}
+
+.toggle[aria-expanded="true"] .chevron {
+    rotate: -180deg;
+}
+
+/* A grid row can change its height smoothly from whatever the photos need to nothing */
+.photos {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows .35s var(--ease), visibility .35s;
+}
+
+.photos_hidden {
+    grid-template-rows: 0fr;
+    visibility: hidden;
+}
+
+.clip {
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Keep the width of the photos in sync with TILE_WIDTH in photoSizes.js */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 0 var(--side-padding);
+    /* Until the photos have closed */
+    transition: display .35s allow-discrete;
+}
+
+/* Keeps the browser from downloading hidden photos */
+.photos_hidden .grid {
+    display: none;
+}
+
+/* The space between albums closes with the photos, so hidden albums form a compact list */
+.album:not(:last-child) .grid {
+    padding-bottom: 48px;
+}
+
+.tile img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+/* Inside the photo, because .clip would cut it off */
+.tile:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: -2px;
+}
+
+@media (max-width: 1199px) {
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    /* Square photos, from edge to edge */
+    .grid {
+        gap: 2px;
+        padding: 0;
+    }
+
+    .album:not(:last-child) .grid {
+        padding-bottom: 32px;
+    }
+
+    .tile img {
+        aspect-ratio: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .count,
+    .chevron,
+    .photos,
+    .grid {
+        transition: none;
+    }
+}

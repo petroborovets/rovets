@@ -8,7 +8,8 @@ function PhotoButton({path, className, style, rise, children}) {
     const openPhotoViewer = usePhotoViewer();
 
     function onClick(event) {
-        const buttons = [...document.querySelectorAll("button[data-photo]")];
+        // Without the photos of hidden albums, see PhotoAlbum.jsx
+        const buttons = [...document.querySelectorAll("button[data-photo]:not([inert] *)")];
         const photos = buttons.map(button => {
             const image = button.querySelector("img");
             return {path: button.dataset.photo, alt: image.alt, getElement: () => image};
