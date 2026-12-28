@@ -107,18 +107,25 @@ code {
     animation-fill-mode: both;
 }
 
-/* Only the top corners are round on a card, so the bottom ones change on the way */
+/* Only the top corners are round on a card, so the bottom ones change on the way. Don't replace the two animations with
+   one that runs in reverse: the photos inside inherit the direction, so they would also cross-fade backwards. */
 ::view-transition-image-pair(.to-page) {
     animation-name: round-bottom-corners;
 }
 
 ::view-transition-image-pair(.to-card) {
-    animation-name: round-bottom-corners;
-    animation-direction: reverse;
+    animation-name: square-bottom-corners;
 }
 
 @keyframes round-bottom-corners {
     from {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+}
+
+@keyframes square-bottom-corners {
+    to {
         border-bottom-left-radius: 0;
         border-bottom-right-radius: 0;
     }
