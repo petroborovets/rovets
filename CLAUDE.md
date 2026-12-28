@@ -63,7 +63,7 @@ pushed to it in November 2026, so don't recreate it. Work on a branch and don't 
 - Up to 740px wide, the header is one row that stays at the top, with a full-screen menu (`PhoneMenu.jsx`). An open menu
   has its own history entry, like the photo viewer, so Back closes it. Anything else that sticks to the top needs
   `top: var(--sticky-header)`, the height of that row (0 on wider screens).
-- `LanguageContext` holds the language (`en` or `ukr`), switched in the header (on phones, in the menu) and remembered in
+- `LanguageContext` holds the language (`en` or `ukr`), switched in the footer (on phones, in the menu) and remembered in
   `localStorage`. UI labels are inline ternaries in the components.
 - The post editor (`src/editor`) exists only in the dev server: `App.jsx` adds its routes when `import.meta.env.DEV` is
   set, so builds leave it out. It reads and writes the files through `scripts/vite-plugin-editor.js`, which accepts only

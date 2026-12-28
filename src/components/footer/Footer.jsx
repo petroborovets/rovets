@@ -3,7 +3,7 @@ import s from './Footer.module.css';
 import {useLanguage} from "../../context/LanguageContext.jsx";
 
 function Footer({inert}) {
-    const {language} = useLanguage();
+    const {language, changeLanguage} = useLanguage();
 
     let isEnglish = language === 'en'
 
@@ -25,6 +25,11 @@ function Footer({inert}) {
                                      href="https://github.com/petroborovets/rovets">GitHub</a> {moreDetails}</p>
             </div>
             <div className={s.footer_right}>
+                {/* The language to switch to. Phones have it in the menu. */}
+                <button type="button" className={s.footer_language} lang={isEnglish ? 'uk' : 'en'}
+                        onClick={() => changeLanguage(isEnglish ? 'ukr' : 'en')}>
+                    {isEnglish ? 'Українська' : 'English'}
+                </button>
                 <p className={s.footer_right_copyright}>
                     {location}
                     <br/> {copyright}

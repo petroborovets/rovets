@@ -22,6 +22,11 @@
 .header .header_contact {
     color: var(--text-secondary);
     text-decoration: none;
+    transition: color .2s;
+}
+
+.header .header_contact:hover {
+    color: var(--text);
 }
 
 .header_logo {
@@ -163,34 +168,6 @@
     color: var(--text);
 }
 
-.header_right {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    height: 100%;
-}
-
-.header_language {
-    height: 100%;
-    border: none;
-    background: none;
-    color: var(--text-secondary);
-    font: inherit;
-    letter-spacing: inherit;
-    text-transform: inherit;
-    cursor: pointer;
-}
-
-.header_contact,
-.header_language {
-    transition: color .2s;
-}
-
-.header_contact:hover,
-.header_language:hover {
-    color: var(--text);
-}
-
 /* Only the logo and the button of the menu, see PhoneMenu.jsx. Keep the width in sync with it. */
 @media (max-width: 740px) {
     .header {
@@ -212,7 +189,7 @@
     }
 
     .header_nav,
-    .header_right {
+    .header .header_contact {
         display: none;
     }
 }

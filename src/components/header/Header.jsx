@@ -10,7 +10,7 @@ import {getVisiblePosts} from "../../utils/posts.js";
 
 function Header() {
 
-    const {language, changeLanguage} = useLanguage();
+    const {language} = useLanguage();
     // Categories without visible posts are left out
     const usedCategories = new Set(getVisiblePosts(language).map(post => post.category));
     const categoryLinks = categories
@@ -110,15 +110,7 @@ function Header() {
             <a className={s.header_search}></a>
             */}
 
-            <div className={s.header_right}>
-                <Link className={s.header_contact} to="/contact" title="">{contactLabel}</Link>
-                {/* The language to switch to */}
-                {language === "en"
-                    ? <button type="button" className={s.header_language} lang="uk" aria-label="Українська"
-                              onClick={() => changeLanguage("ukr")}>Укр</button>
-                    : <button type="button" className={s.header_language} lang="en" aria-label="English"
-                              onClick={() => changeLanguage("en")}>Eng</button>}
-            </div>
+            <Link className={s.header_contact} to="/contact" title="">{contactLabel}</Link>
 
             <PhoneMenu categoryLinks={categoryLinks} pageLinks={[
                 {to: "/photos", label: photosLabel},
