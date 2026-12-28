@@ -45,11 +45,11 @@
     letter-spacing: .1rem;
     font-size: 12px;
     font-weight: 500;
-    /* In the middle of the screen, whatever the widths of the logo and the contact link beside it */
+    /* In the middle of the screen, whatever the widths of the logo and the links beside it */
     position: absolute;
     inset: 0;
     margin: 0 auto;
-    width: min(420px, 100% - 330px);
+    width: min(420px, 100% - 390px);
 }
 
 /* Equal columns, so that the middle link is in the middle too */
@@ -163,56 +163,57 @@
     color: var(--text);
 }
 
-.header_contact {
+.header_right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 100%;
+}
+
+.header_language {
+    height: 100%;
+    border: none;
+    background: none;
+    color: var(--text-secondary);
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+}
+
+.header_contact,
+.header_language {
     transition: color .2s;
 }
 
-.header_contact:hover {
+.header_contact:hover,
+.header_language:hover {
     color: var(--text);
 }
 
-/* Logo and contact on the first row, navigation on the second */
-@media (max-width: 700px) {
+/* Only the logo and the button of the menu, see PhoneMenu.jsx. Keep the width in sync with it. */
+@media (max-width: 740px) {
     .header {
-        flex-wrap: wrap;
-        height: auto;
-        padding: 0 20px;
-        font-size: 12px;
+        /* Not sticky: Safari hides a sticky header while Back returns to a page that was scrolled. MainPageLayout leaves
+           room for it. */
+        position: fixed;
+        top: 0;
+        z-index: 10;
+        height: var(--sticky-header);
+        padding: 0 0 0 20px;
+        /* Keeps it above the page while pages change, see App.css */
+        view-transition-name: phone-header;
     }
 
-    .header_logo,
-    .header_contact {
-        line-height: 48px;
+    /* Above the background of the open menu */
+    .header_logo {
+        position: relative;
+        z-index: 1;
     }
 
-    .header_nav {
-        order: 1;
-        position: static;
-        height: 44px;
-        width: 100%;
-        font-size: 12px;
-        border-top: 1px solid var(--line);
-    }
-
-    .header_nav ul {
-        display: flex;
-        justify-content: space-between;
-    }
-
-    .header_nav_li_link {
-        line-height: 44px;
-    }
-
-    /* Categories come first here, so a centered menu would run off the screen. Its text starts where the label does. */
-    .header_nav_li_dropdown_content {
-        left: -15px;
-        transform: none;
-        text-align: left;
-    }
-
-    .header_nav_li_dropdown_content_link {
-        font-size: 14px;
-        padding: 12px 15px;
+    .header_nav,
+    .header_right {
+        display: none;
     }
 }
 

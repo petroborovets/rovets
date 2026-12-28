@@ -2,17 +2,20 @@ import s from './Header.module.css'
 import {useEffect, useRef, useState} from "react";
 import {Link} from "react-router";
 
-import categoriesJson from "../../constants/categories.json";
 import LogoMark from "./LogoMark.jsx";
+import PhoneMenu from "./PhoneMenu.jsx";
 import {useLanguage} from "../../context/LanguageContext.jsx";
+import {categories, getCategoryName} from "../../utils/categories.js";
 import {getVisiblePosts} from "../../utils/posts.js";
 
 function Header() {
 
-    const { language } = useLanguage();
+    const {language, changeLanguage} = useLanguage();
     // Categories without visible posts are left out
     const usedCategories = new Set(getVisiblePosts(language).map(post => post.category));
-    const categories = categoriesJson.categories.filter(cat => usedCategories.has(cat.id));
+    const categoryLinks = categories
+        .filter(({id}) => usedCategories.has(id))
+        .map(({id}) => ({to: "/category/" + id, label: getCategoryName(id, language)}));
 
     // "hover" when the mouse opened the categories, "press" when a tap or the keyboard did, null when they are closed.
     // Not CSS :hover, because picking a category has to close them while the mouse is still there.
@@ -77,10 +80,10 @@ function Header() {
                                     aria-expanded={isCategoriesOpen}
                                     onClick={onCategoriesPress}>{categoriesLabel}</button>
                             <div className={`${s.header_nav_li_dropdown_content} ${isCategoriesOpen ? s.header_nav_li_dropdown_content_open : ''}`}>
-                                {categories.map(cat =>
-                                    <Link key={cat.id} className={s.header_nav_li_dropdown_content_link}
-                                          to={"/category/" + cat.id} title=""
-                                          onClick={() => setCategoriesOpenedBy(null)}>{cat.name}</Link>
+                                {categoryLinks.map(({to, label}) =>
+                                    <Link key={to} className={s.header_nav_li_dropdown_content_link}
+                                          to={to} title=""
+                                          onClick={() => setCategoriesOpenedBy(null)}>{label}</Link>
                                 )}
                             </div>
                         </div>
@@ -107,7 +110,21 @@ function Header() {
             <a className={s.header_search}></a>
             */}
 
-            <Link className={s.header_contact} to="/contact" title="">{contactLabel}</Link>
+            <div className={s.header_right}>
+                <Link className={s.header_contact} to="/contact" title="">{contactLabel}</Link>
+                {/* The language to switch to */}
+                {language === "en"
+                    ? <button type="button" className={s.header_language} lang="uk" aria-label="Українська"
+                              onClick={() => changeLanguage("ukr")}>Укр</button>
+                    : <button type="button" className={s.header_language} lang="en" aria-label="English"
+                              onClick={() => changeLanguage("en")}>Eng</button>}
+            </div>
+
+            <PhoneMenu categoryLinks={categoryLinks} pageLinks={[
+                {to: "/photos", label: photosLabel},
+                {to: "/about", label: aboutLabel},
+                {to: "/contact", label: contactLabel},
+            ]}/>
 
         </header>
     );

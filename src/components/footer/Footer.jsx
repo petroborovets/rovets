@@ -2,11 +2,10 @@ import s from './Footer.module.css';
 
 import {useLanguage} from "../../context/LanguageContext.jsx";
 
-function Footer() {
-    const {language, toggleLanguage} = useLanguage();
+function Footer({inert}) {
+    const {language} = useLanguage();
 
     let isEnglish = language === 'en'
-    let flag = isEnglish ? '🇺🇦' : '🇬🇧';
 
     let aboutTitle = isEnglish ? 'About ROVETS' : 'Про ROVETS'
     let aboutDescription = isEnglish
@@ -18,7 +17,7 @@ function Footer() {
     let copyright = 'Copyright © ' + new Date().getFullYear() + ' All rights reserved.'
 
     return (
-        <footer className={s.footer}>
+        <footer className={s.footer} inert={inert}>
             <div className={s.footer_left}>
                 <h3 className={s.footer_left_about_title}>{aboutTitle}</h3>
                 <p className={s.footer_left_about_description}>{aboutDescription}
@@ -26,9 +25,6 @@ function Footer() {
                                      href="https://github.com/petroborovets/rovets">GitHub</a> {moreDetails}</p>
             </div>
             <div className={s.footer_right}>
-                <div className={s.language_toggle_container}>
-                    <span onClick={toggleLanguage} style={{ cursor: 'pointer' }}>{flag}</span>
-                </div>
                 <p className={s.footer_right_copyright}>
                     {location}
                     <br/> {copyright}
