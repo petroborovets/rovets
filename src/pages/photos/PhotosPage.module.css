@@ -94,8 +94,6 @@
     height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    /* Until the photo loads */
-    background-color: var(--code);
 }
 
 @media (max-width: 1199px) {

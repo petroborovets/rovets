@@ -40,6 +40,10 @@ pushed to it in November 2026, so don't recreate it. Work on a branch and don't 
   post's cover between its card and its page, and the timing is in `App.css`. `getContext` in `App.jsx` is what makes
   Back animate. Don't use React Router's deprecated `viewTransition` prop.
 - Keep `Photo` images lazy: React holds a page change for up to 500ms while other images load.
+- On the lists of posts and the Photos page, a tile has its photo's average color (`color` from `virtual:photos`) until
+  the photo fades in (`fadesIn` in `Photo.jsx`), and blocks below the first screen rise as they scroll into view
+  (`useRisingBlocks.js`, `data-rise`). Both happen once per visit: a cover that is transparent when Back starts would
+  break its animation. All posts are in the page at once; loading their texts separately pays off from about 40 posts.
 - Photos in posts open full screen in a PhotoSwipe viewer (`src/components/common/photo/viewer/`). Wrap a `Photo` in
   `PhotoButton` to make it open; without it, a photo stays static. A gallery opens as its own set, all other photos of a
   post as another. The viewer adds a history entry so that Back closes it, and `getScrollKey` in `MainPageLayout.jsx`
