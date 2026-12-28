@@ -15,6 +15,12 @@ if (window.location.hash.startsWith('#/')) {
     window.history.replaceState(null, '', import.meta.env.BASE_URL + path);
 }
 
+// React Router gives every page opened from outside the site (a typed address, a bookmark) the same key, "default", and
+// saves scroll positions by key. Without a key of its own, such a page would open where the previous one was scrolled to.
+if (!window.history.state?.key) {
+    window.history.replaceState({...window.history.state, key: Math.random().toString(36).slice(2)}, '');
+}
+
 /**
  * React skips view transitions for updates made during a popstate event, so Back and Forward wouldn't animate. The router
  * waits for its context before every navigation, which lets us finish the event first. Swiping back on a phone is left
