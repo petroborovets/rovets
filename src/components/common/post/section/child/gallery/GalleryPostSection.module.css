@@ -26,3 +26,13 @@
 .gallery_section_child :global(.image-gallery-slide) {
     cursor: zoom-in;
 }
+
+/* The gallery gives its icons a drop-shadow filter. Safari freezes for over a second drawing these filters when an
+   animated page change starts, so a gradient keeps the white icons visible on light photos instead. */
+.gallery_section_child :global(.image-gallery-icon) {
+    filter: none;
+}
+
+.gallery_section_child :global(.image-gallery-svg) {
+    background: radial-gradient(closest-side, rgba(0, 0, 0, .35), transparent);
+}
