@@ -29,9 +29,13 @@ function PhotosPage() {
                 <h1 className={s.hidden_title}>{title}</h1>
                 {groups.map(({post, paths}) => (
                     <section key={post.id} className={s.group}>
-                        <h2 className={s.group_heading}>
-                            <Link to={`/post/${post.id}`} className={s.group_link}>{post.title}</Link>
-                        </h2>
+                        <div className={s.group_heading}>
+                            <h2 className={s.group_title}>
+                                {/* Covers the whole row, see the styles */}
+                                <Link to={`/post/${post.id}`} className={s.group_link}>{post.title}</Link>
+                            </h2>
+                            <span className={s.group_date}>{post.date}</span>
+                        </div>
                         <div className={s.grid}>
                             {paths.map(path => (
                                 <PhotoButton key={path} path={path} className={s.tile}>

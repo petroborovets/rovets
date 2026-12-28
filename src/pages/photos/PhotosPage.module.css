@@ -23,20 +23,26 @@
     position: sticky;
     top: 0;
     z-index: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 12px var(--side-padding);
     background-color: color-mix(in srgb, var(--background) 80%, transparent);
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* A long title is cut off, so that the date always fits */
+.group_title {
+    overflow: hidden;
+    text-overflow: ellipsis;
     font-size: 1.0625rem;
     font-weight: 600;
-    line-height: 1.4;
 }
 
 .group_link {
-    display: block;
-    overflow: hidden;
-    padding: 12px var(--side-padding);
-    text-overflow: ellipsis;
-    white-space: nowrap;
     color: var(--text);
     text-decoration: none;
     transition: color .2s;
@@ -46,6 +52,33 @@
     .group_link:hover {
         color: var(--link);
     }
+}
+
+/* Makes the whole row open the post */
+.group_link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+/* Around the row: the title would cut off an outline of its own */
+.group_link:focus-visible {
+    outline: none;
+}
+
+.group_link:focus-visible::after {
+    outline: 2px solid var(--link);
+    outline-offset: -2px;
+}
+
+/* Like the date on a post's card */
+.group_date {
+    flex-shrink: 0;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .1rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
 }
 
 /* Keep the width of the photos in sync with TILE_WIDTH in photoSizes.js */
