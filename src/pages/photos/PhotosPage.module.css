@@ -3,6 +3,8 @@
     --side-padding: max(40px, (100% - 1600px) / 2);
 
     margin: 16px 0 80px;
+    /* PhotoAlbum.jsx keeps the scroll position itself when photos are hidden */
+    overflow-anchor: none;
 }
 
 /* Only for screen readers: the photos speak for themselves */
@@ -14,112 +16,10 @@
     clip-path: inset(50%);
 }
 
-.group + .group {
-    margin-top: 48px;
-}
-
-/* Stays at the top, below the header on phones, while the photos of its post scroll by */
-.group_heading {
-    position: sticky;
-    top: var(--sticky-header);
-    z-index: 1;
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    padding: 12px var(--side-padding);
-    background-color: color-mix(in srgb, var(--background) 80%, transparent);
-    -webkit-backdrop-filter: blur(20px);
-    backdrop-filter: blur(20px);
-    line-height: 1.4;
-    white-space: nowrap;
-}
-
-/* A long title is cut off, so that the date always fits */
-.group_title {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-size: 1.0625rem;
-    font-weight: 600;
-}
-
-.group_link {
-    color: var(--text);
-    text-decoration: none;
-    transition: color .2s;
-}
-
-@media (hover: hover) {
-    .group_link:hover {
-        color: var(--link);
-    }
-}
-
-/* Makes the whole row open the post */
-.group_link::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-}
-
-/* Around the row: the title would cut off an outline of its own */
-.group_link:focus-visible {
-    outline: none;
-}
-
-.group_link:focus-visible::after {
-    outline: 2px solid var(--link);
-    outline-offset: -2px;
-}
-
-/* Like the date on a post's card */
-.group_date {
-    flex-shrink: 0;
-    font-size: .75rem;
-    font-weight: 600;
-    letter-spacing: .1rem;
-    text-transform: uppercase;
-    color: var(--text-secondary);
-}
-
-/* Keep the width of the photos in sync with TILE_WIDTH in photoSizes.js */
-.grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 4px;
-    padding: 0 var(--side-padding);
-}
-
-.tile img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-}
-
-@media (max-width: 1199px) {
-    .grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
 @media (max-width: 768px) {
     .photos_page {
         --side-padding: 20px;
 
         margin: 8px 0 50px;
-    }
-
-    .group + .group {
-        margin-top: 32px;
-    }
-
-    /* Square photos, from edge to edge */
-    .grid {
-        gap: 2px;
-        padding: 0;
-    }
-
-    .tile img {
-        aspect-ratio: 1;
     }
 }
