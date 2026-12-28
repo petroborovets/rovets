@@ -3,15 +3,17 @@ import FeaturedSection from "../../components/common/featuredSelection/FeaturedS
 import s from "./CategoryPage.module.css";
 import usePageTitle from "../../hooks/usePageTitle.js";
 
-import categoriesJson from "../../constants/categories.json";
+import {useLanguage} from "../../context/LanguageContext.jsx";
+import {getCategoryName} from "../../utils/categories.js";
 
 function CategoryPage() {
     const {categoryId} = useParams()
-    const category = categoriesJson.categories?.filter(c => c.id == categoryId)[0]
-    usePageTitle(category?.name);
+    const {language} = useLanguage();
+    const name = getCategoryName(categoryId, language);
+    usePageTitle(name);
 
     return <>
-        <h1 className={s.category_page_header}>Category: {category?.name}</h1>
+        <h1 className={s.category_page_header}>{language === "en" ? "Category" : "Категорія"}: {name}</h1>
         <FeaturedSection categoryId={parseInt(categoryId)}/>
     </>
 }

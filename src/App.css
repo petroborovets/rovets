@@ -24,6 +24,19 @@
     /* Text is narrower than photos, for comfortable lines */
     --text-width: 760px;
     --ease: cubic-bezier(.32, .72, 0, 1);
+
+    /* The part of the screen that the header always covers */
+    --sticky-header: 0px;
+}
+
+/* Keep the width in sync with PhoneMenu.jsx and the styles of the header */
+@media (max-width: 740px) {
+    :root {
+        --sticky-header: 48px;
+
+        /* Links to a part of a page stop below the header */
+        scroll-padding-top: var(--sticky-header);
+    }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -129,6 +142,21 @@ code {
         border-bottom-left-radius: 0;
         border-bottom-right-radius: 0;
     }
+}
+
+/* Pages are drawn above everything that has no name of its own, so they would cover the header, which stays at the top on
+   phones. It doesn't change between pages. */
+::view-transition-group(phone-header) {
+    z-index: 2;
+    animation: none;
+}
+
+::view-transition-old(phone-header) {
+    display: none;
+}
+
+::view-transition-new(phone-header) {
+    animation: none;
 }
 
 /* The categories menu closes while the page it opened fades in. Pages are drawn above everything that has no name of its

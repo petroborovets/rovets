@@ -31,14 +31,13 @@ export const LanguageProvider = ({children}) => {
         document.documentElement.lang = language === "en" ? "en" : "uk";
     }, [language]);
 
-    const toggleLanguage = () => {
-        const nextLanguage = language === "en" ? "ukr" : "en";
+    const changeLanguage = (nextLanguage) => {
         setLanguage(nextLanguage);
         saveLanguage(nextLanguage);
     };
 
     return (
-        <LanguageContext.Provider value={{language, toggleLanguage}}>
+        <LanguageContext.Provider value={{language, changeLanguage}}>
             {children}
         </LanguageContext.Provider>
     );

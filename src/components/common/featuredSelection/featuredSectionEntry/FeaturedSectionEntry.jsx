@@ -1,13 +1,15 @@
 import s from './FeaturedSectionEntry.module.css';
 
-import categoriesJson from './../../../../constants/categories.json'
 import PostCover from "../../photo/PostCover.jsx";
 import {CARD_WIDTH} from "../../photo/photoSizes.js";
 import {Link} from "react-router";
+import {useLanguage} from "../../../../context/LanguageContext.jsx";
+import {getCategoryName} from "../../../../utils/categories.js";
 
 function FeaturedSectionEntry(props) {
     const {id, image, category, title, author, date} = props
-    const categoryName = categoriesJson?.categories?.filter(c => c.id === category)[0]?.name || 'Unknown Category';
+    const {language} = useLanguage();
+    const categoryName = getCategoryName(category, language) ?? 'Unknown Category';
     const defaultAuthor = 'Petro Borovets'
 
     return (

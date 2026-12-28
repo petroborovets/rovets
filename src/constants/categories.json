@@ -2,23 +2,28 @@
   "categories": [
     {
       "id": 1,
-      "name": "Development"
+      "name": "Development",
+      "nameUkr": "Розробка"
     },
     {
       "id": 2,
-      "name": "Cycling"
+      "name": "Cycling",
+      "nameUkr": "Велоспорт"
     },
     {
       "id": 3,
-      "name": "Travel"
+      "name": "Travel",
+      "nameUkr": "Подорожі"
     },
     {
       "id": 4,
-      "name": "Gaming"
+      "name": "Gaming",
+      "nameUkr": "Ігри"
     },
     {
       "id": 5,
-      "name": "Store"
+      "name": "Store",
+      "nameUkr": "Магазин"
     }
   ]
 }

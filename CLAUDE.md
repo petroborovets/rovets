@@ -56,7 +56,10 @@ pushed to it in November 2026, so don't recreate it. Work on a branch and don't 
 - The Photos page (`/photos`) shows the photos of visible posts, except the Store category, grouped by post, as one
   viewer set. It includes only images with camera details (`isPhotograph` in `photoSources.js`), which leaves out
   screenshots, maps and drawings, but also photos that lost their EXIF data, e.g. in a messenger.
-- `LanguageContext` holds the language (`en` or `ukr`), toggled by the flag in the footer and remembered in
+- Up to 740px wide, the header is one row that stays at the top, with a full-screen menu (`PhoneMenu.jsx`). An open menu
+  has its own history entry, like the photo viewer, so Back closes it. Anything else that sticks to the top needs
+  `top: var(--sticky-header)`, the height of that row (0 on wider screens).
+- `LanguageContext` holds the language (`en` or `ukr`), switched in the header (on phones, in the menu) and remembered in
   `localStorage`. UI labels are inline ternaries in the components.
 - The post editor (`src/editor`) exists only in the dev server: `App.jsx` adds its routes when `import.meta.env.DEV` is
   set, so builds leave it out. It reads and writes the files through `scripts/vite-plugin-editor.js`, which accepts only
@@ -79,7 +82,8 @@ editing the files by hand. The editor opens a post only if both files have the s
 Each post needs two files with the same name and `id`: `src/constants/posts/en/<id>-<slug>.json` and
 `src/constants/posts/ukr/<id>-<slug>.json`. `src/constants/snippets.txt` has a starter template.
 
-- `category` is an id from `src/constants/categories.json`; `hidden: true` keeps a post out of the lists.
+- `category` is an id from `src/constants/categories.json`, which has the names in both languages; `hidden: true` keeps a
+  post out of the lists.
 - `previewPosition` (optional, English file only) is the part of the cover to keep in link previews, e.g. `bottom`. The
   default is the center.
 - `date` must be parseable by `Date.parse` (e.g. `Mar 26, 2025`), because posts are sorted by it.

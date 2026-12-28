@@ -18,10 +18,10 @@
     margin-top: 48px;
 }
 
-/* Stays at the top while the photos of its post scroll by */
+/* Stays at the top, below the header on phones, while the photos of its post scroll by */
 .group_heading {
     position: sticky;
-    top: 0;
+    top: var(--sticky-header);
     z-index: 1;
     display: flex;
     align-items: baseline;

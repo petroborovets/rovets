@@ -1,0 +1,176 @@
+.phone_menu {
+    display: none;
+}
+
+/* Keep the width in sync with PhoneMenu.jsx, Header.module.css and App.css */
+@media (max-width: 740px) {
+    .phone_menu {
+        display: contents;
+    }
+}
+
+/* The whole document, while the menu is open. Safari gives the bars around the page the color of its background. */
+.page_behind {
+    overflow: hidden;
+}
+
+.page_behind,
+.page_behind body {
+    background-color: var(--header);
+}
+
+/* Two lines that turn into a cross */
+.button {
+    position: relative;
+    z-index: 1;
+    width: 58px;
+    height: 48px;
+    border: none;
+    background: none;
+    color: var(--text);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.button_line {
+    position: absolute;
+    top: calc(50% - .75px);
+    left: 20px;
+    width: 18px;
+    height: 1.5px;
+    background-color: currentColor;
+    transition: transform .3s var(--ease);
+}
+
+.button_line:first-child {
+    transform: translateY(-3.5px);
+}
+
+.button_line:last-child {
+    transform: translateY(3.5px);
+}
+
+.open .button_line:first-child {
+    transform: rotate(45deg);
+}
+
+.open .button_line:last-child {
+    transform: rotate(-45deg);
+}
+
+/* Rolls down from the top. Only movement and fading are animated, which browsers do without redrawing the page. */
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* Also behind the bar at the bottom of Safari */
+    height: 100lvh;
+    background-color: var(--header);
+    transform: scaleY(0);
+    transform-origin: top;
+    /* Starts slowly when it closes: the links have to fade out before the page shows up behind them */
+    transition: transform .22s cubic-bezier(.4, 0, .6, 1) .05s;
+}
+
+.open .background {
+    transform: none;
+    transition: transform .35s var(--ease);
+}
+
+.menu {
+    position: fixed;
+    inset: var(--sticky-header) 0 0;
+    box-sizing: border-box;
+    padding: 14px 20px 40px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    text-transform: none;
+    letter-spacing: normal;
+    /* Turns hidden only after its links have faded out */
+    visibility: hidden;
+    transition: visibility .1s;
+}
+
+.open .menu {
+    visibility: visible;
+    transition: none;
+}
+
+.item {
+    opacity: 0;
+    translate: 0 -8px;
+    transition: opacity .1s, translate .1s;
+}
+
+/* One after another, from the top */
+.open .item {
+    --delay: calc(60ms + var(--index) * 15ms);
+
+    opacity: 1;
+    translate: 0;
+    transition: opacity .2s var(--delay), translate .3s var(--ease) var(--delay);
+}
+
+.links {
+    margin-bottom: 24px;
+    list-style: none;
+}
+
+.link {
+    display: block;
+    color: var(--text);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 46px;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.link:active {
+    color: var(--text-secondary);
+}
+
+.languages {
+    display: flex;
+    gap: 24px;
+}
+
+.language {
+    height: 44px;
+    border: none;
+    background: none;
+    color: var(--text-secondary);
+    font-size: 16px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.language[aria-pressed="true"] {
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* A small phone held sideways */
+@media (max-height: 460px) {
+    .menu {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-content: start;
+    }
+
+    .links {
+        margin-bottom: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button_line,
+    .background,
+    .open .background,
+    .menu,
+    .item,
+    .open .item {
+        transition: none;
+    }
+}
