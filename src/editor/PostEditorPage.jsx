@@ -1,6 +1,7 @@
 import {useEffect, useEffectEvent, useState} from "react";
 import {Link, useBlocker, useLoaderData, useNavigate, useParams} from "react-router";
 import s from "./Editor.module.css";
+import {AddingContext} from "./AddingContext.js";
 import categoriesJson from "../constants/categories.json";
 import usePageTitle from "../hooks/usePageTitle.js";
 import {deletePost, savePost, saveRides, uploadPhotos} from "./api.js";
@@ -32,7 +33,10 @@ function PostEditor({initialPost, initialVersions}) {
     const [isSaving, setSaving] = useState(false);
     const [error, setError] = useState("");
 
+    const [addingCount, setAddingCount] = useState(0);
+    const isAdding = addingCount > 0;
     const isChanged = post !== savedPost;
+    const hasUnsaved = isChanged || isAdding;
     const {errors, warnings} = findProblems(post);
     const photoFolder = folder ?? getDefaultFolder(post);
     const hasNewPhotos = getPhotos(post).some(getPendingFile);
@@ -42,7 +46,7 @@ function PostEditor({initialPost, initialVersions}) {
     usePageTitle(`Edit: ${post.title.en || "New post"}`);
 
     async function save() {
-        if (isSaving || errors.length || !isChanged) return;
+        if (isSaving || isAdding || errors.length || !isChanged) return;
         setSaving(true);
         setError("");
         try {
@@ -89,15 +93,15 @@ function PostEditor({initialPost, initialVersions}) {
 
     // Ask before losing changes: when the tab closes or reloads, and when another page of the editor opens
     useEffect(() => {
-        if (!isChanged) return;
+        if (!hasUnsaved) return;
         const onBeforeUnload = (event) => event.preventDefault();
         window.addEventListener("beforeunload", onBeforeUnload);
         return () => window.removeEventListener("beforeunload", onBeforeUnload);
-    }, [isChanged]);
+    }, [hasUnsaved]);
 
     const blocker = useBlocker(({currentLocation, nextLocation}) => (
         // Opening a map full screen adds a history entry of the same page
-        isChanged && !nextLocation.state?.isSaved && nextLocation.pathname !== currentLocation.pathname
+        hasUnsaved && !nextLocation.state?.isSaved && nextLocation.pathname !== currentLocation.pathname
     ));
     useEffect(() => {
         if (blocker.state !== "blocked") return;
@@ -106,13 +110,13 @@ function PostEditor({initialPost, initialVersions}) {
     }, [blocker]);
 
     return (
-        <>
+        <AddingContext value={setAddingCount}>
             <header className={s.bar}>
                 <Link to="/editor">← All posts</Link>
-                <span className={s.status} role="status">{isSaving ? "Saving…" : isChanged ? "Not saved" : post.id === null ? "New post" : "Saved"}</span>
+                <span className={s.status} role="status">{isSaving ? "Saving…" : isAdding ? "Adding…" : isChanged ? "Not saved" : post.id === null ? "New post" : "Saved"}</span>
                 {/* A page of its own: it reloads after every save */}
                 {post.id !== null && <a href={`${import.meta.env.BASE_URL}post/${post.id}`} target="rovets-post">View post</a>}
-                <button type="button" className={s.save} disabled={isSaving || !isChanged || errors.length > 0} onClick={save}>Save</button>
+                <button type="button" className={s.save} disabled={isSaving || isAdding || !isChanged || errors.length > 0} onClick={save}>Save</button>
             </header>
             {error && <p className={`${s.error} ${s.save_error}`} role="alert">{error}</p>}
 
@@ -180,7 +184,7 @@ function PostEditor({initialPost, initialVersions}) {
                 )}
                 {post.id !== null && <button type="button" className={s.delete} onClick={remove}>Delete post</button>}
             </main>
-        </>
+        </AddingContext>
     );
 }
 

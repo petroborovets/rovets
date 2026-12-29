@@ -44,14 +44,15 @@ export function RouteField({value, onChange}) {
     const savedLines = useSavedLines(isNew ? "" : value);
     const lines = isNew ? getPublicLines(value) : savedLines;
 
-    async function addRide([file]) {
+    async function readRide(file) {
         const points = parseGpx(await file.text());
         if (points.length < 2) throw new Error(`${file.name} has no recorded ride in it.`);
-        onChange(createRide(points, await loadPrivatePlaces()));
+        return createRide(points, await loadPrivatePlaces());
     }
 
     return (
-        <FileDrop accept=".gpx" isAccepted={file => /\.gpx$/i.test(file.name)} expected="GPX files" onAdd={addRide}
+        <FileDrop accept=".gpx" isAccepted={file => /\.gpx$/i.test(file.name)} expected="GPX files"
+                  prepare={readRide} onAdd={([ride]) => onChange(ride)}
                   label={value ? "Replace: drop a GPX file here or click" : "Drop a GPX file here or click. On Strava: ⋯ > Export GPX"}>
             {lines?.length > 0 && <div className={s.route}><RouteMap lines={lines}/></div>}
             {isNew && <>

@@ -1,7 +1,11 @@
 import {Buffer} from 'node:buffer'
 import {createHash} from 'node:crypto'
-import {existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync} from 'node:fs'
+import {execFile} from 'node:child_process'
+import {existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync} from 'node:fs'
+import {tmpdir} from 'node:os'
 import {dirname, join, relative} from 'node:path'
+import process from 'node:process'
+import {promisify} from 'node:util'
 import sharp from 'sharp'
 import {slugify} from '../src/editor/slugify.js'
 import {findGps} from './exif.js'
@@ -128,6 +132,29 @@ function hasGps({exif, xmp}) {
   return Boolean(xmp?.includes('GPSLatitude') || xmp?.includes('GPSLongitude'))
 }
 
+/**
+ * Turns a HEIC photo into a JPEG with the same color profile and metadata, including any GPS coordinates: savePhoto
+ * erases those. It uses a tool of macOS, because neither sharp nor most browsers can read HEIC.
+ */
+async function convertHeic(file, name) {
+  if (process.platform !== 'darwin') throw new EditorError(415, `${name}: HEIC photos can be added only on a Mac.`)
+  const folder = mkdtempSync(join(tmpdir(), 'rovets-heic-'))
+  try {
+    const source = join(folder, 'photo.heic')
+    const target = join(folder, 'photo.jpeg')
+    writeFileSync(source, file)
+    await promisify(execFile)('/usr/bin/sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '90', source, '--out', target])
+    const jpeg = readFileSync(target)
+    // For an incomplete photo, sips writes a file without an image and reports no error
+    await sharp(jpeg).metadata()
+    return jpeg
+  } catch {
+    throw new EditorError(415, `${name} can't be read as a HEIC photo.`)
+  } finally {
+    rmSync(folder, {recursive: true, force: true})
+  }
+}
+
 /** Adds a photo to photos/, without its GPS coordinates, and returns its path as written in posts. */
 async function savePhoto(file, folder, name) {
   const format = await sharp(file).metadata().then(metadata => metadata.format, () => undefined)
@@ -214,6 +241,8 @@ async function handle(request) {
       return deletePost(JSON.parse((await readBody(request)).toString('utf8')))
     case 'POST /photos':
       return {path: await savePhoto(await readBody(request), searchParams.get('folder') ?? '', searchParams.get('name') ?? '')}
+    case 'POST /heic':
+      return convertHeic(await readBody(request), searchParams.get('name') ?? '')
     case 'GET /routes':
       return {lines: readRoute(searchParams.get('name') ?? '')}
     case 'POST /routes':
@@ -247,8 +276,9 @@ export default function editor() {
           body = {error: error.message}
         }
         response.statusCode = status
-        response.setHeader('Content-Type', 'application/json')
-        response.end(JSON.stringify(body))
+        const isPhotoFile = Buffer.isBuffer(body)
+        response.setHeader('Content-Type', isPhotoFile ? 'image/jpeg' : 'application/json')
+        response.end(isPhotoFile ? body : JSON.stringify(body))
       })
     },
   }
