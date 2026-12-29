@@ -6,11 +6,11 @@ import useMediaQuery from "../../../../../../hooks/useMediaQuery.js";
 import {getPhotoSources} from "../../../../photo/photoSources.js";
 import {POST_WIDTH} from "../../../../photo/photoSizes.js";
 import {usePhotoViewer} from "../../../../photo/viewer/usePhotoViewer.js";
-import {useLanguage} from "../../../../../../context/LanguageContext.jsx";
+import useLanguage from "../../../../../../hooks/useLanguage.js";
 
-function GalleryPostSection({paths}) {
+function GalleryPostSection({paths, alt}) {
     const isSmallScreen = useMediaQuery("(max-width: 768px)");
-    const {language} = useLanguage();
+    const language = useLanguage();
     const openPhotoViewer = usePhotoViewer();
     const containerRef = useRef(null);
     const galleryRef = useRef(null);
@@ -22,6 +22,7 @@ function GalleryPostSection({paths}) {
         const {src, srcSet, thumbnail, width, height} = getPhotoSources(path);
         return {
             original: src,
+            originalAlt: alt,
             srcSet,
             sizes: POST_WIDTH,
             originalWidth: width,
@@ -30,7 +31,7 @@ function GalleryPostSection({paths}) {
             thumbnail,
             thumbnailLoading: "lazy",
         };
-    }), [paths]);
+    }), [paths, alt]);
 
     function getImage(index) {
         // With several photos, the gallery puts a copy of the last one before the first
@@ -42,7 +43,7 @@ function GalleryPostSection({paths}) {
         galleryRef.current.pause();
         openPhotoViewer(paths.map((path, index) => ({
             path,
-            alt: "",
+            alt,
             getElement: () => getImage(index),
             onShow: () => setStartIndex(index),
         })), galleryRef.current.getCurrentIndex());

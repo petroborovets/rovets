@@ -1,15 +1,15 @@
 import s from './FeaturedSectionEntry.module.css';
 
+import PageLink from "../../pageLink/PageLink.jsx";
 import PostCover from "../../photo/PostCover.jsx";
 import {CARD_WIDTH} from "../../photo/photoSizes.js";
 import {getPhotoSources} from "../../photo/photoSources.js";
-import {Link} from "react-router";
-import {useLanguage} from "../../../../context/LanguageContext.jsx";
+import useLanguage from "../../../../hooks/useLanguage.js";
 import {getCategoryName} from "../../../../utils/categories.js";
 
 function FeaturedSectionEntry(props) {
     const {id, image, category, title, author, date} = props
-    const {language} = useLanguage();
+    const language = useLanguage();
     const categoryName = getCategoryName(category, language) ?? 'Unknown Category';
     const defaultAuthor = 'Petro Borovets'
 
@@ -19,10 +19,10 @@ function FeaturedSectionEntry(props) {
                 <PostCover postId={id} place="card" path={image} sizes={CARD_WIDTH} alt="" fadesIn/>
             </div>
 
-            <Link to={"/category/" + category} className={s.section_entry_cat}>{categoryName}</Link>
+            <PageLink to={"/category/" + category} className={s.section_entry_cat}>{categoryName}</PageLink>
             <h2 className={s.section_entry_title}>
                 {/* Covers the whole card, see the styles */}
-                <Link to={"/post/" + id} className={s.section_entry_link}>{title}</Link>
+                <PageLink to={"/post/" + id} className={s.section_entry_link}>{title}</PageLink>
             </h2>
             <div className={s.section_entry_date_and_author}>
                 {

@@ -1,11 +1,11 @@
 import s from './FeaturedSection.module.css';
 import FeaturedSectionEntry from "./featuredSectionEntry/FeaturedSectionEntry.jsx";
 import useRisingBlocks from "../../../hooks/useRisingBlocks.js";
-import {useLanguage} from "../../../context/LanguageContext.jsx";
+import useLanguage from "../../../hooks/useLanguage.js";
 import {getVisiblePosts} from "../../../utils/posts.js";
 
 function FeaturedSection({categoryId}) {
-    const {language} = useLanguage();
+    const language = useLanguage();
     const ref = useRisingBlocks();
 
     const filteredPosts = getVisiblePosts(language)

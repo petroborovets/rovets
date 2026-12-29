@@ -1,8 +1,9 @@
 import s from "./PhotosPage.module.css";
 import PhotoAlbum from "./PhotoAlbum.jsx";
+import HiddenTitle from "../../components/common/hiddenTitle/HiddenTitle.jsx";
 import {isPhotograph} from "../../components/common/photo/photoSources.js";
 import PhotoViewerProvider from "../../components/common/photo/viewer/PhotoViewerProvider.jsx";
-import {useLanguage} from "../../context/LanguageContext.jsx";
+import useLanguage from "../../hooks/useLanguage.js";
 import useHiddenAlbums from "../../hooks/useHiddenAlbums.js";
 import usePageTitle from "../../hooks/usePageTitle.js";
 import useRisingBlocks from "../../hooks/useRisingBlocks.js";
@@ -13,7 +14,7 @@ const STORE_CATEGORY = 5;
 
 /** Photographs from posts, grouped by post. */
 function PhotosPage() {
-    const {language} = useLanguage();
+    const language = useLanguage();
     const title = language === "en" ? "Photos" : "Фото";
     usePageTitle(title);
     const ref = useRisingBlocks();
@@ -27,7 +28,7 @@ function PhotosPage() {
     return (
         <PhotoViewerProvider>
             <div ref={ref} className={s.photos_page}>
-                <h1 className={s.hidden_title}>{title}</h1>
+                <HiddenTitle>{title}</HiddenTitle>
                 {groups.map(({post, paths}) => (
                     <PhotoAlbum key={post.id} post={post} paths={paths} isHidden={hiddenAlbums.includes(post.id)}
                                 onToggle={() => toggleAlbum(post.id)}/>

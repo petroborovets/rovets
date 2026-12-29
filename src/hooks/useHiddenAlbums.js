@@ -2,7 +2,7 @@ import {useState} from "react";
 
 const STORAGE_KEY = "hiddenAlbums";
 
-// Browsers can block storage, and reading or writing it then throws, see LanguageContext.jsx
+// Browsers can block storage, and reading or writing it then throws, see languages.js
 function readHiddenAlbums() {
     try {
         const ids = JSON.parse(localStorage.getItem(STORAGE_KEY));

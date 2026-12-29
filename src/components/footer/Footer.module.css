@@ -48,12 +48,8 @@
 }
 
 .footer_language {
-    border: none;
-    background: none;
     color: rgba(255, 255, 255, 0.8);
-    font: inherit;
-    letter-spacing: inherit;
-    cursor: pointer;
+    text-decoration: none;
     transition: color .2s;
 }
 

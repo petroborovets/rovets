@@ -23,13 +23,27 @@ pushed to it in November 2026, so don't recreate it. Work on a branch and don't 
 
 ## Architecture
 
-- Routing uses `createBrowserRouter` in `src/App.jsx`, so URLs look like `/rovets/post/8`. The `/rovets` prefix comes
-  from the Vite `base` (also the router's `basename`), so routes and links omit it (`/post/8`). It is repeated only in
-  the redirect for old `/rovets/#/rovets/...` links in `App.jsx`.
-- GitHub Pages has no SPA fallback, so `scripts/vite-plugin-pages.js` writes an HTML file per route (e.g.
-  `post/8.html`), with its own title and link preview tags, and a 1200x630 photo in `previews/`. Chat apps read these
-  without running the site, so previews are always in English. Posts and categories are picked up automatically; add any
-  other new route there too, and call `usePageTitle` in its page.
+- Routing uses `createBrowserRouter` in `src/App.jsx`, with the pages listed in `src/routes.jsx`, so URLs look like
+  `/rovets/post/8`. The `/rovets` prefix comes from the Vite `base` (also the router's `basename`), so routes and links
+  omit it (`/post/8`). It is repeated only in the redirect for old `/rovets/#/rovets/...` links in `App.jsx`.
+- Every page has two addresses, `/post/8` in English and `/uk/post/8` in Ukrainian, and the address alone decides the
+  language: `useLanguage` returns `en` or `ukr` (`uk` is only for addresses and HTML, see `src/utils/languages.js`).
+  Link to other pages with `PageLink` and the English path, or pass it through `localizePath` before `navigate`; a plain
+  `Link` would leave Ukrainian. UI labels are inline ternaries in the components.
+- The language links are in the footer (on phones, in the menu). They open the same page and remember the choice in
+  `localStorage`. It is used only in `App.jsx`: a visitor who chose Ukrainian and opens an English address from outside
+  the site gets the Ukrainian page. Back, reloading and links within the site don't redirect.
+- GitHub Pages has no SPA fallback, so `scripts/vite-plugin-pages.js` writes an HTML file per route and language (e.g.
+  `post/8.html` and `uk/post/8.html`), with its own title, link preview tags and `hreflang` links to both, and a 1200x630
+  photo in `previews/`, which the languages share. Posts and categories are picked up automatically; add any other new
+  route there too, with its texts in both languages in `TEXTS`, and call `usePageTitle` in its page. It also writes
+  `sitemap.xml` and structured data (JSON-LD), and marks hidden posts and empty categories `noindex`.
+- Those files also contain the page itself, for search engines and the first moment of a visit. The build
+  renders it in Node (`src/prerender.jsx`, `scripts/prerender.js`), so don't use `window` or `document` while rendering
+  or at the top of a module, only in effects and event handlers. The app draws the page again instead of hydrating it.
+  A choice remembered in `localStorage` that changes how a page looks must be added to `hideOutdatedPage` in
+  `vite-plugin-pages.js`, or its visitors see the default for a moment.
+- Each page has one `<h1>`; sections of a post are `<h2>`. A page that shows no heading uses `HiddenTitle.jsx`.
 - Originals in `photos/` are never published. `scripts/vite-plugin-photos.js` turns the ones that posts use into
   metadata-free WebP files (320 to 3840 px wide) at `/rovets/photos/<path>/<width>.webp`, and exposes sizes and camera
   details as `virtual:photos`. Show them with `Photo.jsx` or `getPhotoSources`, never by building a URL. Results are
@@ -65,8 +79,6 @@ pushed to it in November 2026, so don't recreate it. Work on a branch and don't 
 - Up to 740px wide, the header is one row that stays at the top, with a full-screen menu (`PhoneMenu.jsx`). An open menu
   has its own history entry, like the photo viewer, so Back closes it. Anything else that sticks to the top needs
   `top: var(--sticky-header)`, the height of that row (0 on wider screens).
-- `LanguageContext` holds the language (`en` or `ukr`), switched in the footer (on phones, in the menu) and remembered in
-  `localStorage`. UI labels are inline ternaries in the components.
 - The post editor (`src/editor`) exists only in the dev server: `App.jsx` adds its routes when `import.meta.env.DEV` is
   set, so builds leave it out. It reads and writes the files through `scripts/vite-plugin-editor.js`, which accepts only
   requests from this computer and from its own page; keep those checks. It never commits anything. Deleted posts move to

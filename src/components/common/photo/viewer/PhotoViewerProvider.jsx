@@ -1,6 +1,6 @@
 import {useCallback, useEffect, useRef} from "react";
 import {useLocation, useNavigate} from "react-router";
-import {useLanguage} from "../../../../context/LanguageContext.jsx";
+import useLanguage from "../../../../hooks/useLanguage.js";
 import {PhotoViewerContext} from "./usePhotoViewer.js";
 
 // Loaded separately, so that pages without photos to open don't download it
@@ -17,7 +17,7 @@ function whenOpen(viewer, callback) {
  * closes it instead of leaving the page.
  */
 function PhotoViewerProvider({children}) {
-    const {language} = useLanguage();
+    const language = useLanguage();
     const location = useLocation();
     const navigate = useNavigate();
     const viewerRef = useRef(null);

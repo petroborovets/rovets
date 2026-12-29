@@ -7,7 +7,8 @@ function useMediaQuery(query) {
         return () => mediaQuery.removeEventListener("change", onChange);
     }, [query]);
 
-    return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches);
+    // There is no screen when the build renders the page, see prerender.jsx
+    return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false);
 }
 
 export default useMediaQuery;

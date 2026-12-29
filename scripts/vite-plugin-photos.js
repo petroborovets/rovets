@@ -102,6 +102,8 @@ export default function photos() {
     },
 
     async generateBundle() {
+      // The build for prerendering (scripts/prerender.js) publishes nothing
+      if (this.environment.config.build.ssr) return
       await Promise.all(findUsedPhotos().map(async path => {
         const {widths} = await describePhoto(path)
         for (const width of widths) {

@@ -1,10 +1,10 @@
 import s from "./PhotoButton.module.css";
-import {useLanguage} from "../../../../context/LanguageContext.jsx";
+import useLanguage from "../../../../hooks/useLanguage.js";
 import {usePhotoViewer} from "./usePhotoViewer.js";
 
 /** Opens the photo inside it full screen, together with the other PhotoButtons on the page. */
 function PhotoButton({path, className, style, rise, children}) {
-    const {language} = useLanguage();
+    const language = useLanguage();
     const openPhotoViewer = usePhotoViewer();
 
     function onClick(event) {

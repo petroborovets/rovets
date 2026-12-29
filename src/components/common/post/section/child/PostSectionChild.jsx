@@ -6,14 +6,14 @@ import ParagraphPostSection from "./paragraph/ParagraphPostSection.jsx";
 import YoutubeVideoPostSection from "./video/YoutubeVideoPostSection.jsx";
 import RoutePostSection from "./route/RoutePostSection.jsx";
 
-const Image = ({sectionChild}) => <ImagePostSection imageSrc={sectionChild.value} imageAlt={"Post Section Image"}/>
+const Image = ({sectionChild, photoAlt}) => <ImagePostSection imageSrc={sectionChild.value} imageAlt={photoAlt}/>
 const Paragraph = ({sectionChild}) => <ParagraphPostSection text={sectionChild.value} />
 const List = ({sectionChild}) => <ListPostSection list={sectionChild.value} />
 const YouTubeVideo = ({sectionChild}) => <YoutubeVideoPostSection videoSrc={sectionChild.value} />
-const Gallery = ({sectionChild}) => <GalleryPostSection paths={sectionChild.value} />
+const Gallery = ({sectionChild, photoAlt}) => <GalleryPostSection paths={sectionChild.value} alt={photoAlt} />
 const Route = ({sectionChild}) => <RoutePostSection name={sectionChild.value} />
 
-function PostSectionChild({sectionChild}) {
+function PostSectionChild({sectionChild, photoAlt}) {
     const renderMap = {
         image: Image,
         paragraph: Paragraph,
@@ -27,7 +27,7 @@ function PostSectionChild({sectionChild}) {
 
     return (
         <div className={s.post_section_child}>
-            {Component && <Component sectionChild={sectionChild} />}
+            {Component && <Component sectionChild={sectionChild} photoAlt={photoAlt} />}
         </div>
     )
 }

@@ -1,18 +1,27 @@
 import "./App.css"
-import HomePage from "./pages/home/HomePage.jsx"
 import {createBrowserRouter, RouterContextProvider} from "react-router";
 import {RouterProvider} from "react-router/dom";
-import AboutPage from "./pages/about/AboutPage.jsx";
-import ContactPage from "./pages/contact/ContactPage.jsx";
-import PostPage from "./pages/post/PostPage.jsx";
-import MainPageLayout from "./layouts/MainPageLayout.jsx";
-import CategoryPage from "./pages/category/CategoryPage.jsx";
-import PhotosPage from "./pages/photos/PhotosPage.jsx";
+import {routes} from "./routes.jsx";
+import {localizePath, readChosenLanguage} from "./utils/languages.js";
 
 // Links shared before the switch from hash routing look like /rovets/#/rovets/post/8
 if (window.location.hash.startsWith('#/')) {
     const path = window.location.hash.slice(1).replace(/^\/rovets(?=[/?]|$)/, '').replace(/^\//, '');
     window.history.replaceState(null, '', import.meta.env.BASE_URL + path);
+}
+
+// Links shared before Ukrainian had its own addresses, and bookmarks, are all to the English page. A visitor who has
+// chosen Ukrainian gets that instead, but only when coming from outside: Back, reloading, and links of the site opened in
+// a new tab show the page they are for.
+const [navigation] = performance.getEntriesByType('navigation');
+const isFromOutside = navigation?.type === 'navigate'
+    && !document.referrer.startsWith(window.location.origin + import.meta.env.BASE_URL);
+if (isFromOutside && readChosenLanguage() === 'ukr') {
+    const {pathname, search, hash} = window.location;
+    const path = pathname.slice(import.meta.env.BASE_URL.length - 1);
+    if (!/^\/editor(\/|$)/.test(path)) {
+        window.history.replaceState(null, '', import.meta.env.BASE_URL + localizePath(path, 'ukr').slice(1) + search + hash);
+    }
 }
 
 // React Router gives every page opened from outside the site (a typed address, a bookmark) the same key, "default", and
@@ -56,40 +65,7 @@ const editorRoutes = !import.meta.env.DEV ? [] : [{
     ],
 }];
 
-const router = createBrowserRouter([
-    {
-        path: '/',
-        element: <MainPageLayout/>,
-        children: [
-            {
-                path: '/',
-                element: <HomePage/>,
-            },
-            {
-                path: '/photos',
-                element: <PhotosPage/>,
-            },
-            {
-                path: '/about',
-                element: <AboutPage/>,
-            },
-            {
-                path: '/contact',
-                element: <ContactPage/>,
-            },
-            {
-                path: '/post/:postId',
-                element: <PostPage/>
-            }
-            ,
-            {
-                path: '/category/:categoryId',
-                element: <CategoryPage/>
-            }
-        ],
-    },
-    ...editorRoutes,
-], {basename: import.meta.env.BASE_URL, getContext})
+const router = createBrowserRouter([...routes, ...editorRoutes], {basename: import.meta.env.BASE_URL, getContext})
 
 function App() {
     return <RouterProvider router={router}/>

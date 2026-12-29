@@ -7,15 +7,6 @@
     overflow-anchor: none;
 }
 
-/* Only for screen readers: the photos speak for themselves */
-.hidden_title {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-}
-
 @media (max-width: 768px) {
     .photos_page {
         --side-padding: 20px;

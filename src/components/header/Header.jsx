@@ -1,16 +1,16 @@
 import s from './Header.module.css'
 import {useEffect, useRef, useState} from "react";
-import {Link} from "react-router";
 
+import PageLink from "../common/pageLink/PageLink.jsx";
 import LogoMark from "./LogoMark.jsx";
 import PhoneMenu from "./PhoneMenu.jsx";
-import {useLanguage} from "../../context/LanguageContext.jsx";
+import useLanguage from "../../hooks/useLanguage.js";
 import {categories, getCategoryName} from "../../utils/categories.js";
 import {getVisiblePosts} from "../../utils/posts.js";
 
 function Header() {
 
-    const {language} = useLanguage();
+    const language = useLanguage();
     // Categories without visible posts are left out
     const usedCategories = new Set(getVisiblePosts(language).map(post => post.category));
     const categoryLinks = categories
@@ -70,7 +70,7 @@ function Header() {
     return (
         <header className={s.header}>
             {/* The drawing is the first letter */}
-            <Link to="/" className={s.header_logo} aria-label="ROVETS"><LogoMark className={s.header_logo_mark}/>OVETS</Link>
+            <PageLink to="/" className={s.header_logo} aria-label="ROVETS"><LogoMark className={s.header_logo_mark}/>OVETS</PageLink>
             <nav className={s.header_nav}>
                 <ul>
                     <li className={s.header_nav_li}>
@@ -81,9 +81,9 @@ function Header() {
                                     onClick={onCategoriesPress}>{categoriesLabel}</button>
                             <div className={`${s.header_nav_li_dropdown_content} ${isCategoriesOpen ? s.header_nav_li_dropdown_content_open : ''}`}>
                                 {categoryLinks.map(({to, label}) =>
-                                    <Link key={to} className={s.header_nav_li_dropdown_content_link}
-                                          to={to} title=""
-                                          onClick={() => setCategoriesOpenedBy(null)}>{label}</Link>
+                                    <PageLink key={to} className={s.header_nav_li_dropdown_content_link}
+                                              to={to} title=""
+                                              onClick={() => setCategoriesOpenedBy(null)}>{label}</PageLink>
                                 )}
                             </div>
                         </div>
@@ -92,15 +92,15 @@ function Header() {
                     </li>
 
                     <li className={s.header_nav_li}>
-                        <Link className={s.header_nav_li_link} to="/photos" title="">{photosLabel}</Link>
+                        <PageLink className={s.header_nav_li_link} to="/photos" title="">{photosLabel}</PageLink>
                     </li>
 
                     <li className={s.header_nav_li}>
-                        <Link className={s.header_nav_li_link} to="/about" title="">{aboutLabel}</Link>
+                        <PageLink className={s.header_nav_li_link} to="/about" title="">{aboutLabel}</PageLink>
                     </li>
 
                     {/*<li className={s.header_nav_li}>*/}
-                    {/*    <Link to="/pebo/contact" title="">Contact</Link>*/}
+                    {/*    <PageLink to="/pebo/contact" title="">Contact</PageLink>*/}
                     {/*</li>*/}
                 </ul>
             </nav>
@@ -110,7 +110,7 @@ function Header() {
             <a className={s.header_search}></a>
             */}
 
-            <Link className={s.header_contact} to="/contact" title="">{contactLabel}</Link>
+            <PageLink className={s.header_contact} to="/contact" title="">{contactLabel}</PageLink>
 
             <PhoneMenu categoryLinks={categoryLinks} pageLinks={[
                 {to: "/photos", label: photosLabel},

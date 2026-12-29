@@ -1,6 +1,6 @@
 import s from "./ContactPage.module.css";
 
-import {useLanguage} from "../../context/LanguageContext.jsx";
+import useLanguage from "../../hooks/useLanguage.js";
 import usePageTitle from "../../hooks/usePageTitle.js";
 import photo500 from "../../assets/thumbs/contact/contact-500.jpg";
 import photo1000 from "../../assets/thumbs/contact/contact-1000.jpg";
@@ -11,7 +11,7 @@ const LINKEDIN_URL = "https://www.linkedin.com/in/petro-borovets-79a09583/";
 const OLX_URL = "https://www.olx.ua/uk/list/user/3JSxi/";
 
 function ContactPage() {
-    const {language} = useLanguage();
+    const language = useLanguage();
     const isEnglish = language === "en";
 
     const title = isEnglish ? "Contact" : "Контакти"
