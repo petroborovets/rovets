@@ -1,11 +1,14 @@
-import {Link} from "react-router";
 import s from './PostSection.module.css';
+import PageLink from "../../pageLink/PageLink.jsx";
 import PostSectionChild from "./child/PostSectionChild.jsx";
 import {useState} from "react";
 
-function PostSection({section, postId}) {
+function PostSection({section, postId, postTitle}) {
     const [isLinkClicked, setLinkClicked] = useState(false);
     const [isHeadingHoovered, setHeadingHoovered] = useState(false);
+
+    // Posts don't describe their photos one by one
+    const photoAlt = section.heading ? `${postTitle}: ${section.heading}` : postTitle;
 
     const sectionIdParam = "?section-id=" + section.id;
     const postSectionURLPath = "/post/" + postId + sectionIdParam;
@@ -35,24 +38,24 @@ function PostSection({section, postId}) {
 
     return (
         <>
-            <ul className={s.post_section_heading} onMouseEnter={onHeadingMouseEnter}
-                onMouseLeave={onHeadingMouseLeave}>
-                <h1 id={section.id} className={s.post_section_heading_text}>{section.heading}</h1>
+            <div className={s.post_section_heading} onMouseEnter={onHeadingMouseEnter}
+                 onMouseLeave={onHeadingMouseLeave}>
+                {section.heading && <h2 id={section.id} className={s.post_section_heading_text}>{section.heading}</h2>}
                 {
                     section.heading !== "" ?
-                        <Link to={postSectionURLPath}
-                              preventScrollReset
-                              className={`${s.post_section_link} ${isHeadingHoovered ? s.post_section_link_visible : ''}`}
-                              onClick={onLinkClick}>
+                        <PageLink to={postSectionURLPath}
+                                  preventScrollReset
+                                  className={`${s.post_section_link} ${isHeadingHoovered ? s.post_section_link_visible : ''}`}
+                                  onClick={onLinkClick}>
                             {isLinkClicked ? '📋' : '🔗'}
-                        </Link>
+                        </PageLink>
                         : ""
                 }
-            </ul>
+            </div>
 
             {
                 section.children?.map(sectionChild =>
-                    <PostSectionChild key={sectionChild.id} sectionChild={sectionChild}/>
+                    <PostSectionChild key={sectionChild.id} sectionChild={sectionChild} photoAlt={photoAlt}/>
                 )
             }
         </>

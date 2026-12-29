@@ -6,7 +6,7 @@ import PostSection from "../../components/common/post/section/PostSection.jsx";
 import usePageTitle from "../../hooks/usePageTitle.js";
 import useQueryParams from "../../hooks/useQueryParams.js";
 import useScrollToElementById from "../../hooks/useScrollToElementById.js";
-import {useLanguage} from "../../context/LanguageContext.jsx";
+import useLanguage from "../../hooks/useLanguage.js";
 import {getPost} from "../../utils/posts.js";
 
 function PostPage() {
@@ -14,7 +14,7 @@ function PostPage() {
     const queryParams = useQueryParams();
     const sectionId = queryParams.get("section-id");
 
-    const {language} = useLanguage();
+    const language = useLanguage();
     const post = getPost(language, postId);
 
     usePageTitle(post?.title ?? "Post not found");
@@ -26,7 +26,7 @@ function PostPage() {
             <div className={s.post_page}>
                 <PostHeader post={post}/>
                 {post?.sections?.map(section => (
-                    <PostSection key={section.id} section={section} postId={postId}/>
+                    <PostSection key={section.id} section={section} postId={postId} postTitle={post.title}/>
                 ))}
             </div>
         </PhotoViewerProvider>

@@ -1,11 +1,16 @@
+import {Link, useLocation} from "react-router";
 import s from './Footer.module.css';
 
-import {useLanguage} from "../../context/LanguageContext.jsx";
+import useLanguage from "../../hooks/useLanguage.js";
+import {LANGUAGES, localizePath, saveChosenLanguage} from "../../utils/languages.js";
 
 function Footer({inert}) {
-    const {language, changeLanguage} = useLanguage();
+    const language = useLanguage();
+    const {pathname, search} = useLocation();
 
     let isEnglish = language === 'en'
+    const otherLanguage = isEnglish ? 'ukr' : 'en'
+    const {code} = LANGUAGES[otherLanguage]
 
     let aboutTitle = isEnglish ? 'About ROVETS' : 'Про ROVETS'
     let aboutDescription = isEnglish
@@ -25,11 +30,11 @@ function Footer({inert}) {
                                      href="https://github.com/petroborovets/rovets">GitHub</a> {moreDetails}</p>
             </div>
             <div className={s.footer_right}>
-                {/* The language to switch to. Phones have it in the menu. */}
-                <button type="button" className={s.footer_language} lang={isEnglish ? 'uk' : 'en'}
-                        onClick={() => changeLanguage(isEnglish ? 'ukr' : 'en')}>
+                {/* The same page in the other language. Phones have it in the menu. */}
+                <Link to={{pathname: localizePath(pathname, otherLanguage), search}} className={s.footer_language}
+                      lang={code} hrefLang={code} preventScrollReset onClick={() => saveChosenLanguage(otherLanguage)}>
                     {isEnglish ? 'Українська' : 'English'}
-                </button>
+                </Link>
                 <p className={s.footer_right_copyright}>
                     {location}
                     <br/> {copyright}

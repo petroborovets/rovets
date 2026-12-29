@@ -1,7 +1,7 @@
 import {useEffect, useEffectEvent, useMemo, useRef, useState} from "react";
 import {useLocation, useNavigate} from "react-router";
 import s from "./RouteMap.module.css";
-import {useLanguage} from "../../../../../../context/LanguageContext.jsx";
+import useLanguage from "../../../../../../hooks/useLanguage.js";
 import {getRouteShape} from "./routeShape.js";
 
 // Required by the map's license
@@ -20,7 +20,7 @@ const Attribution = () => (
  * The map loads when it is almost on screen. Until then, or if it can't load, only the line is there.
  */
 function RouteMap({lines}) {
-    const {language} = useLanguage();
+    const language = useLanguage();
     const isEnglish = language === "en";
     const location = useLocation();
     const navigate = useNavigate();

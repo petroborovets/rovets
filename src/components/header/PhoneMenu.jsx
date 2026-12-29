@@ -1,10 +1,11 @@
 import {useLayoutEffect, useRef} from "react";
 import {Link, useLocation, useNavigate} from "react-router";
 import s from "./PhoneMenu.module.css";
-import {useLanguage} from "../../context/LanguageContext.jsx";
+import useLanguage from "../../hooks/useLanguage.js";
+import {LANGUAGES, localizePath, saveChosenLanguage} from "../../utils/languages.js";
 
 // Keep in sync with the styles
-const phoneWidth = window.matchMedia("(max-width: 740px)");
+const PHONE_WIDTH = "(max-width: 740px)";
 
 /**
  * The full-screen menu of the phone header, and the button that opens it.
@@ -12,7 +13,7 @@ const phoneWidth = window.matchMedia("(max-width: 740px)");
  * It is open when the current history entry says so, so Back closes it. MainPageLayout makes the page behind it inert.
  */
 function PhoneMenu({categoryLinks, pageLinks}) {
-    const {language, changeLanguage} = useLanguage();
+    const language = useLanguage();
     const location = useLocation();
     const navigate = useNavigate();
     const buttonRef = useRef(null);
@@ -34,6 +35,7 @@ function PhoneMenu({categoryLinks, pageLinks}) {
         const button = buttonRef.current;
         const menu = menuRef.current;
         const root = document.documentElement;
+        const phoneWidth = window.matchMedia(PHONE_WIDTH);
         root.classList.add(s.page_behind);
 
         function onKeyDown(event) {
@@ -66,26 +68,45 @@ function PhoneMenu({categoryLinks, pageLinks}) {
 
     // The new page takes the place of the menu in the history. flushSync skips the page animation: the menu covers it, and
     // Safari would have to draw both at once.
-    function onLinkClick(event, to) {
+    function onLinkClick(event, to, options) {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        navigate(to, {replace: true, flushSync: true});
+        navigate(to, {replace: true, flushSync: true, ...options});
+    }
+
+    function onLanguageClick(event, id, to) {
+        saveChosenLanguage(id);
+        if (id !== language) {
+            onLinkClick(event, to, {preventScrollReset: true});
+            return;
+        }
+        event.preventDefault();
+        close();
     }
 
     const renderLinks = (links, firstIndex) => (
         <ul className={s.links}>
-            {links.map(({to, label}, index) =>
-                <li key={to} className={s.item} style={{"--index": firstIndex + index}}>
-                    <Link to={to} className={s.link} onClick={event => onLinkClick(event, to)}>{label}</Link>
-                </li>
-            )}
+            {links.map(({to, label}, index) => {
+                const path = localizePath(to, language);
+                return (
+                    <li key={to} className={s.item} style={{"--index": firstIndex + index}}>
+                        <Link to={path} className={s.link} onClick={event => onLinkClick(event, path)}>{label}</Link>
+                    </li>
+                );
+            })}
         </ul>
     );
 
-    const renderLanguage = (id, name, lang) => (
-        <button type="button" className={s.language} lang={lang} aria-pressed={language === id}
-                onClick={() => changeLanguage(id)}>{name}</button>
-    );
+    // The same page in the other language
+    const renderLanguage = (id, name) => {
+        const to = {pathname: localizePath(location.pathname, id), search: location.search};
+        const {code} = LANGUAGES[id];
+        return (
+            <Link to={to} className={s.language} lang={code} hrefLang={code}
+                  aria-current={language === id ? "true" : undefined}
+                  onClick={event => onLanguageClick(event, id, to)}>{name}</Link>
+        );
+    };
 
     return (
         <div className={`${s.phone_menu} ${isOpen ? s.open : ""}`}>
@@ -99,8 +120,8 @@ function PhoneMenu({categoryLinks, pageLinks}) {
                 {renderLinks(categoryLinks, 0)}
                 {renderLinks(pageLinks, categoryLinks.length)}
                 <div className={`${s.languages} ${s.item}`} style={{"--index": categoryLinks.length + pageLinks.length}}>
-                    {renderLanguage("en", "English", "en")}
-                    {renderLanguage("ukr", "Українська", "uk")}
+                    {renderLanguage("en", "English")}
+                    {renderLanguage("ukr", "Українська")}
                 </div>
             </nav>
         </div>

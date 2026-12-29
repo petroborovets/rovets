@@ -1,15 +1,15 @@
 import {useRef} from "react";
-import {Link} from "react-router";
 import s from "./PhotoAlbum.module.css";
+import PageLink from "../../components/common/pageLink/PageLink.jsx";
 import Photo from "../../components/common/photo/Photo.jsx";
 import {TILE_WIDTH} from "../../components/common/photo/photoSizes.js";
 import {getPhotoSources} from "../../components/common/photo/photoSources.js";
 import PhotoButton from "../../components/common/photo/viewer/PhotoButton.jsx";
-import {useLanguage} from "../../context/LanguageContext.jsx";
+import useLanguage from "../../hooks/useLanguage.js";
 
 /** The photos of a post below its title, which stays when the photos are hidden. */
 function PhotoAlbum({post, paths, isHidden, onToggle}) {
-    const {language} = useLanguage();
+    const language = useLanguage();
     const headingRef = useRef(null);
     const gridRef = useRef(null);
     const photosId = `album-${post.id}`;
@@ -34,7 +34,7 @@ function PhotoAlbum({post, paths, isHidden, onToggle}) {
             <div ref={headingRef} className={s.heading}>
                 <h2 className={s.title}>
                     {/* Covers the whole row except the button, see the styles */}
-                    <Link to={`/post/${post.id}`} className={s.link}>{post.title}</Link>
+                    <PageLink to={`/post/${post.id}`} className={s.link}>{post.title}</PageLink>
                 </h2>
                 <span className={s.date}>{post.date}</span>
                 <button type="button" className={s.toggle} onClick={onClick}
