@@ -82,8 +82,9 @@ pushed to it in November 2026, so don't recreate it. Work on a branch and don't 
 
 ## Writing posts
 
-The editor does all of this for you, including copying photos to `photos/` without their GPS data. These are the rules for
-editing the files by hand. The editor opens a post only if both files have the same settings, blocks and photos.
+The editor does all of this for you, including copying photos to `photos/` without their GPS data and turning HEIC photos
+into JPEG (with `sips`, so only on a Mac). These are the rules for editing the files by hand. The editor opens a post only
+if both files have the same settings, blocks and photos.
 
 Each post needs two files with the same name and `id`: `src/constants/posts/en/<id>-<slug>.json` and
 `src/constants/posts/ukr/<id>-<slug>.json`. `src/constants/snippets.txt` has a starter template.

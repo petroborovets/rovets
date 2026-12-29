@@ -2,17 +2,18 @@ import {assignIds, getPhotos, getPublicLines, LANGUAGES, replaceNewRides, replac
 import {getPendingFile} from "./pendingPhotos.js";
 import {slugify} from "./slugify.js";
 
-async function request(path, options) {
+async function send(path, options) {
     let response;
     try {
         response = await fetch(`${import.meta.env.BASE_URL}editor-api/${path}`, options);
     } catch {
         throw new Error("The dev server doesn't answer. Is \"npm run dev\" still running?");
     }
-    const body = await response.json();
-    if (!response.ok) throw new Error(body.error);
-    return body;
+    if (!response.ok) throw new Error((await response.json()).error);
+    return response;
 }
+
+const request = async (path, options) => (await send(path, options)).json();
 
 const sendJson = (path, method, content) => request(path, {
     method,
@@ -25,6 +26,12 @@ export async function loadPosts() {
     const posts = await request("posts");
     const getDate = ({en, ukr}) => Date.parse((en ?? ukr).post.date);
     return posts.sort((a, b) => getDate(b) - getDate(a));
+}
+
+/** A HEIC photo as a JPEG file, which browsers can show. */
+export async function convertHeic(file) {
+    const response = await send(`heic?${new URLSearchParams({name: file.name})}`, {method: "POST", body: file});
+    return new File([await response.blob()], file.name.replace(/\.[^.]*$/, "") + ".jpeg", {type: "image/jpeg"});
 }
 
 /** Copies the photos that were added since the last save into `folder`, and returns the post with their real paths. */

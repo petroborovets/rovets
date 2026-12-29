@@ -1,12 +1,17 @@
 import {useRef} from "react";
 import s from "./Editor.module.css";
 import FileDrop from "./FileDrop.jsx";
+import {convertHeic} from "./api.js";
 import {addPendingPhoto, getPhotoName, getPhotoUrl, PHOTO_TYPES} from "./pendingPhotos.js";
+
+// By name, because not every system knows the type of these files
+const isHeic = (file) => /\.hei[cf]$/i.test(file.name);
 
 /** `onAdd` gets the paths of the new photos. */
 const PhotoDrop = ({onAdd, ...props}) => (
-    <FileDrop accept={PHOTO_TYPES.join()} isAccepted={file => PHOTO_TYPES.includes(file.type)}
-              expected="JPEG, PNG and WebP photos" onAdd={files => onAdd(files.map(addPendingPhoto))} {...props}/>
+    <FileDrop accept={[...PHOTO_TYPES, ".heic", ".heif"].join()} isAccepted={file => PHOTO_TYPES.includes(file.type) || isHeic(file)}
+              expected="JPEG, PNG, WebP and HEIC photos" onAdd={files => onAdd(files.map(addPendingPhoto))}
+              prepare={file => isHeic(file) ? convertHeic(file) : file} {...props}/>
 );
 
 const Thumbnail = ({path}) => <img src={getPhotoUrl(path)} alt={getPhotoName(path)} title={getPhotoName(path)} draggable={false}/>;
