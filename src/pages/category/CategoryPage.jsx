@@ -13,7 +13,7 @@ function CategoryPage() {
     usePageTitle(name);
 
     return <>
-        <h1 className={s.category_page_header}>{language === "en" ? "Category" : "Категорія"}: {name}</h1>
+        <h1 className={s.category_page_header}>{name}</h1>
         <FeaturedSection categoryId={parseInt(categoryId)}/>
     </>
 }
