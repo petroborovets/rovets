@@ -8,6 +8,7 @@ import photo2000 from "../../assets/thumbs/contact/contact-2000.jpg";
 
 const EMAIL = "petroborovets@gmail.com";
 const LINKEDIN_URL = "https://www.linkedin.com/in/petro-borovets-79a09583/";
+const STRAVA_URL = "https://www.strava.com/athletes/118496690";
 const OLX_URL = "https://www.olx.ua/uk/list/user/3JSxi/";
 
 function ContactPage() {
@@ -23,6 +24,7 @@ function ContactPage() {
     const photoAlt = isEnglish ? "White mailbox on a red wooden post" : "Біла поштова скринька на червоному дерев'яному стовпі"
     const emailLabel = isEnglish ? "Email" : "Пошта"
     const name = isEnglish ? "Petro Borovets" : "Петро Боровець"
+    const ridesLabel = isEnglish ? "My rides" : "Мої поїздки"
     const listingsLabel = isEnglish ? "What I'm selling" : "Мої оголошення"
 
     return (
@@ -46,6 +48,12 @@ function ContactPage() {
                     <a className={s.contact_page_link} href={LINKEDIN_URL} target="_blank" rel="noreferrer">
                         <span className={s.contact_page_link_label}>LinkedIn</span>
                         <span className={s.contact_page_link_value}>{name}</span>
+                    </a>
+                </li>
+                <li>
+                    <a className={s.contact_page_link} href={STRAVA_URL} target="_blank" rel="noreferrer">
+                        <span className={s.contact_page_link_label}>Strava</span>
+                        <span className={s.contact_page_link_value}>{ridesLabel}</span>
                     </a>
                 </li>
                 <li>
